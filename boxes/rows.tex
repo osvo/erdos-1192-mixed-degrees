@@ -1,0 +1,67 @@
+\section{Matrices with different row bounds}\label{sec:rows}
+
+The generic shift estimate will use the following rectangular count.
+All ranks in this section are over $\R$.
+
+\begin{lemma}\label[lemma]{lem:rows}
+For $0\le k\le d-1$ let $M_k$ be the number of integer
+$d$ by $d-1$ matrices of rank $k$ whose $i$th row has Euclidean
+length at most $C H_i$. For fixed $C$,
+\[
+ M_k\ll P^k U.
+\]
+\end{lemma}
+\begin{proof}
+For $k=0$ the zero matrix suffices and for $k=d-1$ the unrestricted
+count gives the result. Fix $1\le k\le d-2$. For each possible row
+space take its full integer lattice and a reduced basis with sorted
+lengths in dyadic intervals $(s_j/2,s_j]$. The first $d-k+j$ rows
+have rank at least $j$. By the coefficient bound of \cref{lem:basis},
+at least $j$ basis vectors have length $O_d(C H_{d-k+j})$.
+We may replace every $H_i$ by a common constant multiple to write
+$s_j\le H_{d-k+j}$, as this changes the estimates only by constant
+factors.
+
+By \eqref{eq:shear}, for a given list the number of row spaces is
+$O_d(\sigma(s)\prod_j s_j^{d-1})$. Once the space is fixed, row $i$
+has $O_d(\prod_j\max(1,H_i/s_j))$ choices. Dividing by $P^k$ gives
+a bound by a constant times
+\begin{equation}\label{eq:rowweight}
+ F(s)=\sigma(s)\prod_{j=1}^k f(s_j),\qquad
+ f(x)=x^{-1}\prod_{H_i<x}\frac{x}{H_i}.
+\end{equation}
+We sum these weights by induction on the list length $k$, starting
+with weight one for the empty list and keeping $d$ fixed. If
+$s_1<H_1$, discard the shear factors involving $s_1$ and use
+$\sum_{s_1\ {\rm dyadic}\ge1}1/s_1=2$. The remaining upper bounds
+on lengths are exactly those for a list of length $k-1$.
+
+Now assume $s_1\ge H_1$. If $s_k\le H_2$, each $f(s_j)=1/H_1$.
+Summing adjacent ratios with the largest scale fixed, and then
+summing that scale, costs $O_d((\log p)/H_1^k)$.
+
+For $s_k>H_2$ compare with $s_j^*=H_{d-k+j}$. We claim that
+\begin{equation}\label{eq:weightcompare}
+ F(s)\le F(s^*)\prod_{j=1}^k\frac{s_j}{s_j^*},\qquad
+ F(s^*)=\frac{P^{l-1}}{P_l^{d-1}},\quad l=d-k.
+\end{equation}
+The value at $s^*$ follows by substitution. To prove the inequality
+write the logarithm in \eqref{eq:rowweight} as an integral against
+$dt/t$ for $t\ge1$. Set
+\[
+ a=\#\{i:H_i\le t\},\qquad c=\#\{j:s_j>t\},\qquad
+ c_*=\min(k,d-a)\ge c .
+\]
+The integrand is $c(a-1)-c(k-c)$. Its value at the comparison list
+minus its current value is
+\[
+ (c_*-c)(a-1-k+c_*+c).
+\]
+For $t\ge H_2$ the second factor is at least one, since either
+$c_*=k$ and $a\ge2$, or $c_*=d-a$ and $d-k\ge2$.
+For $t<H_1$ we have $c_*=c=k$. For $H_1\le t<H_2$ we have $a=1$,
+$c_*=k$ and $c\ge1$. Thus the difference is always at least
+$c_*-c$. Integration gives \eqref{eq:weightcompare}. The products
+of $s_j/s_j^*$ sum geometrically even without ordering the $s_j$.
+This completes the induction since $2\le l\le d-1$ and $P\asymp p$.
+\end{proof}

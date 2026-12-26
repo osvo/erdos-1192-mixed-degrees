@@ -1,0 +1,145 @@
+\section{Obstructions for arbitrary probability measures}\label{sec:lower}
+
+\subsection{Coordinate projections and parallel lines}
+
+Let $\mu$ be supported on $B_\alpha$. Average its dilates over all
+scalars, including zero, to obtain $\widetilde\nu$. Nonzero dilations
+permute the frequencies, and the zero dilation gives a point mass.
+The triangle inequality in $\ell^d(V)$ therefore gives
+\[
+ \Mom(\widetilde\nu)^{1/d}\le\Mom(\mu)^{1/d}+1.
+\]
+Assign each nonzero point to its direction and any mass at zero to
+one fixed direction of $S_\alpha$. Choose one offset $z\in Q$ for
+each direction. Let $w_z$ be the resulting probabilities on the
+offsets, and $\nu$ the mixture with these weights of the uniform
+measures on the corresponding lines. Its Fourier transform at $\xi$
+is the mass on the directions annihilated by $\xi$. In particular
+$0\le\widehat\nu\le\widehat{\widetilde\nu}$, since the atom at zero
+in the genuine average contributes at every frequency. Hence
+$\Mom(\nu)\ll\Mom(\mu)$. For $d$ independent offsets of law $w$,
+orthogonality gives
+\begin{equation}\label{eq:rank}
+ \Mom(\nu)=\E p^{\,d-\rank_{\F_p}(\alpha+z_1,\ldots,\alpha+z_d)}.
+\end{equation}
+
+Project to the first $j$ coordinates, $2\le j\le d-1$. The projected
+vectors lie on $O(P_j)$ lines, assigning the zero projection to one
+of them. The probability that all fall on the same assigned line is
+$\gg P_j^{1-d}$ by convexity. Their rank in $V$ is then at most
+$d-j+1$, giving $\Mom(\mu)\gg p^{j-1}/P_j^{d-1}$.
+
+To obtain the term $(\log p)/H_1$, we can assume
+$H_2\ge p^{1/(4(d-1))}$, since otherwise the $j=2$ bound gives
+at least a constant times $p^{1/2}$. For each power of four $t$ in
+$[2,H_2/8]$ use integer vectors $v$ with
+\[
+ v_1=0,\qquad 1\le v_i\le H_i/t\quad(i\ge2),\qquad
+ \gcd(v_2,v_3)=1,\qquad v_4\ge H_4/(2t).
+\]
+There are $\gg P/(H_1t^{d-1})$ such vectors. Indeed, for two
+positive integer ranges starting at one the proportion of pairs
+sharing a divisor greater than one is at most
+$\sum_{m\ge2}m^{-2}<1$. The vectors are primitive, and the restriction
+on $v_4$ separates the scales.
+
+Lines parallel to $v$ partition $Q$ into $O(P/t)$ classes. The first
+point of each class in the direction $v$ is in a lower boundary strip
+of width $v_i$ in some moving coordinate. Primitivity ensures that
+integer points on one line differ by integer multiples of $v$.
+With probability $\gg(P/t)^{1-d}$ the $d$ offsets belong to the
+same class. This forces rank at most two in \eqref{eq:rank}.
+Apart from constant tuples these events are disjoint as $v$ varies,
+since two different offsets determine a real line direction.
+The total loss in this argument from deleting constant tuples is at
+most
+\[
+ O(P)p^{d-2}\sum_z w_z^d\ll \Mom(\nu),
+\]
+by the rank-one contribution in \eqref{eq:rank} and the total number
+$O(P)$ of vectors used over all scales. Thus
+\[
+ \Mom(\nu)\gg
+ \sum_t p^{d-2}\frac{P}{H_1t^{d-1}}
+                        \left(\frac{P}{t}\right)^{1-d}
+ \gg\frac{\log p}{H_1}.
+\]
+Together with the zero frequency this proves the $U$ bound.
+
+\subsection{Approximations to the center}
+
+We prove the remaining term in \eqref{eq:lower}. Put $L=L(\alpha)$
+and assume $L\le\log p$, since $\Mom(\mu)\ge1$. Set
+$\delta=1/(4d)$ and $B=H_1H_d$ for this subsection.
+If $B>p^{1-\delta}$ then $H_2\cdots H_{d-1}\ll p^\delta$,
+so $H_1H_2\ll p^{2\delta}$. The preceding projection bound for $j=2$
+already exceeds a constant times $\log p$.
+
+Suppose $B\le p^{1-\delta}$. For a nonzero normal $n\bmod p$
+let $w_n=\mu(n^\perp)$. The mean of $\widehat\mu$ over nonzero
+multiples of $n$ equals $(p w_n-1)/(p-1)$. Consequently any collection
+$\mathcal N$ of distinct projective normals contributes at least
+\begin{equation}\label{eq:jensen}
+ (p-1)|\mathcal N|\left|\frac{p\overline w-1}{p-1}\right|^d,
+ \qquad \overline w=\frac1{|\mathcal N|}\sum_{n\in\mathcal N}w_n,
+\end{equation}
+to $\Mom(\mu)$, by Jensen's inequality. If at least half the measure
+is on the first coordinate hyperplane this gives $\gg p$. Otherwise
+consider the mass with first coordinate nonzero.
+
+Choose $q$ attaining $L$ and an integral lift $\beta$ of $q\alpha$
+with $|\beta_i|\le LH_i$. Here $q<p$. Each direction under
+consideration is represented by $v=\beta+qz$, $z\in Q$,
+with $v_1\ne0$ and $|v_i|\le2LH_i$. For scales
+\begin{equation}\label{eq:range}
+ Bp^{\delta/8}\le X\le(pB)^{1/2}p^{-\delta/8},
+\end{equation}
+the lattice $D(v^\perp\cap\Z^d)$ has covolume
+$P|D^{-1}v|/\gcd(v_1,\ldots,v_d)\ll PL$ by the section formula.
+It has $d-1$ independent vectors
+$D(v_j e_1-v_1 e_j)$, $2\le j\le d$, of length $O(LB)$.
+Thus its reduced basis vectors $b_i$ all have length $O_d(LB)=o(X)$.
+
+Take positive integer coefficients up to $X/|b_i|$ in this basis,
+requiring the first two to be coprime and the third to lie in the
+upper half of its range. These conditions retain a fixed proportion.
+Also require the last coordinate of the resulting vector $Dn$ to
+be nonzero. This excludes a vanishing fraction of all choices before
+the coprimality condition, since the coordinate is a nonzero linear
+form on the coefficient space and all ranges grow uniformly.
+By \cref{lem:basis} this gives
+\[
+ \gg X^{d-1}/(PL)
+\]
+primitive integer $n$ with $n\cdot v=0$, $n_d\ne0$ and
+$c_d X\le |Dn|\le C_d X$. Primitivity holds first in the basis
+and then in $\Z^d$ by saturation after undoing $D$.
+Since $n\cdot v\equiv qn\cdot(\alpha+z)\bmod p$, each such normal
+satisfies $\normp{n\cdot\alpha}\le\sqrt d\,|Dn|$.
+
+Let $\mathcal N_X$ consist of all primitive $n$ with this last bound,
+the annular length condition and $n_d\ne0$, identifying opposite signs.
+Different members give different projective normals, even between
+disjoint annuli in \eqref{eq:range}. Indeed $0<|n_d|<p$, and
+\[
+ |n_i n'_d-n'_i n_d|\ll X_{\max}^2/(H_1H_d)=o(p)
+\]
+for the upper endpoint $X_{\max}$ in \eqref{eq:range}. A coincidence
+modulo $p$ would imply real proportionality, hence equality up to sign.
+
+By \cref{lem:short} and integration of the preceding incidence estimate
+over the selected mass,
+\[
+ |\mathcal N_X|\ll \frac{X^d}{PL},\qquad
+ \sum_{n\in\mathcal N_X}w_n\gg\frac{X^{d-1}}{PL}.
+\]
+Here $H_d/X$ and $X/p$ are both $o(1/L)$. Thus $\overline w\gg1/X$
+and $p\overline w\to\infty$. Expression \eqref{eq:jensen} is at least
+a constant times
+\[
+ p\,\frac{(X^{d-1}/(PL))^d}{(X^d/(PL))^{d-1}}\asymp\frac1L .
+\]
+The ratio of the endpoints of \eqref{eq:range} is at least
+$p^{\delta/4}$, so we can take $\gg_d\log p$ disjoint annuli by
+using a sufficiently large fixed ratio of scales. This proves
+\eqref{eq:lower}.

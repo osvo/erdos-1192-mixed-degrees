@@ -1,0 +1,102 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Additive energy of lines through shifted integer boxes},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Lines through shifted boxes}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\good}{\mathrm{good}}
+\newcommand{\bad}{\mathrm{bad}}
+\newcommand{\op}{o_{\Prob}}
+\newcommand{\br}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!p}}
+\newcommand{\ee}{\mathrm{e}_p}
+\newcommand{\pp}[1]{\mathbb P(#1)}
+\newcommand{\hf}[1]{\widehat{\1_{#1}}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\sg}{\sigma}
+\newcommand{\Mom}{\mathcal M}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\normp}[1]{\lVert#1\rVert_p}
+\newcommand{\vol}{\operatorname{covol}}
+\newcommand{\htp}{\mathcal H}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192\quad / \quad SEVENTH SUPPLEMENT}\\[10pt]
+{\LARGE\bfseries\color{ink}Additive energy of lines through\\[3pt] shifted integer boxes}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 26 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+
+\begin{abstract}
+Let $d=2r\ge4$. In $\F_p^d$, take the union of all lines through zero
+represented by nonzero points in a shifted integer box of volume
+comparable to $p$. We determine, up to constant factors, its normalized
+$r$-fold energy for every shift of a cube. The excess scale is a
+logarithm divided by a simultaneous rational approximation parameter
+of the center. For arbitrary side lengths we determine the orders
+for a centered box and for the best choice of center. Bounded energy
+after normalization is possible precisely when the shortest side
+is at least of logarithmic order and the longest is $O(p^{1/(d-1)})$.
+The obstructions to this conclusion persist for arbitrary probability
+weights on the lines. The estimates use a count of integral matrices
+with unequal row bounds and a separation of rational and modular
+incidence. They give sets whose sums cover a positive proportion.
+Whether one can obtain the required coverage for an integer basis
+remains open.
+\end{abstract}
+
+\input{statements}
+\input{lattices}
+\input{lower}
+\input{rows}
+\input{incidence}
+\input{centers}
+\input{projections}
+\clearpage
+\input{experiments}
+\input{references}
+\end{document}

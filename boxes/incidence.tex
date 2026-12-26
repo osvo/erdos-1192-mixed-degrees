@@ -1,0 +1,84 @@
+\section{From real affine spans to modular incidences}\label{sec:incidence}
+
+Write $s=|S_\alpha|$ and let $K=K(\alpha,\xi)$ be the number of
+selected directions annihilated by $\xi\in V$. Summing over each
+line and counting zero just once gives
+\begin{equation}\label{eq:cone}
+ \widehat{\1_{B_\alpha}}(\xi)=pK-s+1,\qquad
+ |B_\alpha|=(p-1)s+1,\qquad
+ \cR(B_\alpha)\ll1+\E_{\xi\in V}K^d .
+\end{equation}
+The last inequality follows from \cref{lem:size}. The contribution of
+$\xi=0$ to the expectation is $O(1)$.
+
+For each $\alpha$ select one offset in $Q$ per direction. With
+$\xi\ne0$ fixed let $A$ be the $K$ selected offsets $z$ for which
+$\xi\cdot(\alpha+z)=0$. For a nonempty collection $T\subseteq A$ let
+$W(T)$ be the real span of the differences of its elements. We call
+$T$ admissible at $\xi$ if $\xi$ annihilates $W(T)_p$, the reduction
+of the full integer lattice in this space. This definition applies
+also to tuples, with their repetitions ignored. The distinction matters
+when short independent vectors have dependent reductions.
+
+\begin{lemma}\label[lemma]{lem:admissible}
+If $K$ exceeds a fixed constant, then $A$ is admissible,
+$\dim W(A)\le d-1$, and at least half the ordered $d$-tuples in
+$A^d$ are admissible.
+\end{lemma}
+\begin{proof}
+Suppose $T$ is inadmissible and put $W=W(T)$, $k=\dim W$.
+Fix $z_0\in T$. For $z\in A\cap(z_0+W)$, the vector
+$D^{-1}(z-z_0)$ lies in the index $p$ sublattice of $\Lambda_W$
+cut out by the nonzero functional $u\mapsto\xi\cdot Du\bmod p$.
+By \eqref{eq:dualvol} this sublattice has covolume at least
+$p/P\gg1$. It contains $k$ independent vectors of length at most
+$2\sqrt d$ from differences with $z_0$ in $T$. All the other
+differences under consideration obey the same length bound.
+Thus \cref{lem:basis} gives $|A\cap(z_0+W)|\ll1$.
+
+Taking $T=A$ shows that $A$ is admissible if $K$ is large. Since
+$\xi\ne0$, its affine dimension is then at most $d-1$. Any inadmissible
+tuple has affine dimension $k\le d-2$, as a subspace of the same
+dimension as $W(A)$ would equal it. Choose $k+1$ of its entries that
+determine its affine span. For each choice of those entries there are
+only $O(1)$ possibilities for all remaining entries by the preceding
+bound. The number of inadmissible tuples is $O(K^{d-1})$, as needed.
+\end{proof}
+
+\paragraphhead{Uniform random center}
+For independent uniform $\alpha,\xi$ and a fixed tuple in $Q^d$
+of real affine dimension $k$, the probability that it is admissible,
+$\xi\ne0$, and all its shifted points are annihilated is at most
+$p^{-k-1}$. Indeed, annihilating the reduction of its difference space
+costs $p^{-k}$. For fixed nonzero $\xi$, the translated first point
+then costs another $p^{-1}$. Using all tuples in $Q^d$ only increases
+the count, even though representatives may depend on $\alpha$.
+There are $O(P M_k)$ tuples of dimension $k$, by choosing the first
+offset and the matrix of $d-1$ differences with that offset. Its $i$th
+row has length at most $2\sqrt{d-1}H_i$. Equations \eqref{eq:cone}
+and \cref{lem:admissible,lem:rows} give
+\[
+ \E_\alpha\cR(B_\alpha)\ll 1+\sum_{k=0}^{d-1}P M_k p^{-k-1}
+ \ll U .
+\]
+Together with \eqref{eq:lower} this proves both estimates involving
+the optimal shift.
+
+\paragraphhead{Fixed center and a nonzero coset}
+Now fix $\alpha$ and consider only $\xi\ne0$ with $K$ large. Write
+$W=W(A)$. All the shifted representatives belonging to $A$ are in
+one coset of $W_p$ because their differences are in $W\cap\Z^d$.
+If that coset is nonzero, an admissible tuple with difference space
+$W'\subseteq W$ of dimension $k'$ has first shifted point outside
+$W'_p\subseteq W_p$. Thus annihilating that point and $W'_p$
+costs at most $p^{-k'-1}$ for uniform $\xi$, for each fixed tuple.
+The same count as above bounds the contribution of these frequencies
+to $\E_\xi K^d$ by $O(U)$. This is $O(1+J)$. Indeed, for
+$j\le d-2$ use $P_j\le P$, and for $j=d-1$ use
+\[
+ \frac{p^{d-2}/P_{d-1}^{d-1}}{p^{d-2}/P_{d-2}^d}
+ =\frac{P_{d-2}}{H_{d-1}^{d-1}}\le1 .
+\]
+Also $(\log p)/H_1\ll 1+p/H_1^d$ by splitting at $H_1=p^{1/(2d)}$.
+It remains to bound frequencies for which the entire chosen collection
+reduces into $W_p$.

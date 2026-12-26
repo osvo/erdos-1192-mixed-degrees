@@ -1,0 +1,89 @@
+\section{The deterministic estimate}\label{sec:centers}
+
+Consider the remaining case from \cref{sec:incidence}. We have
+$W=W(A)$, all shifted points of $A$ reduce into $W_p$, and $\xi$
+annihilates $W_p$. Put $k=\dim W$, $l=d-k$, $R=R_W$. Since the
+representatives give $K$ distinct directions, we have $2\le k\le d-1$
+when $K$ is large. The scaled differences from a fixed point of $A$
+belong to $\Lambda_W$ and have length at most $2\sqrt d$. They include
+$k$ independent ones. Hence \eqref{eq:dualvol} and \cref{lem:basis}
+give
+\begin{equation}\label{eq:KW}
+ R\ll P,\qquad K\ll P/R .
+\end{equation}
+For each possible $W$ the event that $\xi$ annihilates $W_p$ has
+probability $p^{-k}$. Every $n\in W^\perp\cap\Z^d$ satisfies
+\begin{equation}\label{eq:incident}
+ \normp{n\cdot\alpha}\le\sqrt d\,|Dn|,
+\end{equation}
+since $n\cdot(\alpha+z)=0\bmod p$ for an offset $z\in A$.
+
+Choose a reduced basis of $N_W$ with ordered dyadic lengths in
+$(X_j/2,X_j]$, $1\le j\le l$. Then $\prod_j X_j\asymp R$
+and $X_j\ge H_j$, since vectors in $D\Z^d$ of length less than
+$H_j$ are supported on the first $j-1$ coordinates. Set
+\[
+ F_0(x)=\prod_{i=1}^d\max(1,H_i/x),\qquad
+ \Phi(X)=\sigma(X)\prod_{j=1}^l F_0(X_j).
+\]
+There are $O(x^d F_0(x)/P)$ integer $n$ with $|Dn|\ll x$ by
+coordinate counting. The changes of basis in \eqref{eq:shear}
+therefore bound the number of $W$ for a scale list by
+\[
+ \ll \frac{(\prod_j X_j)^d}{P^l}\Phi(X).
+\]
+Multiplying by $p^{-k}$ and the $d$th power of the bound in
+\eqref{eq:KW}, the contribution of this list to $\E_\xi K^d$
+is $O(\Phi(X))$.
+
+\paragraphhead{Scales with $X_1\le H_d$}
+Put $Y_i=\min(X_i,H_d)$ and $Z_i=\max(X_i,H_d)$. Then
+$\Phi(X)=\Phi(Y)\sigma(Z)$ and $Z_1=H_d$. Compare with
+$Y_i^*=H_i$ for $1\le i\le l$. We have
+\begin{equation}\label{eq:clip}
+ \Phi(Y)\le \Phi(Y^*)\prod_{i=1}^l\frac{H_i}{Y_i}
+ =\frac{P^l}{P_l^d}\prod_{i=1}^l\frac{H_i}{Y_i}.
+\end{equation}
+To see this, write $\log\Phi(Y)$ as an integral against $dt/t$
+on $[1,H_d)$. With $a=\#\{i:H_i\le t\}$, $b=\#\{j:Y_j\le t\}$,
+and $b_*=\min(a,l)$, the integrand is $b(d-a)-b(l-b)$.
+The value at $Y^*$ minus the value at $Y$ has integrand
+\[
+ (b_*-b)(d-a-l+b_*+b)\ge b_*-b,
+\]
+since $a<d$, $l\le d-2$ and $b\le b_*$. Integrating proves the
+inequality, and direct substitution gives the equality in
+\eqref{eq:clip}. The ratios $H_i/Y_i$ sum geometrically on the
+allowed scales, with the cap $H_d$ included once. Above the cap
+the ratios in $\sigma(Z)$ are summable by \eqref{eq:shear} with
+$Z_1$ fixed. Thus these lists contribute $O(P^l/P_l^d)=O(J)$.
+
+\paragraphhead{Scales with $X_1>H_d$}
+Here every $F_0(X_j)=1$. For the last vector in a changed basis
+use \cref{lem:short} in place of coordinate counting. All the
+changed vectors still lie in $N_W$, so \eqref{eq:incident} applies
+to them as well. The bound for the contribution of this list becomes
+\[
+ \ll \sigma(X)\left(\frac1{L(\alpha)}
+                    +\frac{H_d}{X_l}+\frac{X_l}{p}\right).
+\]
+For fixed $X_l$ sum the adjacent ratios, then sum over dyadic
+$H_d<X_l\ll P$ using \eqref{eq:KW}. The first term costs
+$O((\log p)/L(\alpha))$ and the other two cost $O(1)$.
+This completes the deterministic upper bound in \eqref{eq:upper}.
+
+\paragraphhead{Centered boxes}
+At $\alpha=0$ the logarithmic lower bound is \eqref{eq:lower}.
+For $1\le j\le d-2$ consider the coordinate section with its first
+$j$ coordinates zero. It contains $\gg P/P_j$ directions of $S_0$.
+Indeed, in the smaller box used in \cref{lem:size} choose positive
+values of the remaining coordinates with two of them coprime.
+There are $\gg P/P_j$ choices, and distinct primitive positive
+vectors remain projectively distinct by the minor bound.
+Thus a uniform cone point has mass $\gg1/P_j$ on the section.
+For $P_j\le p^{j/d}$ the mean Fourier coefficient over the nonzero
+multiples of any nonzero normal to the section is $\gg1/P_j$, since
+$p/P_j\to\infty$. The $p^j-1$ nonzero frequencies of its annihilator
+therefore contribute $\gg p^j/P_j^d$ by Jensen. For larger $P_j$
+the desired term is at most one. This proves the last assertion
+of \cref{thm:boxes}.

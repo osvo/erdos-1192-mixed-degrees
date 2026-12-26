@@ -285,6 +285,44 @@ and a rerun of the same algorithm. The simulations show finite-size
 deviations and play no role in the proof. No objection remains open
 from these checks. Neither priority nor human peer review is certified.
 
+## Seventh supplement on lines through boxes
+
+The [seventh supplement](boxes/boxes.pdf) considers the lines of
+$\mathbb F_p^{2r}$ represented by a shifted integer box of volume
+comparable to $p$. The moment of their union is governed by the
+incidence of directions with hyperplanes. We first considered the
+centered cube. Its logarithmic loss is present even if one is allowed
+to choose arbitrary probability weights. Moving the center before
+drawing the lines can eliminate that loss. The proof identifies the
+scale of simultaneous rational approximation that controls this change.
+
+For unequal sides, short integral normals alone missed a source of
+energy from parallel affine lines. A rank count with unequal bounds on
+the rows of an integer matrix and a separate argument for the
+exceptional modular ranks give the optimal order over centers.
+The resulting criterion uses only the shortest and longest sides.
+The paper also gives a sharp threshold for mixtures of affine images
+to support bounded normalized energy at the required size.
+
+Background on rank and height counts includes
+[Katznelson](https://doi.org/10.2307/2160455),
+[Wigman](https://arxiv.org/abs/math/0305066) and
+[Kim](https://arxiv.org/abs/1908.01245). The estimates are proved in
+the supplement. In the language of finite projective geometry, complete
+coverage would mean that the directions form an $(r-1)$-saturating
+set. A lower bound on the proportion of covered vectors does not imply
+the power saving used in the [transfer argument](https://github.com/1337isnot1337/solved-conjectures/blob/98d50f2adf8efea92fd6b48e3e868e08827f21cc/research/erdos-1192-square-mean-bases/VECTOR-TRANSFERS.md).
+
+Two AI readers examined the arguments without a supplied verdict.
+Details clarified in review include the size hypothesis for an equivalence
+about unnormalized energy, the treatment of a possible atom at zero,
+the use of reduced bases after a change of coordinates, and the distinction
+between the full difference lattice and the observed differences modulo
+$p$. The [tables](boxes/data/) separate exhaustive counts and samples.
+An independent calculation checked the four orbit-weighted summaries,
+the 45 Fourier and incidence identities and the two examples of minimum
+energy at $p=19$. The finite checks play no part in the proof.
+
 ## Next mathematical step
 
 A proof against arbitrary order-three bases would need an additional reason

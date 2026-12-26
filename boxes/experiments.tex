@@ -1,0 +1,72 @@
+\section{Finite checks and coverage}\label{sec:experiments}
+
+\small
+The following tests are separate from the asymptotic arguments.
+In dimension four we enumerated every center for four shapes.
+Take least absolute residues, change signs to make them nonnegative,
+and sort within groups of equal side lengths. These operations preserve
+the box up to linear equivalence of the cones. For each resulting
+representative, use the multinomial count within each group times
+two for each nonzero coordinate to restore the number of centers.
+The weights sum to $p^4$. All comparisons of normalized energies use
+exact rational arithmetic. The last columns display rounded values.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr r r r r@{}}
+\toprule
+$p$ & $(H_i)$ & Classes & Full centers & All centers
+   & Min.\ $\cR$ & Min.\ $\cR$ if full\\
+\midrule
+19 & $(1,1,1,1)$ & 715 & 4\,128 & 130\,321 & 1.420032 & 1.542214\\
+11 & $(1,1,1,3)$ & 336 & 14\,641 & 14\,641 & 1.050808 & 1.050808\\
+13 & $(1,1,2,2)$ & 784 & 28\,561 & 28\,561 & 1.041096 & 1.041096\\
+17 & $(1,1,1,2)$ & 1\,485 & 50\,846 & 83\,521 & 1.160716 & 1.176439\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here a full center means $2B_\alpha=V$. For $p=19$ the center
+$(6,7,8,9)$ minimizes $\cR$ and misses 27 of the $7\,240$
+projective targets. The best covering value occurs, for example,
+at $(0,4,5,8)$. Both cones have 81 lines. Their exact energies are
+$49\,374\,739$ and $53\,623\,027$, respectively. Thus even at the
+same size a minimum of normalized energy need not give coverage.
+
+\paragraphhead{Algorithms}
+The complete shift enumeration constructs every projective point
+in the span of each pair of directions. It counts the incident
+hyperplanes of every direction and uses \eqref{eq:cone} to compute
+the energy. A second program enumerates the normals directly in
+45 separate configurations in dimensions four and six. It checks
+the first two factorial moments of $K$ by counting incidences of
+one and two distinct directions. In two small fields it also checks
+energies by ordinary convolution.
+
+For the second coverage test, take a target $x\ne0$. Success is
+equivalent to finding at most $r$ directions spanning $x$. In
+dimension four reduce modulo $x$. A zero image succeeds at once.
+Two nonzero images normalized to agree give success exactly when
+their correspondingly scaled lifts have different $x$ coefficients.
+In dimension six first test single directions. For each possible
+first direction $a$ in a fixed ordering, work modulo $\langle x,a\rangle$
+with later directions. A zero image with nonzero $x$ coefficient
+gives a pair. For two equal normalized nonzero images, their lift
+difference belongs to $\langle x,a\rangle$ and gives success exactly
+when its $x$ coefficient is nonzero. Conversely a minimal spanning
+triple produces such a pair of images. We compared these tests with
+direct sums for every projective target and zero for eight lines in
+$\F_{11}^4$ and nine lines in $\F_7^6$.
+
+\paragraphhead{Samples}
+For $d=6$, $H_i=1$, $p=251$, 256 seeded nonzero test vectors gave
+239 misses at zero, 180 at $(8,0,0,0,0,0)$ and 25 at the center
+with coordinates $31j^3+17j+8\bmod p$, $0\le j<6$.
+The same stream is used across centers for each prime.
+These are sample counts. The file \texttt{data/coverage.csv} separates
+them from exhaustive counts. Run \texttt{python3 run.py} in the
+supplement directory with a C++17 compiler to regenerate all tables.
+
+\paragraphhead{Authorship and review}
+OpenAI Codex (GPT-6) developed the mathematics, manuscript and code.
+The research record gives the scope of the internal adversarial
+reviews by AI readers. No human peer review, formal verification
+or external acceptance is claimed.

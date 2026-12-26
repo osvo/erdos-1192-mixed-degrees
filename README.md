@@ -9,6 +9,18 @@ The question asks for an additive basis of every order with a linear bound on
 the second moment of its representation function. The case of unrestricted
 bases of order three remains open.
 
+## Projective boxes for every order $r\ge 2$
+
+[Additive energy of lines through shifted integer boxes](boxes/boxes.pdf)
+determines how the energy of the cone over a cube depends on rational
+approximations to its center. For general rectangular boxes in dimension
+$d=2r$ of volume comparable to $p$, some center gives bounded normalized
+energy exactly when the shortest side is at least of logarithmic order
+and the longest is $O(p^{1/(d-1)})$. The [proof and experiments](boxes/)
+include a sharp bound for mixtures and a count of all centers in four
+small examples. The energy bound ensures positive proportional coverage.
+The stronger coverage requirement for an integer basis remains open.
+
 ## Matrix bases for every order $r\ge 2$
 
 [Sharp additive energy for bases of matrices of bounded rank](matrix/matrix.pdf)

@@ -1,0 +1,129 @@
+\section{Lattice facts and size of the cone}\label{sec:lattices}
+
+We use Euclidean lengths $|v|$ and write $\vol(\Lambda)$ for the
+covolume of a lattice in its real span. A primitive sublattice is
+the intersection with its real span. Its basis extends to an integral
+basis of the ambient lattice, by Smith normal form. In particular,
+for a rational space $W\le\R^d$ of dimension $k$, the reduction $W_p$
+of $W\cap\Z^d$ has dimension $k$ over $\F_p$.
+
+\begin{lemma}\label[lemma]{lem:basis}
+A rank $s$ lattice has a basis $b_1,\ldots,b_s$ such that
+\[
+ \prod_i |b_i|\ll_s \vol(\Lambda),\qquad
+ \left|\sum_i c_i b_i\right|\gg_s \max_i |c_i|\,|b_i|
+ \quad(c_i\in\R).
+\]
+If the lattice has $s$ independent vectors of lengths at most $X$,
+all these basis lengths are $O_s(X)$, and the number of lattice
+points in the ball of radius $X$ is $O_s(X^s/\vol(\Lambda))$.
+\end{lemma}
+\begin{proof}
+Project orthogonally off a shortest nonzero vector $b$. It is primitive,
+so the image is a lattice of covolume $\vol(\Lambda)/|b|$. A nonzero
+projected vector lifts with parallel component at most $|b|/2$, so its
+projected length is at least $\sqrt3|b|/2$. Lifting a basis chosen by
+induction increases lengths by a factor at most $2/\sqrt3$. Adjoin $b$
+to obtain the product bound, starting with rank one. Replacing column
+$i$ by $\sum_j c_j b_j$ in the volume formula proves the second bound.
+Given $s$ independent short vectors, every basis coordinate occurs
+nontrivially in at least one of them. Thus $|b_i|\ll_s X$, and counting
+the possible integer coefficients proves the last assertion.
+\end{proof}
+
+We call such a basis reduced and sort it by nondecreasing length.
+For a lattice $\Lambda$ and a primitive vector $w$ in its dual,
+the section $\Lambda\cap w^\perp$ has covolume
+$\vol(\Lambda)|w|$, since consecutive layers are $1/|w|$ apart.
+More generally, for $W$ as above put
+\[
+ \Lambda_W=D^{-1}(W\cap\Z^d),\qquad
+ N_W=D(W^\perp\cap\Z^d),\qquad R_W=\vol(N_W).
+\]
+Then
+\begin{equation}\label{eq:dualvol}
+ \vol(\Lambda_W)=R_W/P,\qquad R_W\ge1 .
+\end{equation}
+Indeed the orthogonal projection of $D^{-1}\Z^d$ off $D^{-1}W$ has
+covolume $1/(P\vol(\Lambda_W))$ by extending a basis. Its dual in
+that orthogonal complement is $N_W$. A nonzero integral minor gives
+$R_W\ge1$, including the convention for rank zero.
+
+\paragraphhead{Counting by changes of basis}
+Suppose a reduced basis has lengths in dyadic intervals $(X_i/2,X_i]$
+with $X_1\le\cdots\le X_s$. Add to vector $j$ combinations of the
+earlier \emph{original} vectors with coefficients from $0$ to
+$\lfloor X_j/X_i\rfloor$ for $i<j$. These choices give at least
+$\prod_{i<j}(X_j/X_i)$ different bases with $j$th length $O_s(X_j)$.
+Their tuples for different spans are disjoint. In counts of candidate
+spans this gives the factor
+\begin{equation}\label{eq:shear}
+ \sigma(X)=\prod_{i<j}X_i/X_j
+   =\prod_{i=1}^{s-1}(X_i/X_{i+1})^{i(s-i)} .
+\end{equation}
+Its sum over ordered dyadic scales with one endpoint fixed is $O_s(1)$.
+The same holds when the product is fixed up to constant factors,
+because the adjacent ratios then determine the smallest scale up to
+constant factors. In particular, the number of rational $s$-planes
+in $\R^m$ of lattice covolume in $[R,2R)$ is $O_m(R^m)$.
+For a scale list there are $O_m(\prod_i X_i^m)$ possible tuples of
+integer vectors, and $\prod_i X_i\asymp_m R$ by the basis bounds.
+
+\begin{lemma}\label[lemma]{lem:size}
+Uniformly in the center, $|S_\alpha|\asymp p$.
+\end{lemma}
+\begin{proof}
+The upper bound follows from $|Q|\ll p$. For the lower bound take
+a smaller box with half lengths $h_i=\max(1,\lfloor H_i/C\rfloor)$
+for a sufficiently large fixed $C$. Then $\prod_i h_i\asymp p$,
+each width is less than $p$ and $8h_{d-1}h_d<p$ for large $p$
+by $H_d,H_{d-1}H_d\le P$. Keep points whose first two shifted
+coordinates are both nonzero modulo $p$. This keeps at least $4/9$
+of the box.
+
+For a line containing $m\ge2$ retained points, their integer
+differences are collinear over $\R$. Indeed their two-row minors
+are divisible by $p$ and have absolute value at most $8h_{d-1}h_d$.
+The primitive common direction $v$ determines the line modulo $p$,
+since a nonzero difference does so. Each such difference reduces
+to a nonzero multiple of a retained point, so its first two coordinates
+are nonzero. Thus $v$ has support of size at least two. If $m\ge t\ge2$, then
+$|v_i|\le 4h_i/t$, by comparing extreme points. Summing over possible
+supports of size at least two gives $O_d(P/t^2)$ choices of $v$.
+Consequently lines with $m\ge K$ contain $O(P/K)$ points in total,
+by dyadic summation. Taking $K$ a large constant proves the claim.
+\end{proof}
+
+We will also use the following version of the lattice count for normals.
+\begin{lemma}\label[lemma]{lem:short}
+For $X\ge H_d$ and fixed $C\ge1$, put
+\[
+ Z(X)=\{n\in\Z^d:|Dn|\le CX,\ \normp{n\cdot\alpha}\le CX\}.
+\]
+Then, with dependence also on $C$,
+\begin{equation}\label{eq:short}
+ |Z(X)|\ll \frac{X^d}{P}\left(\frac1{L(\alpha)}
+                         +\frac{H_d}{X}+\frac{X}{p}\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The lattice $\Gamma=\{(Dn,t): n\in\Z^d,\ t\in\Z,\
+ t\equiv n\cdot\alpha\bmod p\}$ has covolume $pP$. Its dual consists of
+\[
+ (D^{-1}(z-q\alpha/p),q/p),\qquad z\in\Z^d,\ q\in\Z,
+\]
+using any integer lift of $\alpha$. Its shortest nonzero length is at
+least $\min(1/H_d,L(\alpha)/p)$. For $q=0$ use the first term, for
+$1\le|q|\le p$ use the definition of $L$ and symmetry under sign,
+and for larger $|q|$ use the last coordinate.
+
+Consider the lattice points of length at most $2CX$. If their span
+has dimension $d+1$, \cref{lem:basis} gives $O(X^{d+1}/(pP))$
+points. In dimension $d$ the primitive section has covolume at least
+$pP\min(1/H_d,L(\alpha)/p)$ by the dual bound. Apply \cref{lem:basis}
+in that section and use $H_d/p\le X/p$. In smaller dimension the
+possible $n$ lie in a real space of dimension at most $d-1$.
+Projection to independent coordinates bounds their number by
+$O((X^d/P)H_d/X)$ because $X/H_i\ge1$. Every member of $Z(X)$
+has a lift to the ball, which proves \eqref{eq:short}.
+\end{proof}
