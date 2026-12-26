@@ -1,0 +1,95 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Sharp additive energy for bases of matrices of bounded rank},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Energy of matrix bases}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\good}{\mathrm{good}}
+\newcommand{\bad}{\mathrm{bad}}
+\newcommand{\op}{o_{\Prob}}
+\newcommand{\br}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!p}}
+\newcommand{\ee}{\mathrm{e}_p}
+\newcommand{\pp}[1]{\mathbb P(#1)}
+\newcommand{\hf}[1]{\widehat{\1_{#1}}}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\sg}{\sigma}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192\quad / \quad SIXTH SUPPLEMENT}\\[10pt]
+{\LARGE\bfseries\color{ink}Sharp additive energy for bases\\[3pt] of matrices of bounded rank}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 26 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+
+\begin{abstract}
+Fix $r\ge2$ and $b\ge1$, and set $a=rb$ and $H=p^{2a^2}$.
+In the space of $a$ by $2a$ matrices over $\F_p$, we determine
+the asymptotically smallest normalized $r$-fold additive energy of
+a nonempty set of rank at most $b$. It is
+$(c_a+o(1))p^{\lfloor a^2/4\rfloor}$, with $c_a=1$ for even $a$
+and $c_a=2$ for odd $a$. The same leading term is attained by bases
+of size $\asymp H^{1/r}$. Their construction uses short integer
+vectors and a moment estimate for exceptional lattices.
+We also quantify how many affine images of the rank locus are needed
+to avoid this loss. For unions of independently placed copies of a
+suitable set, we compute the limiting energy and prove a Poisson law
+for the number of missing sums at the covering threshold. At critical
+size the random construction leaves a positive proportion uncovered.
+The unrestricted integer question remains open.
+\end{abstract}
+
+\input{statements}
+\input{orbits}
+\input{lattices}
+\input{cones}
+\input{partition}
+\input{avoidance}
+\input{energy}
+\input{experiments}
+\input{references}
+\end{document}

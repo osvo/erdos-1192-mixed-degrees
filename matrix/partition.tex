@@ -1,0 +1,67 @@
+\section{The part of the energy forced by a partition}\label{sec:partition}
+
+Suppose that $A$ is contained in a union of $m$ charts, and assign
+each element to just one of them. Denote the resulting pieces by $A_i$
+and put $n=|A|$. Solutions in which both tuples lie entirely in the
+same $A_i$ are disjoint across $i$. By \cref{thm:one} and convexity,
+\begin{equation}\label{eq:pure}
+ \frac H{n^{2r}}\sum_i E_r(A_i)
+ \ge(c_a-O_a(p^{-1}))p^J \sum_i\left(\frac{|A_i|}{n}\right)^{2r}
+ \ge(c_a-O_a(p^{-1}))\frac{p^J}{m^{2r-1}} .
+\end{equation}
+This holds for any $m$, allowing empty pieces.
+
+\begin{proof}[Proof of \cref{thm:many}(i)]
+Along any subsequence on which the assertion could fail, $\cR_r(A)$
+is bounded since $\lambda$ is bounded away from zero. By \eqref{eq:pure}
+we have $\max_i |A_i|/n=o(1)$. Hence $\sum_i|A_i|^r=o(n^r)$.
+Discard tuples from just one piece and tuples with repeated elements,
+the latter numbering at most $\binom r2 n^{r-1}$. For each target $x$,
+the remaining count is $r!Z_x$ with $Z_x$ a nonnegative integer.
+The mean $\lambda'$ of $Z_x$ over $G$ is $(1-o(1))\lambda$.
+
+For any integer-valued $Z$ of mean $w$,
+$\E Z^2\ge w^2+\{w\}(1-\{w\})$. Indeed
+$(Z-\lfloor w\rfloor)(Z-\lfloor w\rfloor-1)\ge0$.
+All counts are nonnegative, so we may add to \eqref{eq:pure} at least
+\[
+ \frac{\lambda'^2+\{\lambda'\}(1-\{\lambda'\})}{\lambda^2}.
+\]
+When $\lambda$ stays bounded this equals
+$1+\{\lambda\}(1-\{\lambda\})/\lambda^2-o(1)$ up to vanishing error
+by continuity of the periodic correction. When $\lambda\to\infty$
+the correction is negligible. Taking subsequences proves the result.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:digits}
+Write each integer in $[0,H)$ in ordinary base $p$ using $2a^2$ digits
+and identify its digit vector with a matrix in $G$ in any fixed order.
+Suppose $C\subseteq\Z_{\ge0}$ has
+$\sum_{n\le X} f_r(n)^2=O_C(X)$, where $f_r$ counts its ordered
+representations. The number of elements of $C\cap[0,H)$ whose matrices
+lie in the union of any $m$ charts is
+\[
+ O_{C,r,b}\left(N\min\{1,(m^{2r-1}/p^J)^{1/(2r)}\}\right).
+\]
+In particular, if $C$ is an asymptotic basis of order $r$, covering
+a fixed positive fraction of this initial segment of $C$ requires
+$m=\Omega_{C,r,b}(p^{J/(2r-1)})$, with the constant also depending
+on that fraction.
+\end{corollary}
+\begin{proof}
+Let $A$ be the set of matrices in question. Equal sums in $G$ mean
+that the two integer digit sums in each coordinate differ by $p c_i$
+with $|c_i|\le r-1$. Thus the two integer totals differ by a shift
+$\sum_i c_i p^{i+1}$ from a list of size at most $(2r-1)^{2a^2}$.
+For any such shift $\Delta$, the number of pairs is bounded by
+$\sum_n f(n)f(n+\Delta)\le\sum_n f(n)^2=O_{C,r}(H)$, where $f$ is
+the representation function restricted to the selected integers,
+extended by zero outside $[0,rH)$. Thus $E_r(A)=O_{C,r,b}(H)$.
+Use \eqref{eq:pure} and $\cR_r(A)\ge1$. For an asymptotic basis,
+$|C\cap[0,H)|^r\ge H-O_C(1)$ by nonnegativity.
+\end{proof}
+
+The corollary gives a necessary condition. We do not assume that a
+general integer basis has its digits concentrated on these sets.
+In the finite problem the size bound for one chart with $E_r=O(H)$
+is attained up to constants by thinning, as shown in \cref{sec:mix}.

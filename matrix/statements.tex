@@ -1,0 +1,125 @@
+\section{Bases and the energy penalty}\label{sec:statements}
+
+Erd\H os asks whether for every $r\ge2$ there is a set of nonnegative
+integers for which the number $f_r(n)$ of ordered representations of $n$
+as a sum of $r$ elements, with repetition allowed, is eventually positive
+and satisfies $\sum_{n\le X}f_r(n)^2=O_r(X)$ \cite{Erdos}.
+Ruzsa proved the assertion for $r=2$ \cite{Ruzsa}.
+One approach to higher orders asks for finite sets whose sums cover
+a group while their second moment stays at the scale of its cardinality.
+The number of cyclic coordinates and the size of any exceptional set
+matter in passing to integers \cite{Transfer}.
+
+Here is a natural construction to test. Every $a$ by $2a$ matrix is
+a sum of $a$ rank-one or zero matrices. Grouping them in batches of $b$
+when $a=rb$ gives a basis of order $r$. Can one keep just enough such
+matrices to have a thin basis with small second moment? We give a sharp
+answer to the restricted question and study what happens when several
+different coordinate systems are used.
+
+Fix integers $r\ge2$, $b\ge1$. Throughout, $p$ tends to infinity through
+primes. Put
+\[
+ a=rb,\qquad D=2a,\qquad
+ G=M_{a,D}(\F_p),\qquad H=|G|=p^{2a^2},\qquad N=H^{1/r}=p^{2ab}.
+\]
+The group operation is addition. For nonnegative functions on $G$ use
+counting measure in convolution and write
+\[
+ E_j(F)=\sum_{x\in G}\big(F^{*j}(x)\big)^2,\qquad
+ \cR_j(F)=\frac{H E_j(F)}{\big(\sum_x F(x)\big)^{2j}}
+ \quad(F\ne0).
+\]
+A set stands for its indicator. Thus $E_j(A)$ counts pairs of ordered
+$j$-tuples with the same sum, $\cR_j(A)\ge1$ and
+$|jA|\ge H/\cR_j(A)$. In particular $rA=G$ requires $|A|\ge N$.
+Call any invertible affine image in $G$ of the rank locus
+$\cL=\{X\in G:\rank X\le b\}$ a \emph{chart}. The linear part can be
+any element of $\GL(G)$. Both energies are invariant under these changes
+of coordinates. Define
+\[
+ J=\lfloor a^2/4\rfloor,\qquad
+ c_a=\begin{cases}1& a\text{ even},\\2& a\text{ odd},\end{cases}
+ \qquad \kappa_D=2^{D-1}/\zeta(D).
+\]
+
+\newpage
+\begin{theorem}\label{thm:one}
+Every nonempty subset $A$ of one chart satisfies, uniformly,
+\begin{equation}\label{eq:one}
+ \cR_r(A)\ge(c_a-O_{r,b}(p^{-1}))p^J.
+\end{equation}
+For any fixed integer $u\ge a^2+a$ there exist $A\subseteq\cL$ with
+\[
+ rA=G,\qquad |A|\sim(u\kappa_D)^b N,\qquad
+ \cR_r(A)=(c_a+o(1))p^J.
+\]
+\end{theorem}
+
+The leading constant in the energy is sharp. We make no optimality claim
+for the constant multiplying $N$ in the cardinality. For $r=3$ and
+$b=1$, for instance, every rank-one or zero construction in $M_{3,6}$
+pays a factor asymptotic to at least $2p^2$, even with no coverage
+requirement. The basis construction attains this factor.
+
+The next statement identifies the scale at which the penalty can become
+bounded. Write $\{x\}=x-\lfloor x\rfloor$ for the fractional part.
+For an integer $n>0$ put $\lambda(n)=n^r/(r!H)$.
+We use $o_{\Prob}(1)$ for convergence to zero in probability.
+
+\begin{theorem}\label{thm:many}
+Let $m\sim Kp^{J/(2r-1)}$ with $K>0$ fixed.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If a set $A$ of size $n\ge c_0N$, for any fixed $c_0>0$,
+lies in the union of $m$ charts, then, with $\lambda=\lambda(n)$,
+\begin{equation}\label{eq:manylower}
+ \cR_r(A)\ \ge\
+ 1+\frac{c_a}{K^{2r-1}}+
+ \frac{\{\lambda\}(1-\{\lambda\})}{\lambda^2}-o(1).
+\end{equation}
+\item Let $s$ be a positive integer, $n=ms$ and
+$0<c_0\le\lambda=\lambda(n)=O(\log H)$.
+There is a deterministic $B\subseteq\cL$ of size $s$ such that, for
+independent uniform invertible affine maps $g_1,\ldots,g_m$ of $G$,
+the set $A=\bigcup_{i=1}^m g_iB$ satisfies
+\begin{equation}\label{eq:manyupper}
+ \frac{|A|}{n}=1+\op(1),\qquad
+ \cR_r(A)=1+\frac{c_a}{K^{2r-1}}+\frac1\lambda+\op(1).
+\end{equation}
+The number $U=H-|rA|$ of uncovered targets satisfies, for each fixed
+positive integer $j$, with $(z)_j=z(z-1)\cdots(z-j+1)$,
+\begin{equation}\label{eq:holes}
+ \E (U)_j=(H)_j\exp(-j\lambda+o(1)).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+When $\lambda\to\lambda_0\in(0,\infty)$, the missed fraction tends in
+probability to $e^{-\lambda_0}$. When $\lambda-\log H\to v\in\R$,
+$U$ tends in law to a Poisson variable of mean $e^{-v}$.
+The probability of full coverage tends to zero or one when
+$\lambda-\log H$ tends to minus or plus infinity, respectively.
+In particular, setting $\lambda=\log H+\sqrt{\log H}+o(1)$ yields
+actual bases in $m$ charts with
+\[
+ |A|\sim (r!H\log H)^{1/r},\qquad
+ \cR_r(A)=1+c_a/K^{2r-1}+o(1).
+\]
+Rounding $s$ changes this choice of $\lambda$ by $o(1)$ since $N/m$
+grows as a positive power of $p$. This attains \eqref{eq:manylower}
+to $o(1)$ in that size range. At fixed positive $\lambda$ we have
+a gap between the deterministic lower bound and the random value.
+The covering threshold is a statement about independent random copies.
+It places no such logarithmic lower bound on arbitrary constructions.
+
+The rank character sums behind \eqref{eq:one} belong to the classical
+theory of bilinear forms \cite{Delsarte,Ravagnani}. We include the short
+asymptotic calculation. The main geometric issue is to construct sparse
+sets of directions meeting every $a$-space in a spanning set, while also
+controlling a high incidence moment. A first and second moment estimate
+alone would leave exceptional kernels untreated. In the random setting,
+sharp thresholds for independently sampled additive bases were studied
+by Godbole, Lim, Lyzinski and Triantafillou \cite{GLLT}. Here a single
+random map moves a whole set of $s$ points. We prove the coverage law
+uniformly in the shape of that set, then account for the extra energy
+that survives from sums inside a single copy.

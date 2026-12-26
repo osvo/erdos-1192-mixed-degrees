@@ -1,0 +1,134 @@
+\section{A covering law for random affine copies}\label{sec:avoid}
+
+In this section alone $G$ may be any finite vector space of size
+$H\to\infty$ over a prime field with $p>r$. Let $B$ be any fixed subset
+of size $s$, and let $A$ be the union of $m$ independent uniform invertible
+affine images of $B$. Assume
+\[
+ \frac{m}{(1+\log H)^2}\longrightarrow\infty,\qquad
+ \lambda=\frac{(ms)^r}{r!H}=O(\log H).
+\]
+We will prove \eqref{eq:holes} without any rank or energy hypothesis.
+
+\begin{lemma}\label[lemma]{lem:avoid}
+Let $M$ events $E_i$ be functions of subsets of a family of independent
+random objects. Join two indices if their subsets overlap. Suppose the
+maximum degree is $\Delta$, each event has probability at most $\rho$,
+and each neighboring pair has joint probability at most $\rho^2$.
+If $(\Delta+1)\rho=o(1)$, then
+\[
+ \log\Pr(\text{no event})=
+ -\sum_i\Pr(E_i)+O\big(M(\Delta+1)\rho^2\big).
+\]
+\end{lemma}
+\begin{proof}
+Write $\overline S$ for avoidance of all events indexed by $S$.
+For $i\notin S$, split $S$ into neighbors $T$ of $i$ and nonneighbors $V$.
+Induction on $|S|$ gives
+\[
+ \Pr(E_i\mid\overline S)
+ \le \Pr(E_i)(1-2\rho)^{-|T|}\le 2\rho
+\]
+for sufficiently small $(\Delta+1)\rho$. Indeed $E_i$ is independent of
+$\overline V$. If $T\ne\varnothing$, expose the avoidances in $T$
+one at a time conditional on $\overline V$, using the induction hypothesis
+at each step. If $T=\varnothing$ use independence directly. This also
+proves positivity of the conditioning probabilities, by adding the
+events of $S$ successively. The upper bound is
+$\Pr(E_i)+O(\Delta\rho^2)$.
+
+For $k\in T$ drop from $V$ the at most $\Delta$ neighbors of $k$.
+The remaining events are jointly independent of the pair $(E_i,E_k)$.
+The just-proved upper bound implies
+$\Pr(E_i\cap E_k\mid\overline V)\le\rho^2(1-2\rho)^{-\Delta}$.
+Subtracting the sum of these bounds over $k\in T$ from $\Pr(E_i)$
+and using $\Pr(\overline T\mid\overline V)\le1$ gives the matching
+lower bound $\Pr(E_i)-O(\Delta\rho^2)$. Multiply successive avoidance
+probabilities and take logarithms.
+\end{proof}
+
+\paragraphhead{Types of sums}
+Fix $j$ distinct targets, where $j$ stays bounded. A type is a vector
+$I=(I_1,\ldots,I_m)$ of nonnegative multiplicities with $\sum_i I_i=r$.
+Let $E_I$ be the event that at least one of the targets is represented
+using exactly $I_i$ terms from copy $i$. If a point lies in several
+copies, each occurrence may use any copy containing it. These events
+record exactly the presence of a target in $rA$.
+
+Write $g_i(x)=L_i x+z_i$. Given all the linear parts, the translation
+sum $\sum_i I_i z_i$ is uniform. For any two distinct types the translation
+sums are independent, since the two coefficient vectors are linearly
+independent modulo $p$. Indeed each has coordinate sum $r\ne0\bmod p$,
+so proportionality would imply equality, impossible for distinct
+vectors with entries in $[0,r]$. Therefore
+\[
+ \Pr(E_I)\le\rho=\frac{j s^r}H,\qquad
+ \Pr(E_I\cap E_{I'})\le\rho^2\quad(I\ne I').
+\]
+This uses only that for given linear parts each type supplies at most
+$s^r$ possible unshifted sums.
+
+If $|\supp I|=r$, the $j s^r$ candidates give the sharper estimate
+$\Pr(E_I)=\rho+O(\rho^2)$. Two different tuples hitting specified
+targets have joint probability at most $1/(H(H-1))$. To see this,
+choose one copy where the two input points differ. After exposing all
+other linear parts, the image of their difference is uniform nonzero.
+The required difference has probability at most $1/(H-1)$ and the
+translation costs $1/H$. Identical tuples cannot hit different targets.
+Now apply the first two inclusion-exclusion bounds.
+
+Two events depend on disjoint random maps when their supports are
+disjoint. Here $M=\binom{m+r-1}{r}$, $\Delta=O_r(m^{r-1})$, and just
+$O_r(m^{r-1})$ types have a repeated index. Since
+$\binom mr \rho=j\lambda+O_{r,j}(\lambda/m)$,
+\cref{lem:avoid} yields
+\begin{equation}\label{eq:avoid}
+ \log\Pr(\text{all $j$ targets missed})
+ =-j\lambda+O_{r,j}\big((\lambda+\lambda^2)/m\big).
+\end{equation}
+The estimate is uniform in the targets. Summing over ordered lists of
+distinct targets proves \eqref{eq:holes}.
+
+\paragraphhead{The covering threshold}
+When $H e^{-\lambda}\to\infty$, the first two factorial moments give
+$U/(He^{-\lambda})\to1$ in probability. When $H e^{-\lambda}\to0$,
+Markov's inequality gives $U=0$ with probability tending to one.
+If $H e^{-\lambda}\to w\in(0,\infty)$, each fixed factorial moment
+tends to $w^j$. For completeness, for an integer $k\ge0$ the alternating
+partial sums of
+\[
+ \sum_{i\ge0}\frac{(-1)^i}{k!\,i!}\E (U)_{k+i}
+\]
+give upper and lower bounds for $\Pr(U=k)$ by applying inclusion-exclusion
+to $\binom Uk(1-1)^{U-k}$ on $U\ge k$. Take limits at each fixed
+truncation and then let the truncation grow. The two bounds converge
+to $e^{-w}w^k/k!$.
+
+\paragraphhead{Empirical counts at fixed intensity}
+Suppose $\lambda\to\lambda_0\in(0,\infty)$. For $x\in G$ let $T_x$
+count types with $r$ distinct indices hitting $x$, counting each such
+type at most once. For $x\ne y$ and $\alpha,\beta\in[0,1]$, retain the
+hit at $x$ with probability $\alpha$ and at $y$ with probability $\beta$,
+using independent coins for each type and target. For each type with
+distinct indices take the union of its two retained events. Its
+probability is
+\[
+ (\alpha+\beta)s^r/H+O\big((s^r/H)^2\big)
+\]
+by the same two-candidate calculation. The pair bounds apply with
+$\rho=2s^r/H$. Avoidance of all retained hits gives
+\[
+ \E\big[(1-\alpha)^{T_x}(1-\beta)^{T_y}\big]
+ \ \longrightarrow\ \exp(-(\alpha+\beta)\lambda_0)
+\]
+uniformly in distinct $x,y$. Hence their counts tend jointly to two
+independent Poisson variables of mean $\lambda_0$. Indeed the means
+are bounded, so along any sequence of pairs the laws are tight,
+and the limiting probability generating function uniquely determines
+each subsequential limit by its power series coefficients.
+Applying the second moment method to the fractions of targets with
+each count yields, for fixed $d\ge0$,
+\begin{equation}\label{eq:empirical}
+ H^{-1}\#\{x:T_x=d\}
+ =e^{-\lambda_0}\frac{\lambda_0^d}{d!}+\op(1).
+\end{equation}

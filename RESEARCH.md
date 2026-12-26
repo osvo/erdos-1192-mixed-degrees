@@ -241,6 +241,50 @@ examples in separate assignments. The three data files were regenerated.
 A separate implementation also recovered the four-curve coverage counts
 at 5, 11, 31 and 41. No objection remained open in these reviews.
 
+## Matrices of bounded rank
+
+The [sixth supplement](matrix/) tests a different construction in every
+order $r\ge2$. A matrix with $a=rb$ rows can be written as a sum of $r$
+matrices of rank at most $b$. In $a$ by $2a$ matrices, frequencies of rank
+nearest $a/2$ force the normalized energy of any nonempty subset of that
+locus to be at least $(c_a-o(1))p^{\lfloor a^2/4\rfloor}$, where $c_a$ is
+one or two according to parity. A basis of critical size attains the
+leading term. The [orbit calculation](matrix/orbits.tex) uses the
+classical framework of [Delsarte](https://doi.org/10.1016/0097-3165(78)90015-8)
+and [Ravagnani](https://arxiv.org/abs/1410.1333).
+
+Two initial shortcuts were insufficient. Finding one short lift in each
+subspace does not ensure a spanning set. The incidence variance does not
+by itself bound the required high moment. The proof uses independent
+images and counts exceptional lattices by real height and rank of the
+short reductions. The [spanning and moment estimates](matrix/cones.tex)
+keep the leading constant.
+
+For several images, sums from one piece carry negligible total mass
+but can give a nonvanishing energy contribution. The [partition bound](matrix/partition.tex)
+keeps this contribution in addition to the mixed term. A first
+second-moment argument only supplied fixed-error coverage. The [avoidance
+calculation](matrix/avoidance.tex) now gives the covering window for
+arbitrary templates under independent uniform affine maps. The
+[energy argument](matrix/energy.tex) selects a template by thinning.
+The threshold concerns dependent groups of points within each copy.
+For earlier threshold results with independent points see
+[Godbole, Lim, Lyzinski and Triantafillou](https://arxiv.org/abs/1110.1745).
+
+Two AI readers checked the one-chart argument. One of them saw the
+other reader's conclusion before finishing that review. Their reports
+on the stronger coverage and energy laws were prepared separately.
+The manuscript now places the good-event indicator inside the conditional
+moment, spells out the choice of independent directions in a quotient,
+and proves convergence to the Poisson law by inclusion-exclusion.
+Both readers checked the revised spanning bound and lattice projection.
+The audit of the [finite checks](matrix/experiments.tex) included direct
+convolution, independent small-field enumeration and a rebuild of the
+seeded covering table. The largest enumeration was checked by identities
+and a rerun of the same algorithm. The simulations show finite-size
+deviations and play no role in the proof. No objection remains open
+from these checks. Neither priority nor human peer review is certified.
+
 ## Next mathematical step
 
 A proof against arbitrary order-three bases would need an additional reason
@@ -257,3 +301,10 @@ route still worth testing is to leave the common system of first, middle
 and last coordinates entirely. One would need a family of finite sets
 with small pure energy and a power saving on the number of missed
 targets, or another way to transfer them to integer bases.
+
+For matrices the random placements have a precise positive limiting
+missed fraction at bounded intensity. A specific remaining question is
+whether dependent placements can keep the mixed counts nearly uniform
+at that size while spreading the exceptional frequencies of each
+individual rank locus. No bound on the number of charts is part of
+the original Erdős problem.

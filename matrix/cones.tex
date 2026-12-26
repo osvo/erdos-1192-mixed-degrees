@@ -1,0 +1,171 @@
+\section{An extremal cone and the spanning construction}\label{sec:cone}
+
+For any set of directions $S'$ put
+\[
+ B(S')=\{u v^\tr:u\in\F_p^a,\ [v]\in S'\}.
+\]
+One nonzero representative per direction suffices. Write $B=B(S)$ for
+the set from \cref{lem:S}. Zero occurs just once as an element of $B$.
+Distinct row directions give disjoint nonzero parts, so
+\begin{equation}\label{eq:cone}
+ |B|=1+(p^a-1)|S|,\qquad
+ \hf B(\xi)=p^a K(\xi)-|S|+1,\qquad
+ K(\xi)=|S\cap\Pp(\ker\xi)|.
+\end{equation}
+The second identity follows by summing over $u$ for each $v$.
+
+\begin{lemma}\label[lemma]{lem:cone}
+For this single cone $\cR_a(B)=(c_a+o(1))p^J$.
+\end{lemma}
+\begin{proof}
+The lower bound follows from the rank argument with $b=1$ and order
+$a$. For the upper bound let $\xi$ be uniform on $G$.
+Call it good when all the integer vectors in $[-h_p,h_p]^D$ reducing
+into $\ker\xi$ together span $\R^D$. Otherwise call it bad.
+
+\paragraphhead{Good matrices}
+If $\rank\xi=t$, the lattice of all integer lifts into its kernel has
+index $p^t$. By \cref{lem:lat}(a), for good matrices
+\[
+ K(\xi)\ll_D p^{a-t}.
+\]
+Conditional on rank $t$, the kernel is uniform of dimension $D-t$.
+The probability of containing one fixed direction is
+$(p^{D-t}-1)/(p^D-1)$. Given one, the probability of a second distinct
+one is $(p^{D-t}-p)/(p^D-p)$, at most the first probability. Hence
+\[
+ \E[K\mid t]=|S|\frac{p^{D-t}-1}{p^D-1},
+ \qquad \operatorname{Var}(K\mid t)\le\E[K\mid t].
+\]
+For $t<a$, $K/p^{a-t}$ tends in probability to $\kappa_D$ under this
+rank conditioning. By \eqref{eq:cone}, $p^t\hf B(\xi)/|B|$ tends to
+one in the same sense, and on good matrices it is uniformly bounded.
+Splitting into a fixed neighborhood of one and its complement gives
+\[
+ \E\left[
+  \left|\frac{p^t\hf B(\xi)}{|B|}\right|^D
+   \1_{\good}\,\middle|\,\rank\xi=t\right]\le 1+o(1).
+\]
+The good event occurs as an indicator inside the expectation. No
+lower bound on its conditional probability is needed. By \eqref{eq:count}
+the good rank-$t$ contribution to \eqref{eq:fourier} is at most
+$(1+o(1))p^{t(a-t)}$. For $t=a$, $K=O_D(1)$ on the good event,
+so this contribution is $O_D(Hp^{-aD})=O_D(1)$.
+
+\paragraphhead{Bad matrices}
+Form the real span $L$ of the short lifts and put
+$l=\dim L<D$, $\Lambda=L\cap\Z^D$, $\delta=\det\Lambda$.
+Let $W$ be the span over $\F_p$ of the reduced short lifts, of dimension
+$k$. When $l=0$, $K=0$. Otherwise $1\le k\le l$.
+The image of $\Lambda$ modulo $p$ has dimension $l$ since
+$\Lambda\cap p\Z^D=p\Lambda$. Inside $\Lambda$ the preimage of $W$
+has determinant $\delta p^{l-k}$ and contains $l$ independent short
+lifts. By \cref{lem:lat}(a) and the volume bound on these $l$ vectors,
+\begin{equation}\label{eq:badpoint}
+ K\ll_D\frac{h_p^l}{\delta p^{l-k}}
+ \le\frac{p^{k-l/2}}{\delta},
+ \qquad 1\le\delta\ll_D h_p^l.
+\end{equation}
+The lower bound on $\delta$ follows, for example, from a nonzero integer
+maximal minor of an integer basis matrix.
+
+For fixed $L$ there are at most $\br{l}{k}\ll_D p^{k(l-k)}$ choices of
+$W$. A uniform $\xi$ annihilates any fixed $W$ with probability $p^{-ak}$.
+This is an unconditional probability. For $\delta\in[R,2R)$, the count
+of $L$ in \cref{lem:lat}(b) cancels the factor $R^{-D}$ from raising
+\eqref{eq:badpoint} to the power $D$. Summing dyadically gives
+\begin{align}
+ \E[K^D\1_{\bad}]
+ &\ll_D (1+\log p)^{D+1}
+     \sum_{1\le k\le l<D}p^{D(k-l/2)+k(l-k)-ak}\notag\\
+ &\ll_D (1+\log p)^{D+1}
+     \sum_{1\le k\le l<D}p^{(l-k)(k-a)}
+   =o(p^J).\label{eq:bad}
+\end{align}
+Indeed the exponent is nonpositive for $k\le a$, and otherwise is at
+most $\lfloor(a-1)^2/4\rfloor<J$ because $l\le2a-1$.
+Since $|B|\asymp p^{2a}$
+and $H=p^{aD}$, the bad contribution to \eqref{eq:fourier} is at most
+a constant times $1+\E[K^D\1_{\bad}]$. Only the $c_a$ good-rank bounds
+with $t\in\cT$ can contribute on the main scale.
+\end{proof}
+
+\subsection{From one point to a basis in every subspace}
+
+Let $u\ge a^2+a$ be fixed. Take $u$ independent uniform elements of
+$\GL_D(\F_p)$ and let $S^*$ be the union of their images of $S$.
+For any fixed $a$-space $W$, each image meets $\Pp(W)$, by \cref{lem:S}.
+Choose one direction uniformly from each intersection, independently
+given the images. By the action of the stabilizer of $W$, the resulting
+directions are independent and uniform in $\Pp(W)$. If the union fails
+to span $W$, they all lie in one of its $O_a(p^{a-1})$ hyperplanes.
+Each such hyperplane has proportion at most $p^{-1}$ of the directions.
+Thus the probability of failure for any $W$ is
+\[
+ O_a(p^{a^2+a-1-u})=O_a(p^{-1}).
+\]
+The auxiliary choices of directions only bound the failure probability
+for a fixed $W$. They need not be consistent across different spaces.
+
+Each pair of images has expected overlap
+$|S|^2/|\Pp(\F_p^D)|=O_D(p)$. With probability tending to one the total
+overlap is $o(p^a)$, so fix a spanning choice with
+$|S^*|\sim u\kappa_D p^a$. Every matrix has row space inside an
+$a$-space $W$ and expands on a basis of $W$ chosen from $S^*$.
+Consequently $aB(S^*)=G$.
+
+For nonnegative functions, pointwise domination implies domination
+of every $E_j$ by convolution. Bound the indicator of $B(S^*)$ by
+the sum of the $u$ cone indicators. Those cones are linearly equivalent
+to $B$. By the triangle inequality in the Fourier $2a$-norm,
+\[
+ \cR_a(B(S^*))^{1/(2a)}
+ \le\frac{u|B|}{|B(S^*)|}\,\cR_a(B)^{1/(2a)} .
+\]
+The prefactor tends to one. The lower bound of \cref{thm:one} again
+applies at order $a$.
+
+\subsection{Sums of cones for arbitrary rank}
+
+Rotate $b$ copies of $S^*$ independently by uniform elements of
+$\GL_D(\F_p)$ to obtain $S_i$. Write $B_i=B(S_i)$ and $A=B_1+\cdots+B_b$.
+All members of $A$ have rank at most $b$. Every $a$-space $W$ has a
+basis using $r$ directions from each $S_i$. After $ir$ independent
+choices the next intersection spans the quotient of dimension $a-ir$,
+so we can take $r$ independent new directions when $i<b$. Expanding
+the rows of a target matrix in this basis and grouping one term from
+each cone into each of $r$ sums proves $rA=G$.
+
+We verify that the rotations can be chosen with
+\begin{equation}\label{eq:inject}
+ |A|\sim\prod_{i=1}^b |B_i|.
+\end{equation}
+Given the rotations, take one independent uniform nonzero tensor from
+each $B_i$. Averaging over the rotations, their row directions $[v_i]$
+are independent uniform projective points. Their column directions are
+also independent uniform and independent of the row directions. Both
+families are linearly independent with probability $1-o(1)$.
+For fixed $S_i,[v_i]$, each other direction of $S_i$ belongs to
+$\Pp(\Span(v_1,\ldots,v_b))$ with probability $O_D(p^{b-D})$, by
+symmetry under the stabilizer of $[v_i]$ and the size of a projective
+$(b-1)$-space. A union bound costs $O_{a,b,u}(p^{b-a})=o(1)$.
+
+On the resulting event the sum has rank $b$ and its row space is
+$\Span(v_1,\ldots,v_b)$. Any decomposition using the prescribed $b$
+cones must use $b$ nonzero terms whose row directions lie in this
+space. Only $[v_i]$ is available to the $i$th cone. The coefficients
+relative to fixed row representatives are unique, so all tensors
+are determined. Averaging selects rotations for which a $1-o(1)$
+fraction of tuples have unique sums, with zero terms negligible.
+This proves \eqref{eq:inject}.
+
+Finally $\1_A\le\1_{B_1}*\cdots*\1_{B_b}$. By monotonicity,
+\eqref{eq:fourier} and H\"older with $b$ equal exponents,
+\[
+ \cR_r(A)
+ \le\left(\frac{\prod_i|B_i|}{|A|}\right)^{2r}
+      \prod_{i=1}^b \cR_a(B_i)^{1/b}
+ \le (c_a+o(1))p^J .
+\]
+The cardinality follows from \eqref{eq:inject}. This completes
+\cref{thm:one}.

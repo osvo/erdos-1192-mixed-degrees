@@ -1,0 +1,148 @@
+\section{The energy law for several charts}\label{sec:mix}
+
+Return to the matrix group and the hypotheses of \cref{thm:many}(ii).
+They imply $m/(1+\log H)^2\to\infty$ and $s\to\infty$ since
+$J/(2r-1)<2ab$. Use the preceding section with $n=ms$.
+For random copies of any fixed $B\subseteq\cL$ of size $s$, set
+\[
+ F=\sum_{i=1}^m\1_{g_iB},\qquad A=\supp F.
+\]
+The expected number of pairs of coincident points from distinct copies
+is $\binom m2 s^2/H=o(n)$ since $n=O((H\log H)^{1/r})$.
+Delete duplicate occurrences, keeping one per point, to obtain disjoint
+pieces $A_i\subseteq g_iB$ with $\sum_i|A_i|=|A|=n(1+\op(1))$.
+
+\subsection{The lower bound in probability}
+
+If $\lambda\to\infty$, \cref{thm:many}(i) gives the required lower
+bound on $\cR_r(A)$, since $\lambda(|A|)/\lambda\to1$ in probability.
+Suppose instead that $\lambda\to\lambda_0\in(0,\infty)$. The deleted
+occurrences participate in at most
+$r(n-|A|)n^{r-1}=\op(H)$ ordered tuples, where $\op(H)/H\to0$
+in probability. Only this many targets can lose any successful type.
+At all other targets the mixed count from $r$ distinct pieces is at
+least $r!T_x$. Indeed, different successful types after deletion give
+different subsets of pieces, and every chosen tuple admits all $r!$
+permutations since the pieces are disjoint.
+
+Keep just targets with $T_x\le L$ for fixed $L$. By \eqref{eq:empirical}
+the contribution of these mixed representations to $H E_r(A)/n^{2r}$
+is bounded below by
+\[
+ \frac1{\lambda_0^2}\sum_{d=0}^L d^2 e^{-\lambda_0}
+    \frac{\lambda_0^d}{d!} -\op(1).
+\]
+Taking arbitrarily large fixed $L$ shows that for every $\eta>0$ the
+probability of a contribution less than $1+1/\lambda_0-\eta$ tends to
+zero. We may add the all-in-one-piece contribution \eqref{eq:pure},
+adjusted by $(|A|/n)^{2r}=1+\op(1)$. These types of tuples are disjoint
+and all cross terms are nonnegative. In both regimes, and hence by
+subsequences for the full range of $\lambda$,
+\begin{equation}\label{eq:lowprob}
+ \frac{H E_r(F)}{n^{2r}}\ \ge\ \frac{H E_r(A)}{n^{2r}}
+ \ \ge\ 1+\frac{c_a}{K^{2r-1}}+\frac1\lambda-\op(1).
+\end{equation}
+Here and below the last notation in a lower bound means that the
+negative part of the difference tends to zero in probability.
+
+\subsection{Thinning an extremal basis}
+
+Take $B_0\subseteq\cL$ from \cref{thm:one}, with $n_0=|B_0|\asymp N$.
+For $1\le d\le r$ write $Q_d(B)=H^{-1}\sum_\xi|\hf B(\xi)|^{2d}
+=E_d(B)$. We have $s/n_0\to0$. Put
+\[
+ V=\frac{s^{2r}p^J}{H},\qquad
+ \frac{V}{s^r}=\frac{r!\lambda p^J}{m^r}
+       \asymp_{K,r}\lambda m^{r-1}\longrightarrow\infty.
+\]
+Independently keep each element of $B_0$ with probability $s/n_0$,
+giving $B'$. For each $\xi$ the centered sum
+$\hf{B'}(\xi)-(s/n_0)\hf{B_0}(\xi)$ has expected $2d$-th absolute
+moment $O_r(s^d)$. In its expansion no index occurring only once can
+survive independence and centering. Each of the at most $d$ distinct
+indices contributes an absolute moment at most $s/n_0$, by the variance
+bound and absolute value at most one for a centered Bernoulli variable.
+
+By Markov's inequality on the frequency averages for all $d$ and the
+variance bound for the size, we may fix $B'$ with all such average
+moments $O_r(s^d)$ and $\big||B'|-s\big|=O_r(\sqrt s)$.
+Adding or removing at most this many points in $B_0$ gives a set $B$
+of size exactly $s$. This changes each Fourier coefficient by
+$O_r(\sqrt s)$ and preserves the bounds on the centered error.
+Minkowski's inequality at order $2r$ gives
+\[
+ Q_r(B)^{1/(2r)}
+ \le \big((c_a+o(1))V\big)^{1/(2r)}+O_r(\sqrt s),
+ \qquad Q_r(B)\le(c_a+o(1))V.
+\]
+For $1<d<r$, interpolate the second and $2r$-th absolute moments of
+$(s/n_0)\hf{B_0}$ to obtain
+\begin{align}
+ Q_d(B)
+ &\ll_{r,b} s^d+
+   (s^2/n_0)^{(r-d)/(r-1)} V^{(d-1)/(r-1)}\notag\\
+ &= o\big(s^{(r-d)/(r-1)} V^{(d-1)/(r-1)}\big).\label{eq:inter}
+\end{align}
+The two savings use $V/s^r\to\infty$ and $s/n_0\to0$, respectively.
+Also $Q_1(B)=s$. This fixes the deterministic template.
+
+As a separate application, the same thinning estimate before absorption
+gives $Q_r(B)\ll_{r,b} s^{2r}p^J/H+s^r$ whenever $s\to\infty$ and
+$s\le n_0$. At $s=\lfloor N p^{-J/(2r)}\rfloor$ this is $O_{r,b}(H)$,
+attaining the finite one-chart size bound under that energy constraint.
+
+\subsection{Upper bound and concentration}
+
+Fix $\xi\ne0$. The summands of $\widehat F(\xi)$ are independent with
+a uniform translation phase multiplying $\hf B$ at a uniform nonzero
+frequency. Since $p>r$, in expanding $|\widehat F(\xi)|^{2r}$ only
+terms with equal positive and negative multiplicities at every index
+survive the translation average. A matched multiplicity $d$ contributes
+at most $H Q_d(B)/(H-1)$.
+
+The terms using one index have expected sum at most
+$(c_a+o(1))mV$. Those using $r$ distinct indices have $(m)_r r!$
+ordered choices and cost at most $(r!+o(1))n^r$.
+If $1<h<r$ indices occur, their positive multiplicities $d_1,\ldots,d_h$
+sum to $r$. At least one lies strictly between $1$ and $r$.
+Use \eqref{eq:inter} for these, and $Q_1(B)=s$ for the others.
+Up to a bounded factor for each of boundedly many patterns we get
+\[
+ m^h\prod_{i=1}^h Q_{d_i}(B)
+ =o\left((mV)^{(r-h)/(r-1)}
+          (n^r)^{(h-1)/(r-1)}\right)
+ =o(n^{2r}/H).
+\]
+Indeed $H mV/n^{2r}=p^J/m^{2r-1}$ and $H/n^r=1/(r!\lambda)$
+are bounded. Summing over the nonzero frequencies in \eqref{eq:fourier}
+and including $\widehat F(0)=n$ proves
+\[
+ \E\frac{H E_r(F)}{n^{2r}}\le
+ 1+\frac{c_a}{K^{2r-1}}+\frac1\lambda+o(1).
+\]
+By \eqref{eq:lowprob} the negative part relative to the displayed
+main term tends to zero in probability and is bounded by that bounded
+main term. Thus its expectation tends to zero, and the upper bound
+forces the same for the positive part. This proves concentration.
+Squeeze $H E_r(A)/n^{2r}$ between the same bounds and use $|A|/n\to1$
+in probability. This proves \cref{thm:many}(ii).
+
+\begin{corollary}\label[corollary]{cor:near}
+For every fixed $0<\eps<1$, there are sets $A$ of size $O_{r,b,\eps}(N)$
+in $O_{r,b,\eps}(p^{J/(2r-1)})$ charts with
+$\cR_r(A)\le1+\eps$ and $|rA|\ge(1-\eps)H$.
+Any sets of size $\gg N$ with $E_r(A)=O(H)$ require
+$\Omega(p^{J/(2r-1)})$ charts, even to contain any fixed positive
+fraction of their elements.
+\end{corollary}
+\begin{proof}
+Choose $K$ and then a fixed limiting $\lambda_0$ large enough that
+$c_a/K^{2r-1}+1/\lambda_0<\eps$. Apply \cref{thm:many}(ii)
+and Cauchy--Schwarz. For necessity apply \eqref{eq:pure} to the
+covered subset and use monotonicity.
+\end{proof}
+
+For fixed intensity the random model has a positive limiting missed
+fraction. At its full-coverage threshold the unnormalized energy is of
+order $H(\log H)^2$, since $n^r\asymp H\log H$ there. These two regimes
+leave open the simultaneous requirements of the integer problem.

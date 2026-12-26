@@ -1,0 +1,86 @@
+\section{Frequencies of prescribed rank}\label{sec:lower}
+
+For $\ee(x)=\exp(2\pi i x/p)$ use the entrywise inner product on $G$
+and the unnormalized transform
+\[
+ \widehat F(\xi)=\sum_X F(X)\ee(\langle \xi,X\rangle).
+\]
+By orthogonality and convolution,
+\begin{equation}\label{eq:fourier}
+ E_j(F)=H^{-1}\sum_{\xi\in G}|\widehat F(\xi)|^{2j},
+ \qquad
+ \cR_j(F)=\sum_{\xi\in G}\left|
+ \frac{\widehat F(\xi)}{\widehat F(0)}\right|^{2j}.
+\end{equation}
+For fixed dimensions the number $\br{d}{k}$ of $k$-subspaces of
+$\F_p^d$ is $(1+O(p^{-1}))p^{k(d-k)}$, by counting ordered bases.
+Factoring a matrix of rank $t$ as $UV^\tr$ with both factors of
+column rank $t$, and dividing by $|\GL_t(\F_p)|$, gives the count
+\begin{equation}\label{eq:count}
+ L_t=\prod_{i=0}^{t-1}
+ \frac{(p^a-p^i)(p^D-p^i)}{p^t-p^i}
+  =(1+O_a(p^{-1}))p^{t(3a-t)} .
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:rank}
+Let $X$ have rank $h$, with $h+t\le a$. For $\xi$ uniform on the
+rank-$t$ matrices,
+\[
+ \E_\xi\ee(\langle \xi,X\rangle)
+   = p^{-ht}\big(1+O_a(p^{-1})\big).
+\]
+\end{lemma}
+\begin{proof}
+Take $U\in M_{a,t}$ and $V\in M_{D,t}$ independently and uniformly of
+column rank $t$. The factorization above gives the required uniform
+distribution. Set $C=X^\tr U$. Temporarily take $V$ unrestricted and
+insert
+\[
+ \1_{\ker V=0}=\sum_{Y\le\ker V}(-1)^j p^{j(j-1)/2},
+ \qquad j=\dim Y .
+\]
+Indeed, for $d=\dim\ker V$ the sum is
+$\prod_{i=0}^{d-1}(1-p^i)$, by expanding the product using the
+Gaussian binomial identity. This identity follows by induction on $d$
+from $\br{d}{j}=\br{d-1}{j}+p^{d-j}\br{d-1}{j-1}$,
+obtained by splitting at a fixed hyperplane, with out-of-range counts
+zero.
+
+For fixed $Y$ the event $Y\le\ker V$ has probability $p^{-Dj}$.
+Given this event, the rows of $V$ are independent uniform vectors in
+$Y^\perp$. The phase $\ee(\langle V,C\rangle)$ then averages to the
+indicator that every row of $C$ lies in $Y$. For $Y=0$ the probability
+of this last event over the full-rank $U$ is
+\[
+ \Pr(X^\tr U=0)=\prod_{i=0}^{t-1}
+ \frac{p^{a-h}-p^i}{p^a-p^i}
+ =(1+O_a(p^{-1}))p^{-ht}.
+\]
+For a $j$-space $Y$ it is $O_a(p^{-h(t-j)})$, since the unrestricted
+$U$ gives exactly $p^{-h(t-j)}$ by imposing the equations on a basis
+of $Y^\perp$, and conditioning on full column rank costs a bounded
+factor. Summing over all $Y$ of dimension $j>0$, the exponent relative
+to $p^{-ht}$ is
+\[
+ j(t-j)+j(j-1)/2-Dj+hj
+ = j(t+h-D)-j(j+1)/2\le-1.
+\]
+Finally divide by the probability that $V$ has full column rank,
+$1+O_a(p^{-1})$. The average is real since the orbit is stable under
+negation.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound in \cref{thm:one}]
+By affine invariance take $A\subseteq\cL$. Put
+$\cT=\{\lfloor a/2\rfloor,\lceil a/2\rceil\}$, a set of size $c_a$.
+For $t\in\cT$ and $h\le b$ we have $t+h\le a$, since $b\le\lfloor a/2\rfloor$.
+Averaging \cref{lem:rank} over $X\in A$ gives a mean at least
+$(1-O_a(p^{-1}))p^{-bt}$ for $\hf A(\xi)/|A|$ on this orbit.
+Convexity in \eqref{eq:fourier} bounds its contribution below by
+\[
+ (1-O_a(p^{-1}))p^{t(3a-t)-2rbt}
+ =(1-O_a(p^{-1}))p^{t(a-t)}
+ =(1-O_a(p^{-1}))p^J.
+\]
+Sum over the distinct ranks in $\cT$.
+\end{proof}

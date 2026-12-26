@@ -9,6 +9,17 @@ The question asks for an additive basis of every order with a linear bound on
 the second moment of its representation function. The case of unrestricted
 bases of order three remains open.
 
+## Matrix bases for every order $r\ge 2$
+
+[Sharp additive energy for bases of matrices of bounded rank](matrix/matrix.pdf)
+determines the optimal leading term for sets in one rank locus.
+It is attained by bases at the critical size. The [proof and code](matrix/)
+also quantify the number of affine images needed to avoid this penalty.
+For independent random copies, the paper gives a Poisson law for missing
+sums at the covering threshold and computes the limiting normalized
+energy for a suitable choice of template. At critical size the random
+model still leaves a positive proportion uncovered.
+
 ## Supplements for all orders $r\ge 3$
 
 [Affine recovery in mixed sums forces large pure energy](recovery/recovery.pdf)
