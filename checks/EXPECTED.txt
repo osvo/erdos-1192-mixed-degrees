@@ -1,0 +1,21 @@
+Gram checks: 2862
+Reduced polynomials: 477  interpolation samples: 119565
+row 0, initial permutations: 50352
+row 1, initial permutations: 368040
+row 2, pairs=2, group=4, initial permutations=8
+row 2, pairs=3, group=24, initial permutations=48
+row 2, pairs=4, group=192, initial permutations=384
+row 2, pairs=5, group=1920, initial permutations=3840
+row 2, pairs=6, group=23040, initial permutations=46080
+p=23  total=148035889  ordered triples per test=148035889
+mask 0: 11743550
+mask 1: 35008562
+mask 2: 34937235
+mask 3: 2464263
+mask 4: 8891941
+mask 5: 27475009
+mask 6: 27446464
+mask 7: 68865
+omitted by all three: 11743550
+Slices: 129  targets: 2967  missing: 251
+All masks agree with the direct enumeration.

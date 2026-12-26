@@ -1,0 +1,154 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Mixed degrees in weighted sums of quadratic moment graphs},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Weighted sums of moment graphs}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Pj}{\mathbb P}
+\newcommand{\bark}{\overline k}
+\newcommand{\kk}{\widetilde K}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\one}{\boldsymbol 1}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ang}[2]{\langle #1,#2\rangle}
+\newcommand{\size}[1]{\lvert #1\rvert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\om}{\smallsetminus}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ADDITIVE COMBINATORICS\quad / \quad ERD\H OS PROBLEM 1192}\\[10pt]
+{\LARGE\bfseries\color{ink}Mixed degrees in weighted sums\\[2pt] of quadratic moment graphs}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 26 December 2026\quad$\cdot$\quad Research manuscript for review}
+\end{center}
+\begin{abstract}
+We study sums of three weighted graphs over the plane over a finite
+field. Each graph records the linear and quadratic moments of its input
+and one polynomial of degree between three and a fixed bound $D$.
+For large characteristic, any list of $m\le c_D\log q$ such sums with
+independent translations misses at least $q^6/K_D^m$ targets.
+Weights may sum to zero, and the degrees can vary within and between
+sums. We separate critical values by size and combine the resulting
+inertia actions while preserving earlier exclusions. The same argument
+removes the degree and sign conditions in a nine-dimensional model
+of polynomial families of lines. The resulting obstruction to
+concentration of ternary bases leaves the unrestricted question of
+Erd\H os open.
+\end{abstract}
+
+\section{Results and context}\label{sec:intro}
+Write $k=\F_q$ and $p=\operatorname{char} k$. Identify symmetric
+two-by-two matrices with three coordinates, without duplicating
+the off-diagonal entry. For $X\in k^2$ a column, define
+\[
+ B(\lambda,f)=
+ \{(\lambda X,\lambda XX^\tr,f(X)):X\in k^2\}
+ \ \subset k^2\times\Sym_2(k)\times k.
+\]
+Here $\lambda\in k^\times$ and $f\in k[x,y]$. A test is a set
+$u+B(\lambda_1,f_1)+B(\lambda_2,f_2)+B(\lambda_3,f_3)$.
+All the data may vary from test to test. In particular the same
+graph may be used more than once.
+\begin{theorem}\label{th:six}
+Fix $D\ge3$. There are constants $c_D>0$ and $K_D>1$ such that,
+for $p>4D+6$ and sufficiently large $q$ depending only on $D$,
+the union of any $1\le m\le c_D\log q$ tests with
+$3\le\deg f_i\le D$ misses at least $q^6/K_D^m$ points of $k^6$.
+\end{theorem}
+For example, the triples of weights $(1,1,-2)$ and
+$(b,b,-2b)$, with $b$ a nonsquare, have opposite product characters.
+At coincident first five translation coordinates their determinant
+conditions accept opposite classes of nonsingular targets.
+\Cref{th:six} applies even if both triples have degree three
+and a third test, with weights $(1,1,1)$, has degree four.
+For the corresponding nine-coordinate example take all the
+functions $\alpha,g$ of \eqref{eq:nine} to be zero. Then neither
+alternative of \cite[Theorem~1]{Weights} holds. Both product
+characters occur at the same low translation, and retaining either
+one leaves a degree-three zero-weight test in the same group as a
+degree-four test. We give an explicit example in \cref{sec:example}.
+
+Erd\H os \cite[p.~99, (10)]{Erdos} asked whether, for each $r\ge2$,
+there exists $A\subseteq\Z_{\ge0}$ for which the number $f_{r,A}(n)$
+of ordered $r$-tuples of members summing to $n$, with repeats allowed,
+satisfies
+\begin{equation}\label{eq:erdos}
+ f_{r,A}(n)>0\ \text{for all sufficiently large }n,\qquad
+ \sum_{0\le n\le x} f_{r,A}(n)^2=O_r(x)\quad(x\ge1).
+\end{equation}
+This is the formulation in \cite{Catalogue}. Finitely many exceptions
+can be filled by adjoining finitely many elements including zero.
+Indeed the $2r$-th power of the $L^{2r}$ norm of the exponential sum
+of $A\cap[0,x]$ is bounded by the second moment through $rx$, and
+the triangle inequality absorbs a fixed finite set. Ruzsa
+\cite{Ruzsa} settled order two. Our results concern one strategy
+for order three.
+
+For finite $A$ in an abelian group write $E_3(A)$ for the number of
+ordered pairs of ordered triples in $A$ having equal sum.
+Hong \cite[Section~16]{Hong} gives a determinant obstruction for
+graphs with a common quadratic projection and proves
+$E_3(B(\lambda,f))=O_D(q^6)$ in the range of \cref{th:six}.
+Thus individual graphs have the relevant energy scale.
+The common-projection argument alone does not exclude lists with
+opposite determinant tests. Previous notes \cite{Lines,Weights}
+studied how the final coordinate can exclude simultaneous
+representations. In the notation of \cite[Theorem~1]{Weights},
+the restrictions concern the signs for tests of total weight zero or,
+alternatively, the maximum residual degree within a group sharing an
+affine function. We dispense with both restrictions. We also give
+the argument for \cref{th:six} independently of these notes.
+
+\paragraphhead{Outline}
+At a generic target the first five equations give two families of
+triangles. Each remaining equation is either a Laurent polynomial
+equation with conjugate poles or a polynomial equation on an affine
+line. We use a valued field in which the latter equations fall into
+a finite sequence of distinct radii. At each radius the reductions
+have a common explicit form up to a scalar. We choose a permutation
+moving every root away from its group of roots specializing to the
+same point at zero. At smaller radii those groups are preserved.
+The main interference to rule out comes from critical values of
+higher-degree Laurent polynomials. \Cref{lem:separation} handles this
+using the derivatives of the critical value itself. The final
+finite-field count uses an effective Lang--Weil estimate.
+
+\input{transport}
+\input{scales}
+\input{assembly}
+\input{applications}
+\input{references}
+\end{document}

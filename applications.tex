@@ -1,0 +1,302 @@
+\section{Counting omitted targets}\label{sec:count}
+Here is the passage from one permutation to a bound independent
+of the coefficients. This is the full-list construction used in
+\cite[Section~6]{Dot} and \cite[Lemma~3]{Weights}.
+\begin{lemma}\label[lemma]{lem:count}
+Let $n,b,e$ be fixed positive integers. Consider $m$ polynomial maps
+$\A^n\to\A^n$ over $k$ of degree at most $e$. Over one generic
+target each has at most $b$ geometric preimages, all with invertible
+Jacobian. Suppose an automorphism over the target function field
+acts on $\bark$ by $q$-power Frobenius and fixes no point of any
+generic list. Then for $1\le m\le c\log q$ and sufficiently large
+$q$, at least $q^n/(4b!)^m$ rational targets lie outside all the
+images of $k^n$. Here $c>0$ and the field size threshold depend
+only on $n,b,e$.
+\end{lemma}
+\begin{proof}
+A map with empty generic list has image in a proper closed set of
+degree at most $\max(2,e)^n$. Indeed its graph has that degree bound
+by B\'ezout, and linear projection does not increase the degree of
+the image closure. It costs $O_{n,e}(q^{n-1})$ rational targets by
+the affine degree bound \cite[Section~4]{GJVZ}. Ignore such maps
+temporarily.
+
+For each remaining map mark an ordered list of separate variables,
+one $n$-tuple for each geometric preimage. Equate the output on
+every mark to a single common target. Require the marks within
+each list to be distinct and all their Jacobians nonzero.
+Over $\bark$ take the closure of the generic tuple of all marks
+in any one ordering, including the target. Its dimension is $n$,
+since each coordinate is algebraic over the target. It is a
+component of the incidence equations, because on the stated open
+set each fiber is finite. Indeed each marked preimage is isolated
+by the Jacobian condition. Its degree is at most $J^m$ for
+$J=\max(2,e)^{nb}$ by affine B\'ezout.
+
+For each cycle of length $a$ of the given automorphism, order the
+marks along the cycle. With $(b_j)_{1\le j\le a}$ a $k$-basis of
+$\F_{q^a}$ make the invertible change of variables
+\[
+              x_i=\sum_{j=1}^a b_j^{q^i}y_j,\qquad 0\le i<a
+\]
+in each coordinate. Invertibility follows from separability.
+The automorphism fixes all the new coordinates of the generic
+tuple. Thus the transformed component has Frobenius-stable ideal
+and descends to $k$. For example its ideal in each bounded degree
+has a unique reduced row echelon basis in a fixed monomial order,
+so the coefficients of this basis are fixed by Frobenius.
+At any rational point in the new coordinates, Frobenius acts on
+the old marks by the prescribed cycles. If the open conditions
+hold, none of the marks is rational.
+
+By effective Lang--Weil \cite[Theorem~4.6]{GJVZ},
+\cite[Theorem~7.1]{CM}, at least
+\[
+ q^n-O_{n,b,e}\big(J^{2m}q^{n-1/2}
+             +J^{13m/3}q^{n-1}+mJ^m q^{n-1}\big)
+\]
+rational points satisfy the open conditions. For the last error
+term, each failed distinctness condition lies in one proper
+linear section and each failed Jacobian condition in a proper
+section of bounded degree. There are $O_b(m)$ such sections.
+Take $c$ small so this bound is at least $q^n/2$ and
+$q>2(n+1)J^{2m}$.
+
+A special fiber cannot have more distinct simple preimages than
+the generic list. Otherwise perturb the target simultaneously by
+$n$ independent formal variables and lift all these preimages by
+the formal implicit function theorem. Their distinct constant terms
+give too many distinct preimages over a field extension of the
+generic point. Thus each marked list exhausts the simple preimages
+and each target under consideration occurs at most $(b!)^m$ times.
+The Jacobian determinant of each dominant map is a nonzero polynomial
+of bounded degree, so its singular rational inputs cost
+$O_{n,e}(q^{n-1})$ by the polynomial grid bound. Removing their
+images and the images set aside at the start leaves at least
+\[
+                    q^n/(2(b!)^m)-O_{n,b,e}(mq^{n-1})
+\]
+omitted targets. Decrease $c$ if necessary. With no marks the
+same proof uses target space as the component.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:six}]
+Use the map in the six input coordinates of the three $X_i$.
+Each of the two components of \eqref{eq:gram} gives at most $2D$
+generic preimages by \eqref{eq:parabola} and \eqref{eq:laurent}.
+A constant map on a component gives none. A nonconstant rational
+map of degree less than $p$ is separable, and the generic value
+avoids omitted parameters and critical values. At an invertible $M$,
+$M^\tr\Lambda\,dM$ can be any matrix with first column zero.
+Adding its transpose gives all five low variations. The last
+derivative on the remaining tangent line is nonzero by simplicity,
+so the full Jacobian is invertible. Now use \cref{prop:lift} and
+\cref{lem:count} with $n=6$, $b=4D$, $e=D$.
+\end{proof}
+
+\begin{remark}\label[remark]{rem:max}
+In \cref{th:six} it suffices that the maximum degree in each
+triple be at least three, allowing any lower-degree summands.
+The expansion \eqref{eq:forms} uses only the top degree of the
+triple. In \cref{lem:separation} the unique exceptional index may
+have two companions of arbitrarily low degree. The individual
+lower bound on the degrees is natural for the energy question,
+since graphs of degree at most two lie in affine hyperplanes.
+\end{remark}
+
+\section{An application to polynomial families of lines}\label{sec:nine}
+Consider the following nine-dimensional pieces, including their
+translates, studied in \cite{Lines,Weights}:
+\begin{equation}\label{eq:nine}
+ \{(\lambda X,\lambda XX^\tr,u,uX+g(X),\alpha(X)u+f(X)):
+                       X\in k^2,\ u\in k\}.
+\end{equation}
+The scalar polynomials $\alpha,f$ and the two entries of $g$ have
+degree at most $D$. The weight $\lambda$ is nonzero. Whenever
+$\alpha(X)=a+LX$ is affine, require $\deg(f-Lg)\ge3$.
+This condition is exactly affine spanning, by comparing coefficients
+of $u$ in a putative affine relation and then comparing the remaining
+monomials. As before a test is a translate of a sum of three pieces.
+\begin{theorem}\label{th:nine}
+For $p>4D+6$ and sufficiently large $q$, any $1\le m\le c_D\log q$
+such tests miss at least $q^9/K_D^m$ common targets. The constants
+can be chosen the same for \cref{th:six,th:nine}.
+\end{theorem}
+\begin{proof}
+We use the rigidity and degree results of \cite[Lemmas~7--8]{Lines}
+and the separation of affine functions in \cite[Lemma~4]{Weights}.
+We specify the reduction, including how the common low action enters.
+
+Call the last four target coordinates $h_0,H,h_3$ with $H$ a
+two-column. At a generic triangle solve
+$c+LX_i=\alpha_i(X_i)$ by invertibility of $M$. The equations in
+$h_0,H$ first determine all $u_i$ by $M^\tr$. The remaining equation
+becomes
+\[
+ h_3=c h_0+LH+R,\qquad
+ R=\sum_i(f_i(X_i)-Lg_i(X_i))+d_0(c,L),
+\]
+where $d_0$ is affine from the translation. If the three $\alpha_i$
+are one affine function $\alpha=a+LX$, then $c=a$ and $L$ is its
+linear part throughout the fiber. Apply \cref{prop:lift} to the
+six-dimensional tests with residuals $f_i-Lg_i$ and common variable
+$v_\alpha=h_3-a h_0-LH$ within each such group. Use the union of
+these lists to choose the low lift on $K_0$ before separating the
+variables. Thus each prescribed permutation extends the same low
+lift. If there are no such groups, any low lift will do.
+
+On any other test the projective image of $[c:L:-1:R]$ on each
+generic component is an integral curve of degree between two and
+$B=4D+6$ over $K_0$, by the rigidity and degree lemmas just cited.
+For the generic version, a nonzero minor on the six-dimensional
+space of ordered triangles cannot vanish on an entire component
+above the generic five low coordinates. Such a component would
+give a locus of dimension at least six in its zero set.
+The parameter degree bound also follows directly from Cramer's
+rule. The determinant of $M$ is constant on each component and
+the minors have at most two factors from the $X_i$. On the torus
+the exponents in the final expression are between $-2D-2$ and
+$2D+2$. On the affine line its degree is at most $4D+4$.
+
+For clarity, the combination argument of \cite[Lemma~4]{Weights}
+works as follows. Extend the low lift arbitrarily, fixing the high
+variables. Over $K_0(h_0,H,h_3)$ the finite branch hyperplanes
+$v_\alpha=\beta$ are distinct across different $\alpha$ because
+their normals differ. Inertia at a generic point of one acts only
+on its group among the affine groups and projects onto the usual
+inertia there, by extension by independent variables.
+These finite inertia groups normally generate each group. The
+quotient would otherwise give a nontrivial tame cover of the
+projective line branched only at infinity, impossible by
+Riemann--Hurwitz. Tameness holds since all the degrees are less
+than $p$. We can therefore realize the required permutations on
+all the affine groups.
+
+Following the hyperplane method of \cite{Sections}, for each
+remaining component preserved by the low lift take the
+section of its image curve by the generic hyperplane with
+coefficients $(h_0,H^\tr,h_3,1)$. Identify equal curves. Each
+distinct curve of degree $b$ has full symmetric section group
+on $b$ letters \cite[Theorem~2 and Section~2]{Entin}. Indeed
+$b<p$ and $p$ is odd, so a nonlinear curve is reflexive by the
+generic contact criterion. The locus of its tangent hyperplanes
+is a nonlinear irreducible hypersurface, distinct for distinct
+curves by biduality. At its generic point there is one ordinary
+tangency and the other contacts are simple. The hyperplanes
+through singular points or shared points lie on finitely many
+linear divisors, as do the earlier finite branch hyperplanes.
+Thus generic inertia on this hypersurface gives a transposition
+on just this section, fixing all the other sections and affine
+roots. In a local coordinate the ordinary contact is a double
+root split by varying the constant term to first order.
+Conjugation gives independent symmetric actions. Make each
+section permutation a $b$-cycle. This moves every preimage since
+each maps equivariantly to a point of the section. Components
+exchanged by the low lift already have no fixed preimages.
+
+Each of the two components gives at most $B$ preimages by the
+parameter bounds. The Jacobian argument for \cref{th:six} applies,
+with an extra invertible block $M^\tr$ in the $u_i$. Apply
+\cref{lem:count} with $n=9$, $b=2B$ and $e=D+1$.
+\end{proof}
+
+\section{Covering and integer bases}\label{sec:digits}
+Let $n=6$ or $9$, using, respectively, translates of the graphs
+of \cref{th:six} or pieces \eqref{eq:nine}. Write $a=n/3$.
+\begin{corollary}\label[corollary]{cor:cover}
+For a union $A$ of $\ell$ pieces with $3A=k^n$ one has
+\[
+ \ell\gg_D(\log q)^{1/3},\qquad
+ |A|\gg_D q^a(\log q)^{1/3},\qquad
+ E_3(A)\gg_D q^n(\log q)^2 .
+\]
+These orders can be attained simultaneously.
+\end{corollary}
+\begin{proof}
+Remove duplicates. If there are fewer than
+$L=\lfloor(c_D\log q)^{1/3}\rfloor$ distinct pieces, the number
+of unordered triples with repetition is at most $L^3$, which
+contradicts \cref{th:six,th:nine}. Each piece is a graph over
+the first two coordinates, and also the sixth coordinate if $n=9$.
+Two distinct graph functions differ in some polynomial of degree
+at most $D+1$, so their graphs meet in $O_D(q^{a-1})$ points.
+Taking just $L$ distinct pieces gives
+$|A|\ge Lq^a-O_D(L^2q^{a-1})$. The last bound follows by
+Cauchy--Schwarz, $E_3(A)\ge |A|^6/q^n$. For attainment take the
+covering translates of the piece with $\lambda=1$, $f(x,y)=x^3$
+and, when needed, $\alpha=g=0$ from \cite[Theorem~16.8]{Hong}
+and \cite[Corollary~3]{Lines}, respectively.
+\end{proof}
+
+\begin{corollary}\label[corollary]{cor:digits}
+Let $\mathcal A\subseteq\Z_{\ge0}$ be an asymptotic basis of order
+three. For a sufficiently large prime $p$ write the integers in
+$[0,p^n)$ in $n$ base-$p$ digits, starting with the least significant,
+and apply any one common invertible linear map over $\F_p$.
+Let $U$ be a union of $\ell\ge1$ pieces. Put
+$m=3^{n-1}\binom{\ell+2}3$. If $m\le c_D\log p$, then at least
+the following fraction of the members of $\mathcal A$ in this
+interval have digit vectors outside $U$:
+\[
+                          \frac{1}{24\ell^3 K_D^m}.
+\]
+The threshold for $p$ may depend on the basis and $D$.
+\end{corollary}
+\begin{proof}
+Each carry into a position other than the first is $0,1$ or $2$.
+The possible carry vectors, transformed by the common linear map,
+give at most $3^{n-1}$ translations. Repetitions of tests are harmless.
+The digit map is a bijection on the interval. By the gap bound
+at least $p^n/K_D^m$ integers there have no triple using only
+digits in $U$. At most a fixed number have no representation at
+all. Choose $c_D$ small enough that $p^n/K_D^m$ tends uniformly
+to infinity. With $N$ the total number of members of $\mathcal A$
+in the interval and $O$ the number outside $U$ in digit coordinates,
+we have $3ON^2\ge p^n/(2K_D^m)$, since all summands are nonnegative.
+If $N>(3/2)\ell p^a$ then $O>N/3$ by $|U|\le\ell p^a$.
+Otherwise divide by $3N^3$ and use $6(3/2)^3<24$.
+\end{proof}
+The argument for \cref{cor:digits} extends the digit obstruction of
+\cite{Weights} to arbitrary weights and mixed residual degrees in
+these models. Its hypothesis concerns the proposed digit sets.
+We do not have a reason why a basis satisfying \eqref{eq:erdos}
+would be concentrated on such sets. In particular these results
+leave order three of \eqref{eq:erdos} open.
+
+\section{A finite check with mixed degrees}\label{sec:example}
+Take $k=\F_{23}$ and no translations. Use the weight triples
+$(1,1,-2)$ and $(5,5,-10)$, with
+$f_i(x,y)=\lambda_i(x+y)^3+i y^2+x$ for $i=1,2,3$.
+The third test has weights $(1,1,1)$ and polynomials
+\[
+ (x+y)^4+y^3,\qquad x^3+y,\qquad (x-2y)^3+xy .
+\]
+Here $5$ is a nonsquare. In each of the first two tests the
+top forms are proportional to the weights, as in row $j=2$ of
+\eqref{eq:forms}. The last test has just one term of degree four.
+Enumerating all $23^6$ ordered inputs per test gives the following
+numbers of targets. A bit of the mask records membership in one
+test, using weights $1,2,4$ in the displayed test order.
+\begin{center}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+0 & 1 & 2 & 3 & 4 & 5 & 6 & 7\\
+\midrule
+11743550 & 35008562 & 34937235 & 2464263 & 8891941 &
+27475009 & 27446464 & 68865\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $11\,743\,550$ of the $148\,035\,889$ targets are missed.
+The program \texttt{coverage.cpp} computes this table.
+\texttt{fibers.py} independently solves the Gram equations for
+129 choices of the first five coordinates, checking all 2,967
+masks in those fibers. The other programs check the expansions
+and permutation actions in finite cases. This example makes no
+assumption about the asymptotic field size threshold.
+The proofs use no extrapolation from these experiments.
+
+\paragraphhead{Disclosure}
+OpenAI Codex (GPT-6) developed the arguments, text and programs.
+Separate AI agents were used for adversarial review. No human peer
+review or formal verification is claimed.

@@ -1,0 +1,237 @@
+\section{Triangles and separated critical values}\label{sec:scales}
+Let $(S,T,v)$ be independent target coordinates, with $S$ a column,
+$T$ symmetric and $v$ a scalar. Set $F_0=k(S,T)$ and fix an algebraic
+closure $K_0$ of $F_0$. A lift on $K_0$ fixes $F_0$ and acts on $\bark$
+by $x\mapsto x^q$. Write the translation of a test as $(S_0,T_0,v_0)$,
+and put $\Lambda=\operatorname{diag}(\lambda_1,\lambda_2,\lambda_3)$,
+$s=\sum\lambda_i$, $\ang{x}{y}=x^\tr\Lambda y$. With
+$M_{i,*}=(1,X_i^\tr)$ the first five equations say
+\begin{equation}\label{eq:gram}
+ M^\tr\Lambda M=
+ \begin{pmatrix}s&(S-S_0)^\tr\\ S-S_0&T-T_0\end{pmatrix}=N.
+\end{equation}
+Its determinant $\Delta$ is generically nonzero. The two components
+over $K_0$ correspond to $\det M=\pm\sqrt{\Delta/\det\Lambda}$.
+For $s\ne0$ they are copies of $\Gm$, and for $s=0$ copies of
+$\A^1$. We give their coordinates below. On each the remaining map is
+\begin{equation}\label{eq:R}
+              R(t)=v_0+\sum_i f_i(X_i(t)),\qquad R(t)=v .
+\end{equation}
+Use $d$ for the maximum degree among the three summands of a
+particular test, and $C_i$ for the homogeneous part of $f_i$ of
+degree $d$, possibly zero. Most of the proof needs only $d\ge3$.
+
+We first use three independent small parameters $\eps,h,g$, with
+successive orders taken in this order. Thus $\eps$ is smaller than
+every positive power of $h$, and $h$ is smaller than every positive
+power of $g$. This means the lexicographic valuation, obtainable in
+an iterated Laurent series field. Put
+\begin{equation}\label{eq:low}
+ \begin{gathered}
+ W=-2U,\qquad Z=U+gZ',\qquad V=gV',\\
+ T_*=ZW^\tr+WZ^\tr+VV^\tr,\qquad
+ S=\eps^{-1}hW,\qquad T=\eps^{-2}T_* .
+ \end{gathered}
+\end{equation}
+The coordinates of $U,Z',V'$ are independent over $\bark$ and the
+small parameters. This gives an embedding of the low field.
+Indeed $Z,V,W$ are generic, and for fixed nonzero $W$ the
+map $(Z,V)\mapsto T_*$ is dominant. Evaluating on the row
+$\ell_W=(-W_2,W_1)$ determines $(\ell_W V)^2$, and the two
+remaining coordinates can be supplied by $Z$. In particular the
+five entries of $W,T_*$ are independent over the parameter field.
+We will pass to one real-valued absolute value in \cref{sec:one}.
+
+\subsection{Total weight zero}\label{sec:zero}
+Write $\chi$ for the quadratic character on $k^\times$.
+First consider components with $s=0$ and $\chi(-\det\Lambda)=1$.
+Choose columns $A,B$ over $k$ such that
+\[
+ \ang{\one}{A}=0,\quad\ang{A}{A}=1,\quad
+ \ang{\one}{B}=1,\quad\ang{A}{B}=\ang{B}{B}=0 .
+\]
+Indeed $\one^\perp$ has radical $k\one$, and the determinant in
+a frame with $\ang{\one}{B}=1$ has class $-\ang{A}{A}$. After
+normalizing $A$, subtract the $A$-component of $B$ and then a
+multiple of $\one$. Set
+\[
+ W_0=W-\eps h^{-1} S_0,\qquad T_c=T_*-\eps^2 T_0 .
+\]
+Choose $V_0$ with first coordinate $V_1$ and
+$(\ell_{W_0}V_0)^2=\ell_{W_0}T_c\ell_{W_0}^\tr$, using the root
+reducing to $\ell_W V$ for the first valuation. Then choose $Z_0$
+uniquely from $T_c=Z_0W_0^\tr+W_0 Z_0^\tr+V_0V_0^\tr$.
+Thus $V_0,Z_0$ reduce to $V,Z$ in the first valuation.
+Use $V_0$ and $-V_0$ for the two components. In each case put
+\begin{equation}\label{eq:parabola}
+ Y(t)=Z_0+tV_0-t^2W_0/2,\qquad
+ X_i(t)=\eps^{-1}h^{-1}
+ \left(Y(t)+h A_iY'(t)+h^2 B_i W_0\right).
+\end{equation}
+The formula follows by expanding the two columns of the $X_i$ in
+the basis $(\one,A,B)$. The coefficient on $B$ is prescribed.
+The coefficient on $A$, after scaling, has fixed projection on
+$\ell_{W_0}$ up to sign and hence equals $V_0-tW_0$ for a unique $t$.
+The coefficient on $\one$ is then forced by the last three entries
+of \eqref{eq:gram}. This also verifies the parametrization on both
+components. Without the square-class condition one uses the same
+construction over algebraically closed coefficients.
+
+Let $F=\sum C_i$ and $G=\sum A_i C_i$. Define $j=0$ if $F\ne0$,
+$j=1$ if $F=0$ and $G\ne0$, and $j=2$ otherwise. In the last case
+$C_i=\lambda_i C$ for one nonzero form $C$, by taking the kernel of
+the rows $\one^\tr,A^\tr$. Put
+\begin{equation}\label{eq:rho}
+                  \rho_{d,j}=\eps^{-d}h^{-(d-j)} .
+\end{equation}
+The normalized polynomial $R/\rho_{d,j}$ is integral for the
+successive valuations, and the degree and final reduction are
+\begin{equation}\label{eq:forms}
+\begin{array}{ccl}
+ j&\deg_t R&\text{reduction}\\ \hline
+ 0&2d& F(U)(1+t^2)^d\\
+ 1&2d-1&2dG(U)t(1+t^2)^{d-1}\\
+ 2&2d-2&2dC(U)(1+t^2)^{d-2}((d-2)t^2-1).
+\end{array}
+\end{equation}
+These shapes also occur in \cite[Section~5]{Weights}.
+To verify them, the first reduction removes all lower degrees.
+Expand the degree-$d$ terms of \eqref{eq:parabola} through order two
+in $h$. The first possible nonzero terms are $F(Y)$, $(G(Y))'$
+and $D_W C(Y)+\frac12 D^2_{Y'}C(Y)$, respectively, with $Y$
+now reduced in the first valuation. The final reduction uses
+$Y=(1+t^2)U$. A factor $h A_iY'$ or $h^2 B_iW_0$ lowers the
+possible $t$-degree by one or two. The cancellations at orders zero
+and one are identities also before reducing $Y$. The lower degrees
+contribute at most $2d-2$ in $t$. This proves the degree assertions,
+since the displayed leading coefficients do not vanish.
+
+\subsection{Nonzero total weight}\label{sec:nonzero}
+For $s\ne0$ take null vectors $A,B$ spanning the two null lines
+in $\one^\perp$ over $\bark$, and put $c=\ang{A}{B}\ne0$.
+On a component the parametrization has the form
+\begin{equation}\label{eq:laurent}
+ \begin{split}
+ X_i(t)&=\eps^{-1}(L+A_i tP+B_i t^{-1}Q),\\
+ L&=(hW-\eps S_0)/s,\\
+ c(PQ^\tr+QP^\tr)&=T_*-\eps^2T_0-sLL^\tr .
+ \end{split}
+\end{equation}
+Indeed the two factors of the nonsingular binary quadratic form on
+the right specify $P,Q$ up to inverse scaling and exchange.
+Their two orders give the components. A change of inverse scaling
+only changes the parameter. We use frames whose two vectors are
+integral with nonzero reductions in the first two valuations.
+This is possible by factoring the generic binary form on reduction
+and lifting its distinct factors. The two reduced directions at
+$h=0$ are generic over $\bark$ since $T_*$ is generic.
+The Laurent exponents of $R$ lie between $-d$ and $d$.
+
+\begin{lemma}[Separation of critical values]\label[lemma]{lem:separation}
+Suppose $s\ne0$ and every entry of both null vectors is nonzero.
+For a nonconstant map \eqref{eq:R} on \eqref{eq:laurent}, no finite
+critical value has the first two orders
+\[
+                  (-a,-b),\qquad 0<a<d,\quad b>0 .
+\]
+Here $a$ is an integer. Orders refer to $\eps$ and then $h$.
+\end{lemma}
+\begin{proof}
+The two ends are poles when the null lines are exchanged by a lift
+preserving the component, which is the case we need. More generally
+we first treat critical points in $\Gm$.
+Let $\beta=R(t)$ at such a critical point, and suppose its
+$\eps$-order is $-a$. We write $O(\eps^l)$ for order at least $l$
+in this first valuation alone. We may use $L,P,Q$ as six independent
+frame coordinates over the radial parameter, with their residues
+algebraically independent. In detail, their reductions recover the
+five independent coordinates $hW,T_*$ and we can multiply $P,Q$
+by mutually inverse generic units using one fresh transcendental
+residue. This does not change any critical value. The coordinates
+themselves may be used as coefficient parameters: the rational
+field they generate together with $\eps$ has the $\eps$-adic
+valuation by residue independence. Its completion is the Laurent
+series field in $\eps$ with these six coordinates as constants.
+The frame now absorbs all low translations.
+
+Differentiation of $\beta$ with respect to any frame coordinate
+gives $O(\eps^{-a})$. To see this, the equation for $t$ obtained
+from $R'(t)$ has degree at most $2d<p$ after clearing negative
+powers. Its root lies over an algebraic closure of the coefficient
+field in a tame Puiseux series field, with denominator prime to $p$.
+The coefficients needed for differentiation can be taken separable
+over the frame field: in the splitting extension the degree divides
+$(2d)!$, so neither a wild ramification index nor an inseparable
+residue degree occurs. Equivalently, after passing to a separable
+closure of the coefficient field a finite tame extension is obtained
+by adjoining a prime-to-$p$ root of $\eps$. This follows by taking
+a uniformizer and extracting a root of its unit factor by Hensel's
+lemma. The coordinate derivations therefore extend coefficientwise,
+fixing fractional powers of $\eps$, and cannot lower the order.
+
+Write $D_i=\nabla f_i(X_i)$. As $R'(t)=0$, the chain rule gives
+\begin{equation}\label{eq:gradient}
+ \sum D_i,\qquad t\sum A_iD_i,\qquad t^{-1}\sum B_iD_i
+                        \quad\text{all } O(\eps^{1-a}).
+\end{equation}
+If $t$ has a pole of order $\gamma>0$, inversion of the constant
+frame gives $D_i=O(\eps^{1-a-\gamma})$. For an index of degree $d$
+the actual minimum order of its entries is $-(1+\gamma)(d-1)$,
+because its leading direction is the generic $P$ and $A_i\ne0$.
+This contradicts $d>a$ and $d\ge3$. A zero of $t$ is excluded by
+interchanging the two null vectors. Thus $t$ is a unit and all
+$D_i=O(\eps^{1-a})$.
+
+Let $Y_i$ denote the first residue of $\eps X_i$. Each $Y_i$ is
+nonzero, and at most one belongs to the union of the finitely many
+constant lines cut out by the nonconstant highest forms of the
+$f_i$. In fact the three $Y_i$ recover five algebraically
+independent low data by \eqref{eq:gram} on reduction. A zero vector
+or two such line conditions would leave at most four free coordinates.
+For every $i$ with $\deg f_i>a$, \eqref{eq:gradient} forces the
+gradient of its highest form to vanish at $Y_i$, and hence that
+form vanishes there by Euler's identity. Thus there is exactly one
+such index, say $i=1$.
+The first residue of $t$ must be a unit also for the $h$-valuation.
+Otherwise $Y_1$ would have leading direction $P$ or $Q$ on the
+second reduction, impossible on a constant line. Consequently all
+$Y_i$ are integral for the $h$-valuation.
+
+We give the additional argument needed at the exceptional index,
+where high powers could cancel. Make a constant invertible linear
+change of its coordinates and write $X_1=(x,y)$ so that $x$ has
+order $-1$ and $u_1=y/x$ has positive order. Write $x_0$ for the
+first residue of $\eps x$. Since the other two terms have degree
+at most $a$, the polynomial
+\[
+             H(u)=x^{-a} f_1(x,xu)
+\]
+has $H(u_1)$ and $H'(u_1)$ integral at $\eps$, the latter by
+\eqref{eq:gradient}. We claim that the residue of $H(u_1)$ belongs
+to $\bark$. If $u_1=0$ this is immediate. Otherwise take the
+nearest root of $H'$ to $u_1$ if one is at distance at most
+$|u_1|$, and take zero if there is none. Call the choice $\theta$.
+For a constant $H$ the claim is immediate. With
+$r_0=|u_1-\theta|>0$, factor $H'$ into linear factors. Its Gauss
+norm on the ball about $u_1$ of radius $r_0$ equals $|H'(u_1)|$.
+Since $\deg H<p$, termwise integration of the translated polynomial
+gives
+\[
+             |H(u_1)-H(\theta)|\le r_0 |H'(u_1)|<1.
+\]
+The same conclusion holds if $r_0=0$. Now $H(\theta)$ is algebraic
+over $\bark(x)$, whose residue for $x$ of negative order is $\bark$.
+Its residue is therefore constant. This proves the claim.
+It follows that the first residue of $\eps^a\beta$ is a constant
+times $x_0^a$ plus the evaluations on $Y_2,Y_3$ of the degree-$a$
+parts of $f_2,f_3$. It is integral at $h$, as required.
+
+Finally an end $0$ or $\infty$ which is regular has value the
+constant Laurent coefficient. If its $\eps$-order is $-a$, its
+leading coefficient is the constant Laurent coefficient of the
+degree-$a$ terms in the generic frame. Indeed in independent frame
+coordinates every degree contributes a separate power of $\eps$,
+and a vanishing higher coefficient is an identity. This coefficient
+is integral on the second reduction. This proves the asserted
+separation also at such ends.
+\end{proof}

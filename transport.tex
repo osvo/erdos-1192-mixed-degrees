@@ -1,0 +1,176 @@
+\section{Following the roots at different radii}\label{sec:transport}
+Let $K$ be algebraically closed with a nontrivial real-valued
+non-Archimedean absolute value. Its residue field $\kk$ is algebraically
+closed, of characteristic $p$. Put $v$ transcendental over $K$.
+We use finite Galois extensions $L/K(v)$ of order prime to $p$,
+in particular composita of splitting fields of equations of degrees
+less than $p$. For $R>0$ put
+\[
+ \left|\sum a_i v^i\right|_R=\max_i |a_i|R^i
+\]
+and extend by quotients. If $|\rho|=R$ then the residue field of
+$K(v)$ for this absolute value is $\kk(u)$, $u=\overline{v/\rho}$.
+A bar in this section denotes reduction at the indicated radius.
+
+\begin{lemma}[Coherent labeling]\label[lemma]{lem:path}
+On a compact interval of positive radii, the absolute values
+$|\cdot|_R$ can be extended to $L$ with $R\mapsto |x|_R$ continuous
+for every $x\in L$. An extension may be prescribed at the upper
+endpoint. At an interior radius $R=|\rho|$, the two directions
+of the interval induce places of the residue field of $L$ above
+$u=0$ and $u=\infty$, respectively. In particular, if $|x|_R=1$
+and $|x-a|_{R'}<1$ for $R'$ just below $R$, where $a\in K$ is
+integral, the inward place specializes $\bar x$ to $\bar a$.
+The analogous assertion holds just above $R$ at the outward place.
+\end{lemma}
+\begin{proof}
+The space of extensions over this interval, with the topology of
+pointwise convergence and the radius coordinate, is compact Hausdorff.
+For each nonzero $x$ both $|x|$ and $|x^{-1}|$ are bounded above
+uniformly by their monic equations over $K(v)$, as each coefficient
+has continuous norm on the interval. In the product of the resulting
+compact intervals the absolute value conditions and the prescribed
+restrictions are closed. The quotient by $\Gal(L/K(v))$ is the
+interval, by existence and conjugacy of extensions of a valuation
+\cite[Section~2.5]{Temkin} and compactness.
+
+For clarity, any path in a quotient of a compact Hausdorff space by a
+finite group lifts, starting at any chosen point over its start.
+Induct on the order of the group. Around a point with proper
+stabilizer take an open neighborhood, invariant under the stabilizer,
+disjoint from its other translates. Its image is open and the local
+quotient is by the smaller group. The same induction works on
+Hausdorff spaces with a finite group action, since the orbit map is
+open and closed. On a compact subinterval avoiding singleton fibers,
+lift on finitely many successive short intervals, translating the
+lifts to agree at shared endpoints. Exhaust each open component of
+the complement of the singleton fibers by such intervals, continuing
+in both directions from an interior point. At singleton fibers
+continuity is automatic, since the image of the complement of any
+neighborhood of the unique lift is closed and misses that point.
+This proves the assertion and supplies the required path, starting
+at the largest radius.
+
+For nonzero $x\in L$ the function $\log |x|_{R'}$ is piecewise
+affine in $\log R'$ with finitely many pieces. Indeed in a polynomial
+relation for $x$ at least two terms have the largest norm. This gives
+finitely many possible piecewise affine functions with rational slopes,
+and the selected value is continuous. For a unit at $R$, the left
+slope defines an additive valuation on its nonzero residue, and the
+negative of the right slope defines another. They are well defined
+because representatives of the same nonzero residue have equal norm
+near $R$. The valuation inequality follows by taking the one-sided
+slopes of the ultrametric inequality at equal norms. These valuations
+extend the orders at zero and infinity of $\kk(u)$. In particular a
+strict inequality as in the statement gives a positive order for
+$\bar x-\bar a$ if the latter is nonzero.
+\end{proof}
+
+Write $D_R$ for the subgroup of $\Gal(L/K(v))$ preserving the
+chosen absolute value at $R$. We will use that $D_R$ induces the
+full Galois group of the residue extension. Indeed one can pass to
+the henselization for this valuation. The corresponding factor has
+Galois group $D_R$, with unchanged residue fields, and reduction is
+surjective \cite[Sections~2.6--2.7]{Temkin}. The residue extension
+is separable here since the degree of the henselian extension is
+prime to $p$. Equivalently, the henselian degree is the product of
+the ramification index, residue degree and a power of $p$.
+In particular one may lift elements of the inertia groups of that
+residue extension at points of the $u$-line. These are inertia
+groups \emph{after} reduction.
+
+\begin{lemma}[Reduction of a rational map]\label[lemma]{lem:reduction}
+Suppose $g\in K(t)$ has degree $1\le n<p$, and $g(t)=v$ splits in
+$L$. If no finite critical value of $g$ has absolute value $R=|\rho|$,
+every element of $D_R$ inducing an element of inertia over a finite
+nonzero value of $u$ fixes every root of $g(t)=v$.
+\end{lemma}
+\begin{proof}
+Fix a root $x$ in $L$. There are $c,b\in K$, $b\ne0$, such that
+$w=(x-c)/b$ has norm one and transcendental residue over $\kk$.
+Indeed choose $c$ nearest to $x$ among the finite zeros and poles
+of $g$. The value group of $K$ is divisible, hence is unchanged in
+this finite extension of the Gauss field at $R\in |K^\times|$.
+Take $|b|=|x-c|_R$. If $\bar w$ were constant, each normalized
+difference from a finite zero or pole would have constant nonzero
+residue, by minimality of the distance. Factoring $g$ would make
+$u$ constant.
+
+Write $G(w)=g(c+bw)/\rho=P(w)/Q(w)$ with relatively prime $P,Q$
+of Gauss norm one. Both can be so normalized since $\bar w$ is
+transcendental and $|G(w)|_R=1$. Cancel common factors after reducing
+to obtain a nonconstant map $G_0$ with $G_0(\bar w)=u$. It is
+separable of degree at most $n$. The residue $\bar w$ determines
+the root uniquely among all roots in this chart, since it is a
+simple zero of $\bar P-u\bar Q$ over $\kk(u)$. We show that
+$G_0$ is unramified over $\kk^\times$. Then the inertia in the
+statement fixes $\bar w$ and hence $x$. For this last assertion one
+may pass to the normal closure of the reduced equation, since an
+unramified fiber consists entirely of simple points, each lifting
+over the local power series ring with algebraically closed residue.
+
+Suppose instead that a point of ramification index $e\ge2$ maps
+to a finite nonzero value. By a change of coordinate of good reduction
+put that point at zero. Use homogeneous forms of degree $n$ before
+dehomogenizing in this chart. Write $h$ for the common order of
+$\bar P,\bar Q$ at zero. The disc $|w|<1$ contains $h$ zeros
+and $h$ poles of $G$, counted with multiplicity. The polynomial
+\[
+                     P'Q-PQ'
+\]
+has $2h+e-1$ zeros there. Indeed its reduction is the square of
+the common factor times the reduced Wronskian, with order as stated
+since $p>n$. These counts follow directly by factoring the
+polynomials and reducing.
+
+Here is a count which allows cancellation in the reduction of $G$.
+Partition the finite multiset of zeros and poles in this disc by the
+successive distances between its points. Start with the full disc.
+For a group with at least two distinct locations, partition it into
+open subdiscs at the largest distance between two locations in the
+group. Stop a branch as soon as its numbers $a,b'$ of zeros and
+poles differ. Stop also at an empty group. A nonempty balanced group
+cannot have just one location, by coprimality. Every point outside
+the stopped unbalanced discs has $|G|=1$. In fact its distances to
+the roots in each group it leaves are equal across that group, so
+the balanced groups contribute zero to the logarithm of the norm.
+The initial constant has norm one by the normalization above.
+
+A stopped unbalanced disc contains exactly $a+b'-1$ zeros of
+$P'Q-PQ'$. To see this translate its center to zero and divide the
+coordinate by an element of norm its radius. Normalize $P$ and $Q$
+separately to Gauss norm one. Their reductions have orders $a,b'$,
+so the leading coefficient in the reduced Wronskian at order
+$a+b'-1$ is nonzero, using $0<|a-b'|\le n<p$ as an integer
+inequality. The changes multiply the Wronskian by a nonzero constant.
+The stopped discs are disjoint and hence account for at most $2h$
+zeros in total. Some critical point in the original disc therefore
+has $|G|=1$, giving an excluded critical value of $g$.
+\end{proof}
+
+\begin{remark}\label[remark]{rem:matching}
+We record two consequences of \cref{lem:path} for simultaneous
+polynomial equations. Suppose the coefficients of a degree-$n$
+polynomial $P(t)$ have norms at most $R=|\rho|$ and its leading
+coefficient has norm $R$. At $R$ the roots of $P(t)=v$ reduce
+bijectively to those of $\overline{P/\rho}(t)=u$, since $n<p$.
+Below $R$ every root is integral and reduces to a root of
+$\overline{P/\rho}(t)=0$. Its reduction is constant along the entire
+inner interval. Indeed the finitely many conditions of distance
+less than one from chosen lifts of distinct residual roots are
+disjoint open conditions covering the interval. These groups of
+labels are exactly those given by the inward place at $R$.
+
+Above $R$, adjoin $w_n=(v/\rho)^{1/n}$ once for all lists at
+this radius and degree. If $c$ is the reduced leading coefficient,
+$t/w_n$ has residue $\xi$ with $c\xi^n=1$. These $n$ distinct
+labels are constant on the outer interval by the same argument.
+The outward place gives the same labels on the reduced roots at
+$R$. Consequently lists with identical reductions are identified
+at $R$ by matching their outer labels, since at infinity the
+normalized equation has simple roots $\xi$. For an even reduced
+polynomial the involution $t\mapsto-t$ on its roots corresponds to
+$\xi\mapsto-\xi$. These assertions compare permutations of the
+root labels and require no extension of a field automorphism
+preserving the entire path.
+\end{remark}

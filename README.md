@@ -1,0 +1,82 @@
+# Mixed degrees in weighted sums of quadratic moment graphs
+
+**Juan Camilo Osorio Oviedo · 26 December 2026**
+
+[Read the manuscript (PDF)](paper.pdf) · [LaTeX source](paper.tex) · [Research record](RESEARCH.md) · [Reproducible checks](checks/)
+
+This is a **partial result** on [Erdős problem 1192](https://erdosproblemaday.com/problem/1192).
+The question asks for an additive basis of every order with a linear bound on
+the second moment of its representation function. The case of unrestricted
+bases of order three remains open.
+
+## Main result
+
+Over $k=\mathbb F_q$ put
+
+$$
+ B(\lambda,f)=\{(\lambda X,\lambda XX^{\mathsf T},f(X)):X\in k^2\}\subset k^6,
+$$
+
+where the symmetric matrix contributes three entries. A test is a translate
+of a sum of three such sets. Each weight is nonzero. For fixed $D\ge 3$,
+characteristic $p>4D+6$ and sufficiently large $q$, any list of
+$m\le c_D\log q$ tests with $3\le\deg f_i\le D$ misses at least
+$q^6/K_D^m$ targets simultaneously. All translations, polynomials and weights
+can vary. In fact a maximum degree of at least three in each triple suffices.
+
+Theorem 10 gives the corresponding bound in nine dimensions for polynomial
+families of lines. The hypotheses on signs and degrees in the
+[previous weighted result](https://github.com/osvo/erdos-1192-multiscale-packings/blob/05cf1ebb4bc7db71b60215be54c6a03bc996732c/weights.tex)
+are removed. Corollary 11 gives matching orders for the number of pieces,
+size and third additive energy of a covering union. Corollary 12 gives an
+explicit lower bound on the fraction of an integer ternary basis outside
+these digit families.
+
+## Checking the proof
+
+| Source | What to check |
+| --- | --- |
+| [transport.tex](transport.tex) | Coherent choices of valuations and the treatment of cancellation in rational maps |
+| [scales.tex](scales.tex) | Triangle parametrizations, the three reductions and separation of critical values |
+| [assembly.tex](assembly.tex) | A single Frobenius lift that moves all generic preimages |
+| [applications.tex](applications.tex) | Finite-field count, the nine-dimensional extension, integer digits and the example |
+| [references.tex](references.tex) | Sources, including the specific earlier notes used for the nine-dimensional extension |
+
+To build the PDF from the repository root, run **latexmk -pdf paper.tex**
+with TeX Live and the font packages listed in the preamble. The check programs
+are independent of the PDF build.
+
+## Reproducing the finite checks
+
+With Python 3.10 or later and a C++17 compiler on the path, run
+
+~~~sh
+python3 checks/run.py
+~~~
+
+This command compiles the C++ program in a temporary directory, runs the four
+checks and compares the output with [EXPECTED.txt](checks/EXPECTED.txt).
+The default compiler is **g++**. Set **CXX** to another compatible executable
+if necessary. The program uses about 150 MB of memory. The Python scripts
+use only the standard library.
+
+* [expansions.py](checks/expansions.py) checks 2,862 Gram identities and
+  interpolates 477 reduced polynomials over eight prime fields.
+* [permutations.py](checks/permutations.py) tests all starting permutations
+  in the specified small degrees and generates the groups for the last row
+  from four-cycles.
+* [coverage.cpp](checks/coverage.cpp) enumerates all ordered inputs to each
+  of the three maps in Section 8 over $\mathbb F_{23}$. Of 148,035,889 targets,
+  11,743,550 are absent from all three images.
+* [fibers.py](checks/fibers.py) solves the first five equations independently
+  and checks every membership mask on 129 selected fibers, including a
+  singular fiber.
+
+The finite calculations do not prove the asymptotic assertions. The proof
+does not depend on them.
+
+## Authorship and review
+
+OpenAI Codex (GPT-6) developed the mathematical arguments, manuscript and
+code. Two separate AI reviewers examined the arguments adversarially.
+No human peer review, formal verification or external acceptance is claimed.

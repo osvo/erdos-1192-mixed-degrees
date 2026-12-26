@@ -1,0 +1,255 @@
+\section{A simultaneous permutation}\label{sec:one}
+We will construct a lift fixing $S,T,v$ and moving every geometric
+preimage of every test. It suffices to work at a generic target.
+All choices below concern a finite list. The auxiliary orders need
+not be bounded uniformly in the list.
+
+\subsection{One absolute value and the low action}
+Use $\eps=z^N$, $h=z^M$, $g=z$ with integers $N\gg M\gg1$.
+Take $K$ to be an algebraic closure of
+$\overline{k(U,Z',V')}((z))$ with the extended $z$-adic absolute
+value, $0<|z|<1$. We may adjoin extra independent constant parameters
+when choosing the frames. The target \eqref{eq:low} is still generic,
+since $W,T_*$ are independent even over $k(z)$.
+
+Here are the precise requirements on $M,N$. The coefficient
+reductions in \eqref{eq:forms} must hold, the two frame vectors in
+\eqref{eq:laurent} must have maximum coordinate norm one, and no
+retained nonconstant Laurent map of maximum input degree $d$ may
+have a critical value of norm $|\rho_{a,j}|$ for $3\le a<d$ and
+$0\le j\le2$. Also require $N>2DM$. For the first two conditions
+one may check the formulas directly. The perturbations of $W,T_*$
+by $\eps h^{-1} S_0,\eps^2 T_0$ have arbitrarily high order.
+The square root with leading term $\ell_W V$ is given by the
+simple-root lift after division by $(\ell_W V)^2$, of order two.
+The $Z_0$ equation uses the unit $(W_0)_1$. In the nonzero case
+factor the centered binary form with unit diagonal coefficients,
+normalizing the first factor to have unit first coordinate.
+The other factor also has unit first coordinate and both factors
+are integral, as their slopes solve a monic integral quadratic.
+For the critical values there is a finite polynomial test:
+take the product of $Y-\beta$ over finite branch values, with
+multiplicity if desired, on both components over the low field.
+This polynomial has coefficients in $k(S,T)$, since the two
+components together are defined there and the critical parameters
+are separable of degrees at most $2D$ over the frame field.
+One can equivalently take the product over conjugates using the
+quadratic formula for the frame and the derivative resultant.
+In this check use only the tests with nonsplit null lines.
+If the map is constant on a generic component omit it.
+By \cref{lem:separation}, after substituting $Y=\rho_{a,j}u$
+the minimum coefficient order for the lexicographic valuation
+is achieved just once. Indeed over an algebraic closure this
+follows by reducing the product of the normalized linear factors.
+The same strict inequalities persist for $\eps=z^N,h=z^M,g=z$
+by comparing the finitely many monomials in the numerators and
+denominators, first choosing $M$ and then $N$. Thus no branch
+value at any of the specified norms is introduced.
+
+Choose a coefficient automorphism fixing $U,Z',V'$ and acting
+on $\bark$ by $q$-power Frobenius. We require it to exchange the
+two square roots of
+\[
+                  (U\wedge Z')^2+(U\wedge V')^2 ,
+\]
+where $U\wedge Z'$ is the two-column determinant. The expression
+is nonsquare even over $\bark(U,Z',V')$ by the two distinct linear
+factors over $\bark(U)$, so this is possible. Extend coefficientwise
+fixing $z$ and then isometrically to $K$, calling the result $\tau$.
+The leading term of $-\det T_*$ is
+$4z^2((U\wedge Z')^2+(U\wedge V')^2)$.
+Consequently $\tau$ exchanges the roots of $-\det T_*$.
+It fixes $\ell_W V$, as well as the chosen lifts of the roots near
+it in the zero-weight parametrizations.
+
+Call a component retained if $\tau$ preserves it. All others are
+exchanged in pairs, so no extension of $\tau$ can fix a point on them.
+For $s=0$ we have
+$\Delta=-\eps^{-4}h^2\ell_{W_0}T_c\ell_{W_0}^\tr$.
+Thus precisely the tests with $\chi(-\det\Lambda)=1$ retain their
+components, and all coordinates in \eqref{eq:parabola} are fixed
+as functions of $t$. For $s\ne0$ the leading term of $\Delta$
+is $s\eps^{-4}\det T_*$, in the sense that the quotient is
+congruent to one. Hence retention means
+$\chi(\det\Lambda)=-\chi(-s)$. The plane $\one^\perp$ then has
+nonsplit binary form, as its determinant has class
+$\det\Lambda/s$. Its null lines are conjugate and have no zero
+coordinate: a zero entry would give a linear equation over $k$
+cutting out a rational null line in the plane. Take $A,B$ conjugate
+over $k$. On a retained component $\tau$ exchanges the ends of the
+parametrizing torus. In the coordinates \eqref{eq:laurent} a point
+of parameter $t$ goes to a point of parameter $c_0/\tau(t)$
+for some $|c_0|=1$. This follows by comparing the two frame
+vectors, both of norm one. A nonconstant $R$ has a pole at both
+ends, since it is invariant under this action on the component.
+For any $|v|>|\eps|^{-d}$ no root on that component has $|t|=1$,
+by \eqref{eq:laurent}. Its roots then fall into the two classes
+$|t|<1$ and $|t|>1$.
+
+\subsection{The permutations of the three reductions}
+For later use we prove a finite permutation assertion. Work over
+algebraically closed constants of characteristic $p>4D+6$. Take
+the three rows of \eqref{eq:forms}, one row and degree at a time,
+allowing arbitrary nonzero scalar multiples. In each such list
+of equations $P(t)=u$, consider the geometric group acting on the
+joint splitting field over $\kk(u)$. Inertia at finite nonzero
+branch values, and its conjugates, generate a subgroup $H$.
+Identify equal equations. For the odd row also identify coefficients
+differing by sign, by replacing $t$ with $-t$ in one equation.
+A place at $u=0$ groups the roots of each equation according to the
+point to which they specialize. We call these the zero fibers of the
+root labels for this place.
+
+\begin{lemma}\label[lemma]{lem:perms}
+Suppose a permutation $\pi$ acts within each list of roots, agrees
+on identified copies and, for either even row, preserves the pairing
+$t,-t$. There exists $\sigma\in H$ such that on every list
+$\sigma\pi$ sends every label outside its own zero fiber.
+\end{lemma}
+\begin{proof}
+A branch with ramification indices $e_i$ gives an inertia generator
+with the corresponding cycle lengths. This is tame here, and follows
+by extracting the $e_i$-th root of a unit locally. The nonzero finite
+branch values used below are disjoint between inequivalent scalar
+multiples. Thus their inertia acts on just the indicated equation
+and all identified copies. Projection of the joint group onto the
+group for one equation is surjective, so the conjugations below
+can all be performed with that same support.
+
+For $j=0$, the only nonzero finite branch value of $(1+t^2)^d$
+comes from $t=0$ and gives one transposition within a pair.
+Transitivity gives every individual pair flip. The two zero fibers
+at the two square roots of $-1$ have one label apiece from each
+pair. Choose the flips to interchange these fibers after $\pi$.
+
+For $j=1$, the map $t(1+t^2)^{d-1}$ has two simple critical points
+at $t^2=-1/(2d-1)$ with opposite, nonzero values. Inertia at zero
+has lengths $(d-1,d-1,1)$. Any block containing the fixed letter
+is invariant under this inertia generator. If it contains another
+letter it has size at least $d$, too large for a proper block in
+a transitive group of degree $2d-1$. Thus the group is primitive,
+and the conjugates of one transposition generate the symmetric
+group. Indeed their edges form a graph whose components are blocks,
+so the graph is connected. The three zero fibers have sizes
+$d-1,d-1,1$. In a cyclic order listing each fiber consecutively,
+a rotation by $d-1$ sends each letter outside its own fiber.
+We can prescribe this as the product with $\pi$.
+
+For $j=2$, write $l=d-1\ge2$. The map is $H_0(t^2)$ with
+\[
+ H_0(x)=(1+x)^{l-1}((l-1)x-1),\qquad
+ H_0'(x)=l(l-1)x(1+x)^{l-2}.
+\]
+The nonzero finite branch at $-1$ gives a single $4$-cycle, which
+interchanges two pairs. On pairs the group is the symmetric group
+of degree $l$: it is transitive and contains a transposition and,
+for $l\ge3$, an $(l-1)$-cycle fixing one letter. The latter gives
+double transitivity in combination with transitivity. Conjugating
+the $4$-cycle gives the full symmetric action on pairs, and its
+square and conjugates supply every even collection of pair flips.
+For $l\ge3$, $l-1$ pairs each join the two large zero fibers at
+$\pm\sqrt{-1}$. The remaining pair joins the two singleton fibers
+at $\pm1/\sqrt{l-1}$. Prescribe a permutation fixing that last
+pair setwise, swapping its two labels and exchanging the two large
+fibers. The matching of the $l-1$ pairs may have either parity.
+In a labeling by pairs and signs, the subgroup generated by our
+conjugates consists of all permutations for which the parity of
+the flips equals the parity of the pair permutation. Indeed this
+holds for the generator, and follows in the reverse direction by
+surjectivity on pairs and all even flips. Orient each of the
+$l-1$ pairs from one large fiber to the other. Our prescribed
+permutation flips all $l$ signs. By hypothesis $\pi$ also preserves
+the pairing. On the group of all such permutations the sum modulo
+two of the flip parity and pair permutation parity is a homomorphism.
+Changing the matching parity toggles its value without altering the
+fiber exclusions. Choose this value equal to that on $\pi$, so
+the prescribed permutation times $\pi^{-1}$ lies in the subgroup.
+If $l=2$ the four zero fibers are singletons. A cyclic $4$-cycle
+suffices for any $\pi$: label by $\Z/4\Z$ in cyclic order.
+The four differences $x-\pi(x)$ sum to zero modulo four and cannot
+exhaust all four residues, whose sum is two. A missing difference
+gives a rotation which works. This completes the proof.
+\end{proof}
+
+\subsection{Combining all degrees}\label{sec:join}
+\begin{proposition}\label[proposition]{prop:lift}
+There is an automorphism fixing $k(S,T,v)$, acting by $q$-power
+Frobenius on $\bark$, and fixing no geometric preimage of any of
+the tests. Its restriction to the algebraic closure of $k(S,T)$
+can be chosen independently of the grouping of the tests into
+sublists.
+\end{proposition}
+\begin{proof}
+Use a common $K$ and $\tau$ as above. In $L/K(v)$ include the
+splitting fields of all retained nonconstant equations and one
+$(v/\rho_{d,j})^{1/(2d-j)}$ for each occurring radius. All degrees
+of the equations are at most $2D<p$, so the Galois group has order
+prime to $p$. The field is stable under any extension of $\tau$
+fixing $v$, by the actions on the parameters just described.
+Take a path as in \cref{lem:path} from above all radii
+$|\rho_{d,j}|,|\eps|^{-d}$ to below all of them.
+Extend $\tau$ fixing $v$ and preserving the chosen absolute value
+at the largest radius of the path. This is possible by conjugacy
+of extensions, since $\tau$ is isometric on $K$. Call the resulting
+permutation of root labels $\pi_\infty$. It interchanges the two
+classes of each nonconstant Laurent list at the outer endpoint.
+
+Process the polynomial radii $R=|\rho_{d,j}|$ in decreasing order.
+They are all distinct for distinct $(d,j)$. At each radius we
+multiply the current permutation on the left by a geometric element
+of $D_R$. We choose it to induce a product of conjugates of inertia
+at finite nonzero values of $u=\overline{v/\rho_{d,j}}$.
+More precisely take inertia in the full residue extension.
+Its projection gives the indicated inertia in any Galois subextension
+by the tower property for decomposition and inertia groups, or by
+using the completions at those places with algebraically closed
+constant residue field. The lifts to $D_R$ exist by
+\cref{sec:transport}.
+
+At the current radius, earlier corrections have fixed its root labels
+pointwise. Indeed at any larger radius these roots divided by their
+common $w_n$ in \cref{rem:matching} have distinct constant residues,
+and $w_n$ itself has a normalized residue satisfying a Kummer equation
+$X^n=c u$, $c\ne0$. This is unramified over every finite nonzero
+value, so the earlier corrections fix $w_n$ and each such root.
+Here normalization divides $w_n$ by a constant with its norm at
+the larger radius. The identical argument will protect every smaller
+polynomial list during the current step.
+
+Hence on the current lists the starting action is still
+$\pi_\infty$. By the outer labeling of \cref{rem:matching} it
+agrees on all identified copies of the reductions. Explicitly, it
+acts on the labels $\xi$ by applying the residue action of $\tau$
+and multiplying by one common root of unity, since the same $w_n$
+is used. It respects negation in each even list. The coefficients
+in \eqref{eq:forms} are fixed by that residue action. The replacements
+$t\mapsto-t$ for the odd lists commute with it.
+At the inward place of \cref{lem:path} apply \cref{lem:perms}.
+The resulting correction sends every current label outside its
+own zero fiber after composition. All subsequent corrections preserve
+each of these fibers setwise, because at every smaller radius they
+are groups specified by distinct constant residues of the original
+parameters $t$. An element of the decomposition group fixes those
+constants. Thus all polynomial lists end with no fixed label.
+
+It remains to check every Laurent list through the same procedure.
+For one of maximum input degree $d'$, the two classes defined by
+$|t|<1$ and $|t|>1$ are constant on the outer interval
+$|v|>|\eps|^{-d'}$ by continuity. Every correction in this
+interval preserves these classes, so the composition still exchanges
+them. Every remaining correction is at a radius
+$|\rho_{d,j}|<|\eps|^{-d'}$, which requires $d<d'$.
+There is no critical value of that norm by \cref{lem:separation}
+and the choice of the single absolute value. By
+\cref{lem:reduction} the correction fixes the entire list pointwise.
+There is no equality of radii, since $d-j>0$ and $N>2DM$.
+Thus the Laurent lists also end without fixed labels.
+
+Components exchanged by the low action cannot contribute a fixed
+preimage. A constant equation gives no generic preimage. Extend the
+constructed automorphism to an algebraic closure and restrict it
+to the elements algebraic over $k(S,T,v)$. The actual preimages
+are algebraic there by the finite parametrizations, and their
+parameters are injective on each component. All corrections fixed
+$K$, as needed for the last assertion.
+\end{proof}
