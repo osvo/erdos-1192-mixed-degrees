@@ -1,0 +1,98 @@
+\section{Counting repeated inputs}
+\begin{proof}[Proof of \cref{th:main}]
+First suppose a curve has constant $x_i$ or has slope image
+contained in an affine hyperplane. Consider just the $\ge\delta q$
+selected labels in that family. If they describe fewer than
+$\delta q^2/2$ distinct points, then $|B_i|\le(1-\delta/2)q^2$,
+which gives \eqref{eq:holes} by bounding the mixed image by
+$\prod_j |B_j|$.
+
+Otherwise the set $B_i'$ of points from those labels has at least
+$\delta q^2/2$ elements. Its pure $r$-fold sum has size at most
+$M/q$. This is immediate for constant $x_i$. In the other case,
+for each of at most $q^r$ ordered label tuples, the free variables
+contribute in the span of the $r$ vectors $(1,P_i(a))$ in the
+free and final coordinates. They span dimension at most $r-1$,
+even if the hyperplane containing the slopes is initially specified
+over $\bar k$, since rank does not change on extending scalars.
+Hence
+\[
+       E_r(B_i)\ge E_r(B_i')\ge |B_i'|^{2r}/|rB_i'|
+                     \ge(\delta/2)^{2r}qM .
+\]
+
+In the nondegenerate case,
+Cauchy--Schwarz in the $q$ values of $S$ gives at least
+$\delta^{2r}q^{2r-1}$ ordered pairs $t,t'\in\prod_i T_i$ with
+$S(t)=S(t')$. The choice of representatives makes these distinct
+as points of $X$. By \cref{lem:good}, at least half this lower
+bound survives after exceptions are removed, for $K_r$ sufficiently
+large. Such pairs have $t'\ne t$. If $d_t$ is the number of distinct
+directions obtained at $t$, the last part of that lemma gives
+\[
+                  \sum_t d_t\ge\frac{\delta^{2r}q^{2r-1}}{2D^r}.
+\]
+Each of these directions supplies a full line of middle targets
+giving repeated inputs. By \cref{lem:kak}, the number of repeated
+inputs is at least
+\[
+ \frac{q}{2^{r+2}r!}\sum_t d_t
+ \ \ge\ \frac{\delta^{2r}}{2^{r+3}r!D^r}\,q^{2r}.
+\]
+Here the inputs from distinct first label tuples are disjoint,
+and for each one the change from $Y$ to the free variables is bijective.
+Equation \eqref{eq:double} proves \eqref{eq:holes}.
+\end{proof}
+
+\paragraphhead{A necessary condition}
+For fixed $r,D$ and in the stated characteristics, suppose
+$\max_i E_r(B_i)=o(qM)$ and the mixed image misses $o(M)$ points.
+For each $i$ take the maximum fraction of distinct pairs on any
+irreducible curve of degree at most $D$, using $q$ as denominator.
+The minimum of these $r$ fractions tends to zero. This conclusion
+concerns simultaneous algebraic concentration in every color.
+For $r=2$ the derivative argument need not work. In dimension one
+a slope affine in $x$ can already span its target space.
+
+\input{integer}
+\input{experiments}
+\paragraphhead{Provenance}
+OpenAI Codex (GPT-6) developed this argument, text and code.
+The finite computations are separate from the proof. No formal
+verification or human peer review is claimed.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Erdos} P.~Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey of problems in combinatorial number theory}.
+\emph{Annals of Discrete Mathematics} \textbf{6} (1980), 89--115.
+See \href{https://erdosproblemaday.com/problem/1192}{problem 1192}.
+\bibitem{Ruzsa} I.~Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis}.
+\emph{Monatshefte f\"ur Mathematik} \textbf{109} (1990), 145--151.
+\bibitem{Transfer} OpenAI Codex and C.~Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/98d50f2adf8efea92fd6b48e3e868e08827f21cc/research/erdos-1192-square-mean-bases/VECTOR-TRANSFERS.md}{Transferring almost-coverings of coordinate groups}.
+Research note, 2026.
+\bibitem{Recovery} J.~C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-1192-mixed-degrees/blob/56310bb390e1a826cdab3f3a2188263b2ce3be8a/recovery/recovery.pdf}{Affine recovery in mixed sums forces large pure energy}.
+Research note, 26 December 2026.
+\bibitem{Hong} C.~M. Hong,
+\href{https://hexagonmath.org/2612.07885v1}{Sharp omission bounds for sums of curves and quadratic moment graphs}.
+Hexagon 2612.07885v1.
+\bibitem{Mixed} J.~C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-1192-mixed-degrees/blob/52332a783bb0ebb68472a2de7a6c0bee3228c83d/paper.pdf}{Mixed degrees in weighted sums of quadratic moment graphs}.
+Research manuscript, 26 December 2026.
+\bibitem{Dvir} Z.~Dvir,
+\href{https://arxiv.org/abs/0803.2336}{On the size of Kakeya sets in finite fields}.
+\emph{Journal of the American Mathematical Society} \textbf{22} (2009), 1093--1097.
+\bibitem{EOT} J.~S. Ellenberg, R.~Oberlin and T.~Tao,
+\href{https://arxiv.org/abs/0903.1879}{The Kakeya set and maximal conjectures for algebraic varieties over finite fields}.
+See Theorem~1.3.
+\bibitem{RH} The Stacks Project Authors,
+\href{https://stacks.math.columbia.edu/tag/0C1B}{Riemann--Hurwitz}.
+Tag 0C1B.
+\bibitem{LR} G.~Lachaud and R.~Rolland,
+\href{https://arxiv.org/abs/1405.3027}{On the number of points of algebraic sets over finite fields}.
+See Theorems~1.1 and~2.1.
+\end{thebibliography}

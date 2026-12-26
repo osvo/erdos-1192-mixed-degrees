@@ -1,0 +1,93 @@
+\section{A finite comparison}
+Take $k=\F_p$, $x_i(a)=a$, $P_i(a)=(a,a^2,\ldots,a^{r-1})$ and
+$g_i=0$. Assign the powers $a^2,\ldots,a^r$ in any order to the
+$r-1$ off-diagonal coordinates of $f_i$. These are the low-energy
+pieces in \cite[Section 6]{Recovery}. For $p>r$ each has
+$E_r(B_i)=O_r(p^{2r})$. Indeed, a pure sum determines the
+multiset of labels by Newton's identities. If there are $h$
+distinct labels, the free variables contribute with Vandermonde
+rank $h$. There are $O_r(p^h)$ first label tuples, at most $r!$
+second orders, $p^r$ first free tuples and $p^{r-h}$ matching
+free tuples.
+
+The program \texttt{mixed.cpp} tests all exponent assignments
+up to simultaneous permutation of the colors and the $r$ middle
+coordinates. This gives two classes from eight assignments for
+$r=3$, and sixty classes from $1\,296$ assignments for $r=4$.
+For each class it enumerates all $p^{2r}$ labelled inputs, one
+first-coordinate sum at a time. The table gives the largest image
+size across the classes in each row.
+\begin{center}
+\begin{tabular}{@{}rr r r r@{}}
+\toprule
+$r$&$p$&Largest mixed image&Total targets&Minimum missed\\
+\midrule
+3&5&$9\,519$&$15\,625$&$6\,106$\\
+3&11&$1\,109\,023$&$1\,771\,561$&$662\,538$\\
+3&23&$93\,336\,767$&$148\,035\,889$&$54\,699\,122$\\
+3&31&$560\,259\,206$&$887\,503\,681$&$327\,244\,475$\\
+4&5&$209\,641$&$390\,625$&$180\,984$\\
+4&7&$3\,409\,435$&$5\,764\,801$&$2\,355\,366$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts describe single mixed sums. The field-size threshold
+of \cref{th:main} is not assumed for any of these rows.
+
+\paragraphhead{Checking the collision mechanism}
+The script \texttt{check\_geometry.py} uses the same slopes with
+offsets sampled using a fixed seed and $x_i(a)=a^\kappa$ for
+$\kappa=1,2$ over $\F_p$.
+The second choice tests a first coordinate of degree two, with
+two labels over each nonzero square. It enumerates equal-sum
+label pairs, skipping primed points with vanishing derivative
+of the first coordinate. At every remaining pair with nonzero
+$J$ it finds the collision line by Cramer's rule. It checks
+every point of this line against a direct count of all labelled
+inputs with their original free variables.
+
+The first count below consists of pairs with the indicated
+nonvanishing tests. The next column sums the numbers of distinct
+directions separately over the first label tuples. The last two
+columns compare the number of inputs certified to be repeated
+by these lines with the number of all repeated inputs.
+\begin{center}
+\begin{tabular}{@{}rrr r r r r@{}}
+\toprule
+$r$&$p$&$\kappa$&Pairs&Directions&Certified&All repeated\\
+\midrule
+3&5&1&960&960&$4\,104$&$9\,778$\\
+3&5&2&528&468&$2\,331$&$10\,121$\\
+3&7&1&$8\,064$&$8\,064$&$44\,764$&$73\,769$\\
+3&7&2&$4\,500$&$3\,540$&$27\,115$&$74\,679$\\
+4&5&1&$5\,280$&$2\,880$&$25\,397$&$247\,885$\\
+4&5&2&$2\,400$&$1\,152$&$11\,431$&$246\,765$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script also checks the fiber bound in \cref{lem:good}, the
+line bound in \cref{lem:kak} and inequality \eqref{eq:double}.
+
+\paragraphhead{Digit lifts}
+For $r=3$, \texttt{check\_digits.py} uses $x_i(a)=a$,
+$P_i(a)=(a,a^2)$, independently sampled tables of offsets,
+a common invertible prime-field linear transformation and
+color-dependent shifts, all with fixed seeds. For $\F_9$ it uses
+$\F_3[T]/(T^2+1)$. In each example the joint direction vectors
+span a space of dimension $13$ over $k$, equal to $\dim_k\mathcal H$.
+The table counts labelled inputs having a second representation
+with the same vector sum, the same integer sum, or exact equality
+of all digit sums before carrying.
+\begin{center}
+\begin{tabular}{@{}rr r r r r@{}}
+\toprule
+$p$&$e$&Inputs&Vector&Integer&Exact digit sums\\
+\midrule
+5&1&$15\,625$&$9\,772$&$6\,792$&695\\
+7&1&$117\,649$&$73\,797$&$49\,057$&$3\,856$\\
+3&2&$531\,441$&$335\,363$&$218\,122$&816\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last condition implies both of the preceding ones. No
+asymptotic constant is inferred from these finite counts.

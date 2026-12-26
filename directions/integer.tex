@@ -1,0 +1,257 @@
+\section{Integer digit sums and carries}\label{sec:integer}
+The missing set in \eqref{eq:holes} is a statement about sums in
+a vector space. A priori, carries could remove that obstruction when
+the points are read as integers. In the nondegenerate case a
+positive fraction of labelled inputs admit a collision that is
+exact before carrying, even after an arbitrary common additive
+change of digit coordinates.
+
+Write $q=p^e$ with $e$ fixed, $n=2re$ and $M=p^n$. Fix an additive
+isomorphism $T:G\to\F_p^n$ and shifts $\xi_i\in\F_p^n$.
+For $d\in\F_p^n$ let $[d]$ denote its vector of representatives in
+$\{0,\ldots,p-1\}^n$, and write
+\[
+       \mathcal B_i=\left\{\sum_{j=0}^{n-1}p^j[Tb+\xi_i]_j:
+                                  b\in B_i\right\}\ \subset [0,M).
+\]
+Write $E_r^{\mathbb Z}$ for energy using equality in the integers.
+
+\begin{theorem}\label{th:integer}
+Assume the curve and label hypotheses of \cref{th:main} and
+$p>\max(2,D)$. For constants $K_{r,e},c_{r,e}>0$ depending only
+on $r,e$, if $q\ge K_{r,e}\delta^{-2r}D^{2r+1}$, then at least
+one of the following inequalities holds.
+\begin{align}
+ \max_i E_r^{\mathbb Z}(\mathcal B_i)
+    &\ \ge\ \frac{(\delta/2)^{2r}}{(2r-1)^n}\,qM,\label{eq:intenergy}\\
+ |\mathcal B_1+\cdots+\mathcal B_r|
+    &\ \le\ \big(1-c_{r,e}\delta^{2r}D^{-r}\big)M .\label{eq:intgap}
+\end{align}
+Here the sum in \eqref{eq:intgap} is the ordinary integer sumset,
+so the same upper bound holds after reduction modulo any modulus.
+If every $x_i$ is nonconstant on its curve and every slope image
+affinely spans $\bar k^{r-1}$, \eqref{eq:intgap} holds directly.
+\end{theorem}
+
+A vector-space collision of pure sums on $B_i$ gives digit sums
+differing by $p$ times an integer vector with entries between
+$-(r-1)$ and $r-1$. For each possible integer difference,
+Cauchy--Schwarz bounds the number of pairs by
+$E_r^{\mathbb Z}(\mathcal B_i)$. This gives
+$E_r(B_i)\le (2r-1)^n E_r^{\mathbb Z}(\mathcal B_i)$.
+In the degenerate cases of the proof of \cref{th:main} we therefore
+have \eqref{eq:intenergy}, or one set has at most
+$(1-\delta/2)q^2$ points and \eqref{eq:intgap} follows by size.
+We work in the nondegenerate case from now on.
+
+\subsection{The linear relations on the collision lines}
+Let $Z_i,Z_i'$ denote the two last-coordinate vectors contributed
+by color $i$ when the middle target $Y$ is on a collision line.
+The joint point $(Y,(Z_i)_i,(Z_i')_i)$ belongs to the $k$-space
+\[
+       \mathcal H=\{(Y,Z,Z'):\ Y\in k^r,\quad
+       Z,Z'\in(k^{r-1})^r,\quad \sum_i(Z_i-Z_i')=0\}.
+\]
+Its direction as $Y$ moves along that line is
+\[
+    v(t,t')=\big((c_i)_i,\ (c_iP_i(t_i))_i,\ (c_iP_i(t_i'))_i\big),
+        \qquad c_i=m_i(A(t,t')) .
+\]
+The following fact allows us to average along lines with arbitrary
+offsets.
+
+\begin{lemma}\label[lemma]{lem:span}
+If a linear form over $\bar k$ annihilates $v(t,t')$ identically
+on $X$, it vanishes on all of $\mathcal H$ after extension of
+scalars.
+\end{lemma}
+\begin{proof}
+Write the putative relation as
+\[
+          \sum_i c_i\big(\gamma_i+\alpha_i P_i(t_i)
+                             +\beta_i P_i(t_i')\big)=0
+\]
+with $\gamma_i$ scalars and $\alpha_i,\beta_i$ row vectors.
+Use the arc of \cref{lem:jac} and remove the common nonzero
+factor from the $c_i$. The constant coefficient is
+\[
+       \sum_i \frac{n_i(t)}{d_i}
+           \big(\gamma_i+(\alpha_i+\beta_i)P_i(t_i)\big)=0 .
+\]
+On $\sum_i d_i=0$ the functions $1/d_i$ are linearly independent
+over the field of the generic $t$. Indeed after multiplication
+by $\prod_j d_j$ we can set just one $d_i$ to zero, keeping all
+others nonzero because $r\ge3$. Each $n_i$ is nonzero, so affine
+spanning gives $\gamma_i=0$ and $\beta_i=-\alpha_i$ for each $i$.
+The coefficient of $\epsilon$ now gives
+\[
+                          \sum_i n_i(t)\alpha_i w_i(t_i)=0 .
+\]
+Up to sign this is the determinant with columns
+$(w_i(t_i),\alpha_i w_i(t_i))$. By multilinearity and the spanning
+property, it must vanish with the $w_i(t_i)$ replaced independently
+by arbitrary vectors of $\bar k^{r-1}$. If $\alpha_i\ne\alpha_j$,
+give these two columns the same first vector $w$ with
+$(\alpha_i-\alpha_j)w\ne0$, and use the other columns to complete
+$w$ to a basis in their first $r-1$ entries. The determinant is
+then nonzero. Thus all $\alpha_i$ agree, which proves the claim.
+\end{proof}
+
+Consequently, for any list of $O_{r,e}(1)$ $k$-linear forms
+nonzero on $\mathcal H$, outside at most
+$O_{r,e}(D^{2r}q^{2r-2})$ points of $X$ over $k$, none of the
+forms vanishes on $v(t,t')$. Indeed each evaluation is a
+polynomial of degree at most $r$ in the point coordinates,
+so \cref{lem:irr,lem:span} and the same point bound as in
+\cref{lem:good} apply. The list may depend on $T,p$, but must
+be fixed independently of the pair of labels.
+
+\subsection{Keeping the digit differences small}
+For one label tuple $t$ define, with values in $\F_p^n$,
+\[
+ a_i(t)=T\big(x_i(t_i),\, f_i(t_i)-F(t)_i e_i,\,0\big)+\xi_i,
+ \qquad b_i(y)=T(0,y e_i,0),\qquad R(z)=T(0,0,z).
+\]
+Thus the two digit vectors for color $i$ on the line are
+\begin{equation}\label{eq:two}
+        a_i(t)+b_i(Y_i)+R(Z_i),\qquad
+        a_i(t')+b_i(Y_i)+R(Z_i').
+\end{equation}
+Put $\eta=1/(100rn)$. Divide $[0,1)$ into $1/\eta$ half-open
+intervals of length $\eta$. Classify $t$ by the intervals of all
+$rn$ entries of $[a_i(t)]/p$. In addition to equal first-coordinate
+sums, require the two label tuples to have the same class. This is
+a bounded loss depending only on $r,e$.
+
+Identify $\F_p$ additively with its image in $\mathbb R/\mathbb Z$
+via $y\mapsto [y]/p$. In the following tests $\|y\|$ denotes
+distance to zero on this circle. Choose continuous functions $h,b$
+on the circle, taking values in $[0,1]$, with
+\begin{align*}
+ h(y)&=1\text{ for }\|y\|\le\eta,\quad
+ h(y)=0\text{ for }\|y\|\ge2\eta,\\
+ b(y)&=0\text{ for }\|y\|\le4\eta,\quad
+ b(y)=1\text{ for }\|y\|\ge5\eta .
+\end{align*}
+Use linear interpolation in between. Call $(i,j)$ variable if the
+functional $(y,z)\mapsto (b_i(y)+R(z))_j$ is nonzero. For fixed $t$
+use the test on $\mathcal H$
+\begin{equation}\label{eq:test}
+ \Phi_t=\prod_{i,j}h\big(R(Z_i-Z_i')_j\big)
+        \prod_{(i,j)\ {\rm variable}}
+              b\big((a_i(t)+b_i(Y_i)+R(Z_i))_j\big).
+\end{equation}
+Here $R(Z_i-Z_i')_j$ means coordinate $j$ of $R(Z_i-Z_i')$.
+
+\paragraphhead{What positivity guarantees}
+On a collision line with labels in the same class, if $\Phi_t>0$
+then corresponding digit representatives in \eqref{eq:two} differ
+by less than $3\eta p$ in absolute value. For variable coordinates
+the circle distance is less than $3\eta$ and the first digit is
+more than $4\eta$ from the boundary after division by $p$.
+For the other coordinates the representatives belong to the same
+interval after scaling. The sums of the two digit vectors over
+colors agree modulo $p$ by the original collision. Each difference
+of integer digit sums is smaller than $3r\eta p<p$, so it is zero.
+The two labelled integer sums therefore agree exactly.
+
+\paragraphhead{Mean on the whole space}
+For uniform $(Y,Z,Z')\in\mathcal H$, the vector $D_0=Z-Z'$ is
+uniform on $\sum_i(D_0)_i=0$ and independent of $Y,Z$, which are
+independent uniform vectors. The probability that all entries of
+$R((D_0)_i)$ have circle distance at most $\eta$ from zero is
+at least $\eta^{rn}$. To see this, take the difference of two
+independent uniform vectors on the same zero-sum space. Their
+images under the componentwise map $R$ lie in the same tuple
+of intervals with probability at least $\eta^{rn}$ by
+Cauchy--Schwarz. Conditional on this small-difference event,
+every variable coordinate in the second product in \eqref{eq:test}
+is uniform in $\F_p$. The chance that any of those factors is
+less than one is at most $rn(10\eta+1/p)\le1/2$ for sufficiently
+large $p$ in terms of $r,e$. Thus
+\begin{equation}\label{eq:mean}
+                \E_{\mathcal H}\Phi_t\ge \eta^{rn}/2=:\sigma .
+\end{equation}
+
+\paragraphhead{Transferring the mean to each good line}
+Approximate $h,b$ uniformly by trigonometric polynomials so that
+the resulting product approximates $\Phi_t$ within $\sigma/4$.
+The degrees needed depend only on $r,e$. For example one can
+convolve with the nonnegative kernels
+$m^{-1}|\sum_{j=0}^{m-1}\exp(2\pi i j y)|^2$ of integral one.
+Their mass off any neighborhood of zero tends to zero by the
+geometric sum formula, giving uniform approximation by continuity.
+
+Each term of the product is a scalar times an additive character
+of $\mathcal H$. The scalar may depend on $t$, but the list of
+characters depends only on $T,p$ and the test polynomials. There
+are $O_{r,e}(1)$ of them. Each character has the form
+$\exp(2\pi i[\operatorname{Tr}_{k/\F_p} L]/p)$ for a $k$-linear
+form $L$ on $\mathcal H$, by nondegeneracy of the trace pairing.
+Extend each form to the ambient space. Apply \cref{lem:span}
+and its counting consequence to the nonzero forms in this list.
+Outside the indicated exceptional set, each nontrivial character
+has mean zero along the line parametrized by
+$\tau\mapsto h_0+\tau v(t,t')$, $\tau\in k$, since
+$L(v(t,t'))\ne0$. The constant characters have the same mean
+there as on $\mathcal H$. The approximating polynomial therefore
+has exactly the same mean on the line as on $\mathcal H$.
+By \eqref{eq:mean} the mean of $\Phi_t$ on that line is at least
+$\sigma/2$. As $0\le\Phi_t\le1$, at least $(\sigma/2)q$ choices
+on the line yield exact integer collisions.
+
+\subsection{Conclusion of the integer bound}
+There are at most $\eta^{-rn}$ interval classes. Cauchy--Schwarz
+in these classes and $S$ gives at least
+$\eta^{rn}\delta^{2r}q^{2r-1}$ pairs of selected tuples before
+the exceptional sets in \cref{lem:good,lem:span} are removed.
+At least half this lower bound remains on increasing $K_{r,e}$.
+This also ensures the fixed lower bound on $p=q^{1/e}$ used above.
+By \cref{lem:good} we have
+\[
+                  \sum_t d_t\gg_{r,e}\delta^{2r}D^{-r}q^{2r-1}
+\]
+for the surviving directions.
+
+The lower bound $\gg_{r,e}qd_t$ from \cref{lem:kak} persists
+if only $(\sigma/2)q$ points per line are present. Use the same
+random images and take $l=\lfloor\sigma q/4\rfloor$ in the
+polynomial argument, so each line with that many test points
+forces identical vanishing on the whole line. This gives
+$\gg_{r,e}\delta^{2r}D^{-r}M$ repeated labelled inputs to the
+integer sum map. Its domain has size $M$, so the image has size
+at most $M$ minus half the number of repeated inputs by the
+counting argument in \eqref{eq:double}. This proves
+\cref{th:integer}. \hfill$\square$
+
+\begin{corollary}\label[corollary]{cor:basis}
+Let $\mathcal A\subseteq\Z_{\ge0}$ satisfy
+$\sum_{m\le x}f_{r,\mathcal A}(m)^2=O(x)$, where ordered sums with
+repetition are counted. Fix $r,e,D,\delta$. For all sufficiently
+large primes $p$, any one choice of $\mathcal B_1,\ldots,\mathcal B_r$
+as in \cref{th:integer} satisfies
+\[
+ \left|\,[0,M)\cap\big((\mathcal A\cap\mathcal B_1)+\cdots+
+                        (\mathcal A\cap\mathcal B_r)\big)\,\right|
+      \le (1-\epsilon)M
+\]
+with $\epsilon>0$ depending only on $r,e,D,\delta$.
+The threshold for $p$ may additionally depend on $\mathcal A$.
+\end{corollary}
+\begin{proof}
+In the nondegenerate case this follows by containment and
+\eqref{eq:intgap}. In a degenerate color take the points with
+one of the selected labels as in the proof of \cref{th:main}.
+If at least $\delta q^2/2$ of these distinct points remain in
+$\mathcal A$ under the digit lift, the pure vector sumset of
+their preimages still has size at most $M/q$. The same
+Cauchy--Schwarz and digit comparison give \eqref{eq:intenergy}
+for this retained subset. This contradicts the bound
+$\sum_{m\le rM}f_{r,\mathcal A}(m)^2=O(M)$ for large $q$.
+Otherwise the entire retained color has size at most
+$(1-\delta/2)q^2$ by counting the unselected labels separately.
+The size bound on the mixed sum follows.
+\end{proof}
+If $\mathcal A$ is a basis, this forces a positive proportion
+of targets to use some other pattern of summands. It does not
+force a single target to avoid all patterns at once.

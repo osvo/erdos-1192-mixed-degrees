@@ -1,0 +1,126 @@
+\section{A determinant for the directions}
+For any $(r-1)$-by-$r$ matrix $B$ write $m_i(B)$ for its minor
+omitting column $i$, multiplied by $(-1)^{i+1}$. Put
+\[
+    c_i=m_i(A(t,t')),\qquad
+    n_i(t)=m_i\big([w_1(t_1),\ldots,w_r(t_r)]\big).
+\]
+The functions $n_i$ are all nonzero on the generic point of $C$.
+Indeed any $r-1$ columns can be made independent by choosing the
+points successively, since each derivative spans the whole space.
+In particular $n_i$ is independent of $t_i$.
+
+\begin{lemma}\label[lemma]{lem:jac}
+On $X$ the following determinant is a nonzero rational function.
+\[
+       J(t,t')=\det\begin{pmatrix}
+          1&\cdots&1\\
+          c_1w_1(t_1')&\cdots&c_rw_r(t_r')
+       \end{pmatrix}.
+\]
+\end{lemma}
+\begin{proof}
+Take $t$ generic in $C$ and $d_1,\ldots,d_r$ generic subject to
+$\sum_i d_i=0$. Form a formal arc in $X$ by choosing $t_i'$ near
+$t_i$ with $x_i(t_i')=x_i(t_i)+\epsilon d_i$. The generic point
+is smooth and the projection to $x_i$ is \'etale there, so this is
+the unique lift reducing to $t_i$ of the indicated formal series.
+Let $\bar n_i$ denote the signed minors of the matrix whose
+$j$-th column is
+\[
+   \frac{P_j(t_j')-P_j(t_j)}{\epsilon d_j}
+        = w_j(t_j)+\frac{\epsilon d_j}{2}\partial_j w_j(t_j)
+                      +O(\epsilon^2).
+\]
+Hence the $c_i$ on this arc are the entries $\bar n_i/d_i$
+times the common nonzero factor $\epsilon^{r-1}\prod_j d_j$.
+The minors $\bar n_i$ are units. If $J$ were identically zero,
+expansion in its first row and division by $\prod_i c_i$
+would imply
+\[
+                       \sum_i d_i\, n_i(t')/\bar n_i=0 .
+\]
+By multilinearity,
+\begin{align*}
+ n_i(t')&=n_i(t)+\epsilon\sum_{j\ne i}d_j\partial_j n_i(t)
+                          +O(\epsilon^2),\\
+ \bar n_i&=n_i(t)+\tfrac{\epsilon}{2}\sum_{j\ne i}d_j\partial_j n_i(t)
+                          +O(\epsilon^2).
+\end{align*}
+The constant coefficient vanishes by the constraint on $d$.
+Twice the linear coefficient gives the polynomial identity
+\begin{equation}\label{eq:variation}
+ \sum_{i<j}d_i d_j
+       \left(\frac{\partial_j n_i}{n_i}
+                   +\frac{\partial_i n_j}{n_j}\right)=0
+                     \qquad\text{on }\sum_i d_i=0.
+\end{equation}
+We may now specialize $d_i=1,d_j=-1$ and all other entries to
+zero. Thus every parenthesis vanishes.
+
+For $i\ne j$ put $b=-(\partial_j n_i)/n_i$. As $n_i$ is independent
+of $t_i$, we have $\partial_i b=0$. We just proved
+$\partial_i n_j=b n_j$. In characteristic $p$, $\partial_i^p$
+is a derivation by the binomial formula. It kills each coordinate
+$x_l$, so it is zero on the separable algebraic extension
+$\bar k(C)$ of $\bar k(x_1,\ldots,x_r)$. Consequently
+$0=\partial_i^p n_j=b^p n_j$, and $\partial_i n_j=0$.
+
+This last identity means that the minor defining $n_j$ vanishes
+when its column $w_i$ is replaced by $\partial_i w_i$.
+If $\partial_i w_i$ is nonzero, fix a point giving a nonzero
+value and then complete it to an independent set by choosing
+the remaining $r-2$ columns, using their spanning property.
+This is a contradiction. Thus $\partial_i w_i$ would have to
+vanish, contrary to the second observation in the preceding
+section.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:good}
+Except for $O_r(D^{2r+1}q^{2r-2})$ points of $X$ with coordinates
+in $k$, the points $t_i'$ are smooth with $x_i$ a local coordinate,
+$A(t,t')$ has rank $r-1$, and $J(t,t')\ne0$. For fixed $t$
+and a fixed direction $\ker A$, there are at most $D^r$ such
+nonexceptional points $t'$.
+\end{lemma}
+\begin{proof}
+For each slope coordinate $P_{ij}$ use an irreducible relation
+$F_{ij}(x_i,P_{ij})=0$ of degree at most $D$ in two variables.
+This degree bound follows by projecting the curve to the two
+coordinates. A general line in the plane meets the image closure
+in its degree many distinct points, all attained, since the
+constructible image contains a dense open set. Lifting the
+intersections gives at most $D$ points by a hyperplane section.
+The second variable occurs in the relation and the characteristic
+is greater than $D$, so $F_{ij,2}$ does not vanish identically
+on the curve.
+
+Where the product of the $r-1$ denominators $F_{ij,2}$ for an
+index $i$ is nonzero, the equations cut out a curve smooth and
+\'etale over the first coordinate locally, by the Jacobian
+criterion. Our irreducible curve is a component and agrees with
+that curve locally. There $w_{ij}=-F_{ij,1}/F_{ij,2}$. Evaluate
+these denominators at the primed points and multiply each column
+of $J$ by its corresponding product. The determinant becomes a
+polynomial of degree $O_r(D)$, since each $c_i$ has degree at
+most $r-1$ in the point coordinates. Multiply once more by all
+denominators to exclude their zeros. This polynomial is nonzero
+on $X$ by \cref{lem:irr,lem:jac}. Its zero set on $X$ has dimension
+at most $2r-2$ and cumulative degree $O_r(D^{2r+1})$. The claimed
+count follows by the degree bound for finite-field points
+\cite[Theorems 1.1 and 2.1]{LR}. Nonzero $J$ implies some $c_i$
+is nonzero, hence the rank assertion.
+
+Finally fix a direction with nonzero representative $b=(b_i)$.
+The candidate points $t'$ on $C$ satisfy $r$ linear equations in
+the ambient coordinates,
+\[
+    \sum_i x_i(t_i')=S(t),\qquad
+    \sum_i b_iP_i(t_i')=\sum_i b_iP_i(t_i).
+\]
+At each nonexceptional point the Jacobian in the local parameters
+$x_i(t_i')$ is nonsingular, since $b$ is proportional to $(c_i)$.
+The point is isolated, even if there are other components of
+positive dimension elsewhere. Cumulative B\'ezout bounds the
+number of these isolated points by $\deg C\le D^r$.
+\end{proof}

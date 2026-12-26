@@ -1,0 +1,196 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Missing mixed sums from lines with algebraic directions},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Mixed sums and algebraic directions}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192\quad / \quad SECOND SUPPLEMENT}\\[10pt]
+{\LARGE\bfseries\color{ink}Missing mixed sums from lines\\[2pt] with algebraic directions}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 26 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+Consider $r\ge3$ families of $q$ lines in $\F_q^{2r}$, each
+family having a free coordinate of its own. We prove that if
+a positive fraction of the first coordinates and slopes in each
+family lie on a curve of bounded degree, then either one family
+has large pure energy or the mixed sum omits a positive fraction
+of the group. This holds in sufficiently large characteristic
+with arbitrary offsets and without any condition on how one
+finds representations. A first variation of a determinant on
+an equal-sum variety produces many directions. The finite-field
+Kakeya bound then prevents the repeated representations from
+concentrating on too few inputs. We also prove an omission bound
+for integer digit lifts after arbitrary additive changes of
+coordinates. The argument concerns a single mixed sum.
+It leaves the unrestricted basis problem open.
+\end{abstract}
+\section{Statement}
+Fix $r\ge3$, let $k=\F_q$ have characteristic $p$, and put
+\[
+           G=k\oplus k^r\oplus k^{r-1},\qquad M=|G|=q^{2r}.
+\]
+For each $i=1,\ldots,r$ take a label set $L_i$ of size $q$.
+For $a\in L_i$ choose $x_i(a)\in k$, $P_i(a),g_i(a)\in k^{r-1}$
+and $f_i(a)\in k^r$ whose $i$-th coordinate is zero. With $e_i$
+the $i$-th coordinate vector, set
+\begin{equation}\label{eq:line}
+ B_i=\big\{(x_i(a),f_i(a)+u e_i,g_i(a)+uP_i(a)):
+                 a\in L_i,\ u\in k\big\}.
+\end{equation}
+The lines can intersect or repeat. For $B\subseteq G$, let $E_r(B)$
+count pairs of ordered $r$-tuples in $B$ with equal sum.
+\begin{theorem}\label{th:main}
+Fix $0<\delta\le1$ and an integer degree bound $D\ge1$.
+For each $i$, assume that at least $\delta q$ \emph{distinct}
+pairs $(x_i(a),P_i(a))$ lie on an irreducible affine curve
+$C_i\subset\mathbb A^r_{\bar k}$ of degree at most $D$.
+There is a constant $K_r$ depending only on $r$ such that if
+\[
+          p>\max(2,D),\qquad q\ge K_r\delta^{-2r}D^{2r+1},
+\]
+then at least one of the following inequalities holds.
+\begin{align}
+       \max_i E_r(B_i)&\ \ge\ (\delta/2)^{2r}\, qM, \label{eq:energy}\\
+       |G\setminus(B_1+\cdots+B_r)|&\ \ge\
+         \frac{\delta^{2r}}{2^{r+4} r!\,D^r}\,M .\label{eq:holes}
+\end{align}
+The offsets $f_i,g_i$ are arbitrary functions on the labels.
+\end{theorem}
+
+\paragraphhead{Consequences}
+For example, take $L_i=k$, $x_i(a)=a$, and let the coordinates of
+$P_i$ be polynomials of degree at most $D$. Their joint graph with
+$a$ is a curve of degree at most $D$ by intersecting it with a
+general hyperplane. Even agreement with this graph on a fixed
+positive proportion of labels suffices. If each such polynomial
+slope curve affinely spans $k^{r-1}$ in the slope coordinates,
+our proof gives \eqref{eq:holes} directly. This includes
+$P_i(a)=(a,a^2,\ldots,a^{r-1})$ with any offsets. More generally,
+the proof of \eqref{eq:holes} uses only that $x$ is nonconstant
+on each $C_i$ and that the slope projection of each $C_i$ affinely
+spans $\bar k^{r-1}$.
+
+\Cref{th:integer} gives an analogue for integer digit lifts.
+The additional argument selects many collisions in which the two
+integer sums agree digit by digit before any carries.
+
+\paragraphhead{Counting repeated inputs}
+There are exactly $M$ labelled inputs to the mixed sum. A collision
+count of order $M$ alone allows a small group of very large fibers.
+Instead we show that a positive fraction of the \emph{inputs} share
+their image with some other input. Write $N_y$ for the number of
+labelled representations of $y\in G$, including the free variables.
+Then
+\begin{equation}\label{eq:double}
+  |G\setminus (B_1+\cdots+B_r)|
+  =\sum_{N_y\ge2}(N_y-1)\ \ge\ \tfrac12\sum_{N_y\ge2}N_y .
+\end{equation}
+The argument does not require the parametrizations of $B_i$ to
+be one-to-one.
+
+\paragraphhead{Scope}
+Erd\H os \cite[p.~99, (10)]{Erdos} asks for an asymptotic basis of
+each order with a linear bound for the second moment of its ordered
+representation counts. See \cite{Ruzsa} for order two. Finite
+constructions with energy $O(M)$ and a power saving in the missing
+fraction would suffice in groups of the type used here over prime
+fields \cite{Transfer}. A previous note \cite{Recovery} rules out
+certain affine inverse rules even for arbitrary slopes. Here we
+restrict the slopes and first coordinates, and bound the image
+itself. For related results on curves and quadratic moment graphs
+see \cite{Hong,Mixed}. The offsets of our lines may vary arbitrarily.
+We do not obtain a common missing set for several mixed sums.
+Even if $A=\bigcup_i B_i$, the other choices of colors in $rA$
+could supply representations of the missing targets.
+
+\section{The collision lines}
+Choose a set $T_i\subseteq L_i$ of representatives of the
+distinct pairs on $C_i$ with $|T_i|\ge\delta q$. For
+$t=(t_i)_i\in\prod_i T_i$ abbreviate
+\[
+ S(t)=\sum_i x_i(t_i),\qquad F(t)=\sum_i f_i(t_i),\qquad
+ H(t)=\sum_i g_i(t_i)-\sum_i P_i(t_i)F(t)_i .
+\]
+For fixed labels the middle target $Y\in k^r$ determines the
+free variables $u_i=Y_i-F(t)_i$. The last coordinate becomes
+\[
+                  R_Y(t)=H(t)+\sum_i Y_i P_i(t_i).
+\]
+If $S(t)=S(t')$, put
+\begin{equation}\label{eq:diff}
+        A(t,t')=\big[P_i(t_i')-P_i(t_i)\big]_{i=1}^r
+\end{equation}
+with the indicated columns. For $\rank A=r-1$, the set of $Y$
+giving a collision between these two label tuples is an affine
+line in direction $\ker A$, because its equation is
+$AY=H(t)-H(t')$. Every point of the line gives a repeated input
+when $t\ne t'$. The offsets affect the position of the line only.
+
+\begin{lemma}\label[lemma]{lem:kak}
+If $d$ distinct directions in $k^r$ each have a full line in $K$,
+then
+\[
+                   |K|\ \ge\ \frac{q d}{2^{r+2}r!} .
+\]
+\end{lemma}
+\begin{proof}
+The order $qd$ follows from the Kakeya maximal inequality
+\cite[Theorem 1.3]{EOT} on taking the indicator of $K$. For an
+explicit constant use Dvir's polynomial argument \cite{Dvir}.
+Assume $d>0$ and let $N=(q^r-1)/(q-1)$ be the number of directions.
+Take $m=\lceil N/d\rceil$ independent uniform invertible linear
+images of $K$. The probability that a fixed direction is missed
+by all the transformed lists is $(1-d/N)^m\le e^{-1}$. Thus
+some union $K'$ of these images contains lines in more than half
+of all directions.
+
+Put $l=\lfloor(q-1)/2\rfloor$. If $|K'|<\binom{l+r}{r}$, a
+nonzero polynomial of degree at most $l$ vanishes on $K'$. Its
+restriction to each full line vanishes identically since $l<q$.
+Its top homogeneous part must vanish on more than $(q^r-1)/2$
+nonzero vectors. This exceeds the polynomial zero bound $lq^{r-1}$.
+Thus $m|K|\ge |K'|\ge (l+1)^r/r!\ge q^r/(2^r r!)$.
+Use $m\le2N/d\le 4q^{r-1}/d$ to conclude.
+\end{proof}
+
+\input{geometry}
+\input{variation}
+\input{count}
+\end{document}

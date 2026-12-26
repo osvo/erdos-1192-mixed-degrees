@@ -103,6 +103,42 @@ reviewers reproduced the [finite checks](recovery/EXPECTED.txt). No
 mathematical objection was left unresolved in those reviews. No formal
 verification, independent human review or general priority claim is made.
 
+## Mixed sums without a restriction on recovery
+
+The [second supplement](directions/directions.pdf) started with the
+low-energy example in the first supplement. We varied the assignment
+of the powers to the off-diagonal coordinates. The [exact counts](directions/mixed.csv)
+leave substantial gaps in all the tested single mixed sums. For instance
+the best assignment at order three and prime 31 misses 327,244,475 of
+887,503,681 targets. These finite counts motivated an image bound.
+
+An ordinary second-moment calculation did not suffice, since many
+collisions can concentrate on a few targets. Instead, equal first sums of
+two tuples of labels give lines of middle targets causing collisions.
+Their directions are independent of the offsets. A determinant on the
+variety of pairs with equal first sum bounds the multiplicity of the
+directions. A finite-field Kakeya estimate then gives a positive fraction
+of inputs with an alternative representation. The quantitative dependence
+on the number of directions uses the order from Ellenberg, Oberlin and
+Tao, with a direct random-image proof for the case used here.
+
+A vector collision need not survive integer carries. We classify the
+constant parts of the digits into short intervals and test the variable
+parts along each collision line. The lifted directions span the expected
+space, so a fixed finite list of character averages controls these tests.
+This selects many collisions for which every digit sum agrees as an
+integer. The argument includes arbitrary common additive changes of
+coordinates and fixed extension degree.
+
+Two AI reviewers examined the algebraic argument, the stronger Kakeya
+bound, the integer extension and the quantifiers in Corollary 8. The
+threshold in the corollary may depend on the integer set. The missing
+fraction is uniform in the set. The degrees and characteristics in
+Theorem 1 matter for the argument about ramified covers. Both the
+geometric and integer tests were checked, and the full table of 138
+mixed-sum counts was reproduced. Neither review found an unresolved
+mathematical objection. These are informal AI reviews.
+
 ## Next mathematical step
 
 A proof against arbitrary order-three bases would need an additional reason
@@ -114,8 +150,11 @@ transfer. The immediate review targets for this manuscript are the disc
 count in Lemma 3, the valuation argument in Lemma 5 and the compatibility
 of the successive permutations in Proposition 7.
 
-For the second model, the unresolved step is to control the image of
-$R_Y$ with no assumption on the inverse. The comparison examples in
-Section 6 have the desired energy bound. A specific next test is to vary
-their power assignments and measure the omitted fraction of mixed sums.
-Large nonlinear images would be consistent with the recovery theorem.
+The second supplement settles the single mixed image question for the
+comparison examples. To rule out arbitrary finite unions of these
+constructions, the missing targets would have to persist across different
+color patterns. A bound for one pattern gives no such conclusion. A
+concrete next question is whether two translated mixed images can have
+disjoint complements for unbounded primes when the slopes are the power
+curves and the offsets are allowed to vary. Even a joint omission theorem
+would still require a new argument to treat unrestricted bases.

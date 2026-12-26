@@ -1,0 +1,4 @@
+p,e,rank,inputs,repeated_vector,repeated_integer,repeated_exact,integer_image,exact_image
+5,1,13,15625,9772,6792,695,11877,15273
+7,1,13,117649,73797,49057,3856,90546,115689
+3,2,13,531441,335363,218122,816,411407,531033

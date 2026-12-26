@@ -1,0 +1,93 @@
+\section{Pairs with equal first coordinate sum}
+We work over $\bar k$. View $x_i$ and the vector $P_i$ as the
+coordinate functions of $C_i$. First assume that $x_i$ is
+nonconstant and that the image of $P_i$ is contained in no
+affine hyperplane, for every $i$. The other cases will be treated
+at the end. A nonconstant linear coordinate on a curve of degree
+at most $D$ gives a map of degree at most $D$ on the smooth
+projective model, by the hyperplane section bound. In particular
+$x_i$ is separating since $p>D$.
+
+Write $C=\prod_i C_i$. On $C\times C$ let $t,t'$ be the two
+points of $C$ and put
+\[
+             X=\{(t,t')\in C\times C:S(t)=S(t')\}.
+\]
+We continue to write $S(t)=\sum_i x_i(t_i)$ and to use
+\eqref{eq:diff} on this variety. No algebraicity of any offset is
+used.
+\begin{lemma}\label[lemma]{lem:irr}
+The variety $X$ is irreducible of dimension $2r-1$ and degree
+at most $D^{2r}$.
+\end{lemma}
+\begin{proof}
+Every component has dimension $2r-1$ by the principal ideal
+theorem. The map to the hyperplane of equal sums in the $2r$
+first coordinates has finite fibers, so every component dominates
+that hyperplane. It suffices to show that the algebra over its
+generic point is a field.
+
+First adjoin the points $t_i,t'_i$ for $i<r$. These lie on a
+product of irreducible curves over independent first coordinates,
+so their generic algebra is a field. Extend this field of constants
+to an algebraic closure $L$. In the two remaining factors the
+relation on first coordinates has the form
+\[
+       x_r(t_r)=z,\qquad x_r(t'_r)=z+c,\qquad
+       c=\sum_{i<r}\big(x_i(t_i)-x_i(t'_i)\big)\in L.
+\]
+Here $z$ is an independent variable and $c$ is transcendental
+over $\bar k$. Over $L(z)$ the two covers from $C_r$ have disjoint
+finite branch loci. Indeed these are contained in a fixed finite
+subset of $\bar k$ and its translate by $-c$, respectively.
+Use their smooth projective models, so that points missing from
+the affine curves do not affect this statement.
+
+The two Galois closures also have disjoint finite branch loci,
+since taking a Galois closure creates no ramification over the
+unramified open set. Each Galois group embeds in a symmetric group
+of degree at most $D$, so its order is prime to $p$. The intersection
+of the closures gives a tame cover of the projective line unramified
+away from infinity. Any such connected cover of degree $e$ is
+trivial. Indeed the ramification contribution at infinity is at
+most $e-1$, so Riemann--Hurwitz \cite{RH} gives
+$-2\le 2g-2\le-2e+e-1$. Thus $e=1$.
+The closures are linearly disjoint and the two generic fields
+have a tensor product which is a field. As this holds even after
+the indicated extension of constants, it holds before that extension.
+This proves irreducibility.
+
+For the degree bound, the degree of a product in affine product
+coordinates is the product of degrees. One way to see this is
+to filter the coordinate rings by total degree. The associated
+graded dimensions for each curve are eventually its degree by
+the Hilbert polynomial, and the dimensions for the product are
+their convolution, by taking tensor products of adapted bases.
+Thus for $m$ factors the dimension through degree $h$ has leading
+term $(\prod_i\deg C_i)h^m/m!$, with factors repeated as needed.
+Intersect with one hyperplane and apply B\'ezout
+\cite[Theorem 1.1]{LR}.
+\end{proof}
+
+\paragraphhead{Differentiation}
+Write $w_i=dP_i/dx_i$ on $C_i$. At the generic point this derivative
+exists uniquely by separability. On a product of independent
+points write $\partial_i$ for differentiation in $x_i$ holding
+the other points constant. Two observations will be useful.
+
+First, the values of $w_i$ span $\bar k^{r-1}$. If a constant
+linear form $\ell$ annihilates $w_i$, then $\ell P_i$ has zero
+derivative. A nonconstant $\ell P_i$ would give a separable map
+of degree at most $D<p$, so $\ell P_i$ is constant. By the
+assumption on the affine span, $\ell=0$.
+
+Second, $dw_i/dx_i$ cannot vanish identically as a vector.
+Otherwise take a smooth affine point where $x_i$ is a local
+parameter after subtraction of its value. The power series for
+every coordinate of $P_i$ there would have zero coefficients in
+degrees $2,\ldots,p-1$, by differentiating twice. Subtracting the
+constant and linear terms gives a hyperplane function having
+order at least $p>D$ at the point. By B\'ezout this function
+vanishes identically on the curve. Every coordinate would then
+be affine in $x_i$, contrary to the assumed affine span of
+dimension $r-1\ge2$.
