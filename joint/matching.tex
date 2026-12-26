@@ -1,0 +1,127 @@
+\section{Coincident critical images}
+Suppose two maps have the same $\cD$. Give their data superscripts
+$1,2$ and their input parameters the names $t,u$. For fixed $s,Y$
+write $R^\ell_Y$ for the final coordinate of map $\ell$ in
+\eqref{eq:F}. Let $N_\ell(s,Y,z)$ count the preimages over $k$.
+The following argument allows the two maps to have different
+middle bases.
+\begin{lemma}\label[lemma]{lem:match}
+If the two critical image closures coincide, then
+\[
+       \E_{s,Y,z}\big|N_1(s,Y,z)-N_2(s,Y,z)\big|^2
+                                  =O_{D,r}(q^{-1}).
+\]
+In particular their counts agree except on $O_{D,r}(q^{2r-1})$
+targets.
+\end{lemma}
+\begin{proof}
+\paragraphhead{Matching the middle bases}
+At a generic point of the common hypersurface use the same
+normalized conormal $(\xi,\eta,\zeta)$ for both maps. Write
+$W_i^\ell(T)=\zeta P_i^\ell(T)$ and use column vectors
+$w=(W_i^1(t_i))_i$, $w'=(W_i^2(u_i))_i$. From \eqref{eq:crit},
+\begin{equation}\label{eq:mix}
+    w'=Qw,\qquad Q=\big(L^1(L^2)^{-1}\big)^\tr,\qquad
+    \sum_i u_i-\sum_i t_i=a^1-a^2.
+\end{equation}
+All $W_i^\ell$ have degree at least two for generic $\zeta$,
+because $r-1\ge2$ and the slopes affinely span. Over the algebraic
+closure of $\bark(\zeta,\xi)$ the entries of $w$ are independent.
+Each $t_i$ is a separable algebraic function of $w_i$ alone, each
+$u_i$ of $w_i'$ alone.
+
+Differentiate the sum equality in \eqref{eq:mix} with respect
+to distinct $w_j,w_l$. The mixed derivatives on the $t$ side
+vanish. On the other side we obtain
+\[
+       \sum_i Q_{ij}Q_{il}
+       \frac{-(W_i^2)''(u_i)}{((W_i^2)'(u_i))^3}=0.
+\]
+Each displayed univariate rational function of $u_i$ is nonconstant.
+Its numerator is nonzero since $2\le\deg W_i^2<p$, and its
+denominator has larger degree. As the $u_i$ are independent,
+$Q_{ij}Q_{il}=0$ for every $i$ and $j\ne l$.
+Thus $Q$ is a permutation times an invertible diagonal matrix.
+Reorder the second set of parameters and rows accordingly, and
+write $W_i^2(u_i)=\rho_i W_i^1(t_i)$ with $\rho_i\in k^\times$.
+
+\paragraphhead{Translations depending on a frequency}
+By independence as in \cref{lem:fold}, the sum condition implies
+$u_i=t_i+h_i$ with $h_i$ constant over the parameter variables.
+The identity
+\[
+                       W_i^2(T+h_i)=\rho_i W_i^1(T)
+\]
+shows that the degrees agree and determines $h_i$ as a rational
+function over $k$ of $\zeta$ alone. In fact compare the next
+coefficient after the leading one and divide by the degree times
+the leading coefficient of $W_i^2$. This is a quotient of linear
+forms, homogeneous of degree zero. We also have
+\[
+          \sum_i h_i=a^1-a^2,\qquad
+          \zeta H^2(t+h)=\zeta H^1(t).
+\]
+For the second equality compare the two $z$ outputs at the
+critical point after applying $\zeta$. The terms involving $Y$
+agree by \eqref{eq:mix}. The remaining equality holds identically
+in $t$ since $t,\zeta$ are generic independently. All these
+identities extend from the normalized chart by homogeneity.
+Thus, for every frequency $\zeta\in k^{r-1}$ outside a union
+of $O_r(1)$ proper hyperplanes, the translation $t\mapsto t+h$
+over $k$ identifies the two $s$ fibers and makes
+$\zeta R^1_Y(t)=\zeta R^2_Y(t+h)$ for every $Y$.
+
+\paragraphhead{The exceptional frequencies}
+Take a nontrivial additive character $\psi$ of $k$. For each
+fixed $s,Y$ the unnormalized transform in $z$ is
+\[
+ \widehat N_\ell(\zeta)=
+      \sum_{\sum t_i=s-a^\ell}\psi\big(\zeta R^\ell_Y(t)\big).
+\]
+At zero the transforms agree by equal fiber size. They also agree
+at all the nonexceptional frequencies. For any nonzero $\zeta$,
+even an exceptional one, each $W_i^\ell$ is a nonconstant
+polynomial by the affine spanning condition. Averaging the squared
+modulus over $Y$ kills all pairs of tuples except those with the
+same $W_i^\ell$ value in every position, by invertibility of
+$L^\ell$. There are at most $D^r$ possibilities for the second
+tuple for each first tuple. Hence
+$\E_Y|\widehat N_\ell(\zeta)|^2\le D^r q^{r-1}$.
+Parseval gives
+\[
+ \E_{Y,z}|N_1-N_2|^2
+   =q^{-2(r-1)}\sum_\zeta
+       \E_Y|\widehat N_1(\zeta)-\widehat N_2(\zeta)|^2
+   \ll_{D,r} q^{-2(r-1)}q^{r-2}q^{r-1}=q^{-1}.
+\]
+The bound is uniform in $s$. The last assertion follows since
+the counts are integers.
+\end{proof}
+
+\paragraphhead{Why the error is needed}
+For $r=3$ let $L=I$, $H=0$, $a=0$ and take
+\[
+ P^1_i(T)=(c_iT,T^2),\quad P^2_i(T)=(c'_iT,T^2),\qquad
+          c=(1,-1,1),\quad c'=(-1,1,1).
+\]
+For $\zeta=(h,1)$ the shift $t\mapsto t+(h,-h,0)$ matches the
+scalar polynomials $W_i$ and their derivatives. It also identifies
+the generic critical outputs in \eqref{eq:crit}. Indeed the two
+changes in slope are $(2t_1+h)(-1,h)$ and $(2t_2-h)(1,-h)$,
+which cancel after multiplication by $X_1=-\xi/(2t_1+h)$ and
+$X_2=-\xi/(2t_2-h)$. Hence the two critical images coincide.
+
+Only frequencies $(d,0)$, $d\ne0$, can contribute to the count
+difference. For such a frequency the first transform is zero
+unless $Y=\alpha c$, in which case it is $q^2\psi(d\alpha s)$,
+by summation over the plane $\sum t_i=s$. The second transform
+has the same rule with $c'$ instead. For $Y=0$ they agree.
+For $Y=\alpha c$ with $\alpha\ne0$ Fourier inversion gives
+$N_1-N_2=q\1_{z_1=\alpha s}-1$, and on the other nonzero line
+the sign reverses. These lines are disjoint away from zero.
+Consequently the counts differ at $2q^3(q-1)$ targets and
+\[
+             \E |N_1-N_2|^2=2(q-1)^2/q^3 .
+\]
+In particular the exponent in the mean square in \cref{lem:match}
+cannot be improved uniformly.

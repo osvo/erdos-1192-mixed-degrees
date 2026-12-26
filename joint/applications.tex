@@ -1,0 +1,87 @@
+\section{Digits and examples}
+For $k=\F_p$ and $0\le u<p^{2r}$ let $d_p(u)$ denote its base-$p$
+digit vector in $G$, least significant digit first. Write $M=p^{2r}$.
+
+\begin{corollary}\label[corollary]{cor:integer}
+Fix $D,r$. For any sufficiently large prime $p$, take any
+common invertible linear change of digit
+coordinates $T$ over $\F_p$. Consider a list of $l\ge1$ patterns.
+Each pattern specifies $r$ sets \eqref{eq:B}, one term required
+from each, with independent middle directions within the pattern
+and affinely spanning slopes. Translations of the sets are allowed.
+Take $D$ to bound the degrees in \eqref{eq:F} after elimination.
+An integer representation in a pattern means that the transformed
+digit vectors of its nonnegative summands lie in their specified
+sets. If $m=r^{2r-1}l\le c\log p$, at least
+\[
+               (1-O_{D,r}(p^{-1/8}))\,3^{-m}M
+\]
+integers in $[0,M)$ have no representation in any listed pattern.
+\end{corollary}
+\begin{proof}
+Every summand of a representation lies in $[0,M)$. For
+$\sum_i u_i=u$, digit addition gives
+$\sum_i T d_p(u_i)=T d_p(u)-T c'$ for an incoming carry vector
+$c'$ with first coordinate zero and remaining entries between zero
+and $r-1$. There are at most $r^{2r-1}$ possible vectors.
+Each adds a fixed translation to the test for that pattern.
+Use \cref{th:main} and the bijection $u\mapsto T d_p(u)$.
+\end{proof}
+For a fixed list size the lower bound is a positive proportion.
+Thus a basis of order $r$ must represent a positive proportion
+of the targets by other patterns. This does not show that a
+general basis with a linear second moment has its representations
+confined to the listed patterns.
+
+\paragraphhead{Number of pieces in a covering by independent choices}
+If a family of $b$ sets of the form \eqref{eq:B} covers $G$ using
+only choices of $r$ sets with independent middle directions and
+spanning slopes, then $b\gg_{D,r}(\log q)^{1/r}$. Indeed at most
+$b^r$ tests arise. For example this applies to coverings that
+require one term from each of $r$ classes with a fixed independent
+middle basis across the classes. Replacing this requirement by
+arbitrary sums from the union introduces additional maps outside
+the theorem.
+
+\paragraphhead{Finite comparison}
+For $r=3$ use $P_i(T)=(T,T^2)$, $g_i=0$ and $b_i$ the coordinate
+vectors. Assign $T^2,T^3$ in either order to the two coordinates of
+$f_i$ other than $i$, and put $f_i(T)_i=0$. Each of these sets has
+$E_3(B_i)=O(q^6)$ for $p>3$ by the power-sum and Vandermonde
+calculation in \cite[Section 6]{Recovery}. There are eight mixed
+maps. The program \texttt{pair\_cover.cpp} checks all unordered
+pairs with repetition and all relative translations for the four
+small primes below.
+\begin{center}
+\begin{tabular}{@{}r r r r@{}}
+\toprule
+$p$&$p^6$&Minimum missed by one&Minimum missed by two\\
+\midrule
+5&$15\,625$&$6\,106$&$2\,134$\\
+7&$117\,649$&$44\,671$&$15\,836$\\
+11&$1\,771\,561$&$662\,538$&$242\,370$\\
+13&$4\,826\,809$&$1\,798\,081$&$657\,988$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program correlates indicators of the complements by a finite
+Fourier transform with a prime modulus greater than $p^6$ and
+congruent to one modulo $p$. The transform uses a root of exact
+order $p$ in each coordinate. The coefficients are counts between
+zero and $p^6$, so reduction does not lose information. It checks
+the sum of all correlations, the zero shift and each minimizing
+shift by direct counting. These experiments concern fields below
+the characteristic threshold of \cref{th:main}. They do not
+establish any asymptotic assertion.
+
+The separate program \texttt{examples.cpp} checks the formula
+for $N_1-N_2$ at every target for the example in Section~4.
+For the cubic example in Section~5 it counts the targets missed
+by the translates with last-coordinate shifts $0,1,2$.
+For $p=23$ there are $535\,348$ disagreements in the first
+example and $5\,279\,098$ common omissions in the second,
+in each case among $148\,035\,889$ targets.
+
+\paragraphhead{Provenance}
+OpenAI Codex (GPT-6) developed this argument, text and code.
+No formal verification or human peer review is claimed.

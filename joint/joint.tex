@@ -1,0 +1,161 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Simultaneous gaps for polynomial sums with independent line directions},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Simultaneous gaps for polynomial sums}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\thispagestyle{plain}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\bark}{\overline{k}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192\quad / \quad THIRD SUPPLEMENT}\\[10pt]
+{\LARGE\bfseries\color{ink}Simultaneous gaps for polynomial sums\\[2pt]with independent line directions}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 26 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+We count targets missed by a list of polynomial maps arising after
+elimination of one free scalar in each of $r\ge3$ summands. In
+large characteristic, $m\le c\log q$ such maps miss a common
+fraction at least $(1-o(1))3^{-m}$ of $\F_q^{2r}$. The coefficients,
+offsets and bases of the middle coordinates may vary between maps.
+We prove that each geometric monodromy group is symmetric. Maps with
+different finite critical images have independent groups. When the
+critical images coincide, matching normal directions instead gives
+agreement of the rational representation counts away from a set of
+relative size $O(1/q)$, by a Fourier argument. We give consequences
+for integer digits and state the restriction that prevents an
+answer to the unrestricted question of Erd\H os.
+\end{abstract}
+\section{A list of maps}
+Let $r\ge3$, $D\ge2$, $k=\F_q$, $p=\operatorname{char} k$ and
+$G=k\oplus k^r\oplus k^{r-1}$. A test is the image on $k$-points
+of a map
+\begin{equation}\label{eq:F}
+ \cF(t,Y)=\left(a+\sum_i t_i,\ Y,\
+             H(t)+\sum_i (LY)_i P_i(t_i)\right)=(s,Y,z),
+\end{equation}
+where $t,Y\in k^r$, $a\in k$, $L\in\GL_r(k)$,
+$H:\A^r\to\A^{r-1}$ and $P_i:\A^1\to\A^{r-1}$ are polynomials
+over $k$ of degree at most $D$. We require the image of each $P_i$
+to affinely span $\A^{r-1}$ over $\bark$, meaning that its
+coordinates together with $1$ are linearly independent polynomials.
+All the data may vary from test to test.
+\begin{theorem}\label{th:main}
+Put $B=(D+1)^{2r}$. Suppose $p>B$. For a constant $c>0$ depending
+only on $D,r$, and all sufficiently large $q$, any list of
+$1\le m\le c\log q$ tests misses at least
+\begin{equation}\label{eq:main}
+                 (1-O_{D,r}(q^{-1/8}))\,3^{-m}q^{2r}
+\end{equation}
+points of $G$ in common. For $r=3$ the base three is optimal for
+the maps \eqref{eq:F} with $D\ge3$.
+\end{theorem}
+For a single map let $n$ be its generic number of geometric
+preimages. We will show $2\le n\le B$. Let
+$d_n$ be the fraction of permutations of $n$ letters without a
+fixed point. In fact group the maps by equality of the Zariski
+closures of their critical images in affine space over $\bark$.
+For one representative of each group, with degrees $n_j$, the
+common missing fraction of the entire list is
+\begin{equation}\label{eq:exact}
+                   \prod_j d_{n_j}+O_{D,r}(q^{-1/4}).
+\end{equation}
+The constants in these estimates are independent of the coefficients.
+
+\paragraphhead{Mixed sums}
+Take one member of each of the following $r$ sets, where
+$b_1,\ldots,b_r$ form a basis of $k^r$,
+\begin{equation}\label{eq:B}
+ B_i=\big\{(x,\,f_i(x)+u b_i,\,g_i(x)+uP_i(x)):x,u\in k\big\}.
+\end{equation}
+For fixed middle target $Y$ the scalars $u_i$ are determined by
+$u=L(Y-\sum_i f_i(t_i))$ with $L=[b_1\ \cdots\ b_r]^{-1}$.
+Thus any translate of the mixed sum is a test, on increasing
+the degree bound to cover the products in $H$. No separability
+of $H$ as a sum of functions in the separate parameters is needed.
+If all $f_i,g_i,P_i$ have degree at most $D_0$, one may take
+$D=2D_0$. In particular the middle basis may change between sums.
+
+Let $E_r(A)$ count pairs of ordered $r$-tuples in $A$ with equal
+sum. If $P_i$ fails the spanning condition, a pure sum with
+the $r$ parameters fixed varies in dimension at most $r-1$,
+since the free directions $(b_i,P_i(x))$ have rank at most $r-1$.
+Then $|rB_i|\le q^{2r-1}$ and $E_r(B_i)\ge q^{2r+1}$ by
+Cauchy--Schwarz and $|B_i|=q^2$. Thus the spanning condition
+is necessary for these whole sets to have $E_r(B_i)=O(q^{2r})$.
+
+\paragraphhead{Background and limitation}
+Erd\H os \cite[p.~99, (10)]{Erdos} asks for an asymptotic basis
+of each order with a linear second moment of its ordered
+representation function. Ruzsa \cite{Ruzsa} settled order two.
+The finite covering strategy \cite{Transfer} motivates testing
+families at energy $O(|G|)$. The base-three estimate and the
+study of coincident contact data have precedents for sums of
+curves in Hong \cite{Hong}. Previous notes treat quadratic moment
+graphs \cite{Mixed}, affine recovery \cite{Recovery} and a
+single mixed image with arbitrary offsets \cite{Lines}.
+This paper addresses simultaneous omissions when the offsets
+are polynomials. The argument allows different choices of the
+$r$ colors only when the directions $b_i$ of each choice form a
+basis. Patterns with a repeated color may have dependent directions.
+They could cover targets missed by all the tests considered here.
+
+\paragraphhead{Proof strategy}
+Each map has one irreducible critical hypersurface with a simple
+fold at the generic point. A derivative identity rules out sheets
+at infinity over its image, even for a different map in the list.
+Thus a branch belonging to just one representative supplies a
+transposition confined to its roots. Ordered pairs of distinct
+roots form a single orbit. The issue of equal critical images is
+handled by normal vectors and character orthogonality. We then
+count Frobenius permutations by marking all the roots at once.
+
+\input{critical}
+\input{infinity}
+\input{matching}
+\input{counting}
+\input{applications}
+\input{references}
+\end{document}

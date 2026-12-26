@@ -1,0 +1,108 @@
+\section{A transposition supported on one critical image}
+A polynomial map need not be finite everywhere. At a finite
+critical value a local double point alone does not rule out
+permutations of additional preimages escaping to infinity.
+We check this issue also for the other maps in the list.
+
+\begin{lemma}\label[lemma]{lem:poles}
+Let $\cD$ be the critical image closure for one map as in
+\cref{lem:fold}. At the generic divisor $\cD$ every geometric
+preimage of the generic target under any map \eqref{eq:F} in the
+list has integral coordinates, for every prolongation of the
+divisor valuation.
+\end{lemma}
+\begin{proof}
+Write $b=z_{r-1}$ and let $K_0$ be the rational function field
+over $\bark$ in all target coordinates other than $b$. Since the
+last component of the conormal of $\cD$ is nonzero, this divisor
+is given generically by $b=b_0$, with $b_0$ separable algebraic
+over $K_0$. Take $L_0=K_0^{\rm sep}$, $v=b-b_0$, and work over
+$L_0((v))$. The covector $dv$ at the divisor is the normalized
+conormal. In particular its $z$ part $\zeta$ is generic in the
+chart with last coordinate one by \eqref{eq:crit}.
+
+For any chosen preimage its coordinates lie in a separable
+extension of $L_0((v))$ of degree at most $B<p$, by the generic
+degree bound. Such an extension lies in $L_0((v^{1/h}))$ with
+$h\le B$. Indeed the residue extension is trivial, since it has
+degree less than $p$ and the residue field is separably closed.
+Completeness gives the equality of degree and ramification index
+in this case. Taking an $h$-th root of the unit relating $v$ to
+the $h$-th power of a uniformizer by Hensel's lemma gives the
+description. See also \cite{DVR,Tame}. It matters here that the
+constant field used for expansions is a separable closure, so the
+target derivations on $K_0$ extend to its coefficients.
+
+Suppose $t_i$ has a pole with leading term $c v^{-\lambda}$,
+$\lambda>0$. The numerator of $\lambda$ in lowest terms is
+at most $B$. In fact the image closure of the graph of the map
+in the target coordinates and $t_i$ is a hypersurface of degree
+at most $B$. The graph has this degree bound by B\'ezout and
+linear projection does not increase degree \cite[Section 4]{GJVZ}.
+In its equation the nonzero coefficients as a polynomial in $t_i$
+have $v$-orders between $0$ and $B$, since they are polynomials
+in $b$ of degree at most $B$ over $K_0$. Two terms must tie for
+least order. Their coefficient orders give the asserted numerator
+bound. In particular $\lambda$ is nonzero in the residue field.
+
+For each target coordinate $\theta$ the formal derivative therefore
+satisfies
+\begin{equation}\label{eq:pole}
+ \frac{\partial t_i}{\partial\theta}
+       =-\lambda c v^{-\lambda-1}\frac{\partial v}{\partial\theta}
+                  +\text{terms of strictly higher order}.
+\end{equation}
+This follows by differentiating coefficients and powers separately,
+using $\partial_\theta v=-\partial_\theta b_0$ for $\theta\ne b$
+and $\partial_b v=1$. The formal derivatives agree with those
+in the separable function field by uniqueness of extension.
+
+Use $X=LY$ now for the map being tested for poles. Its inverse
+branches satisfy
+\begin{equation}\label{eq:inverse}
+       \partial_{X_i}t_i+
+           \sum_{\nu=1}^{r-1}P_{i,\nu}(t_i)\partial_{z_\nu}t_i=0 .
+\end{equation}
+Indeed vary $X_i$ at fixed input $t$ in \eqref{eq:F} and apply
+the chain rule. This change in middle coordinates preserves the
+$z$ part of the conormal. Write $d=\deg P_i$ and let $A$ be its
+nonzero leading vector. On inserting \eqref{eq:pole}, the coefficient
+of $v^{-(d+1)\lambda-1}$ in \eqref{eq:inverse} is
+$-\lambda c^{d+1}\zeta A\ne0$. Here $d\ge1$ and the generic
+$\zeta$ is not orthogonal to any fixed nonzero vector over
+$\bark$. This contradiction proves the lemma.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:product}
+Every map has generic degree at least two. For any sublist with
+pairwise distinct critical image closures, the joint geometric
+monodromy group is the product of the full symmetric groups on
+their generic preimages.
+\end{lemma}
+\begin{proof}
+At the generic divisor of one map use the local field in
+\cref{lem:poles}. At the unique critical point above it the
+Jacobian has rank $2r-1$, and removing the row for $b$ leaves
+full row rank because the conormal has last entry one.
+The formal implicit function theorem eliminates all but one
+input variable at fixed remaining target coordinates. In the
+remaining local parameter $u$ the equation becomes
+$v=u^2$ times a unit, by the nonzero normal second derivative
+in \cref{lem:fold}. The critical point is defined over $L_0$ by
+birationality. Extract a square root of the unit, which is possible
+since $p\ne2$, and change parameter. Exactly two distinct generic
+preimages reduce to this point and are interchanged by changing
+the sign of $v^{1/2}$. In particular the generic degree is at least
+two.
+
+Every other preimage specializes to a finite point by
+\cref{lem:poles}. At a noncritical point the formal implicit
+function theorem gives an unramified branch. For the other maps
+in the sublist there is no critical point above this generic
+divisor. Thus the local action on the joint lists is a single
+transposition on just the chosen map. Restriction to the splitting
+field gives this element in the joint geometric group.
+By \cref{lem:pairs} its conjugates give every transposition on
+that list, acting trivially on all others. Repeating for each
+divisor proves the assertion.
+\end{proof}

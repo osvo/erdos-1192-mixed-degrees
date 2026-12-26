@@ -1,0 +1,92 @@
+\section{Counting Frobenius permutations}
+We spell out the uniformity in the list size. This is the
+full-list construction of \cite{Dot,Mixed}, here applied to all
+permutations of independent lists. Only lower bounds for the
+twisted varieties will be needed.
+
+Keep one map per distinct critical image, leaving $h\le m$ maps
+of generic degrees $n_1,\ldots,n_h$. Write $N=2r$ and
+$J_0=(D+1)^{NB}$. Adjoin $n_j$ variable input points for map $j$,
+all required to map to a common variable target. Within each list
+require them to be distinct and require all their Jacobians to be
+nonzero. Over $\bark$ the closure of the generic configuration is
+irreducible of dimension $N$, since \cref{lem:product} gives a
+transitive action on all joint orderings. It is a component of the
+incidence equations. On the indicated open, each marked input is
+isolated in its fiber, so the fibers are finite. The degree of the
+component is at most $J_0^h$ by B\'ezout, with $N$ equations of
+degree at most $D+1$ for every marked point.
+
+For any tuple of permutations $\pi\in\prod_j\Sym_{n_j}$, choose
+an automorphism over the target function field acting on $\bark$
+by $q$-power Frobenius and inducing $\pi$ on the ordered lists.
+Indeed take any such lift on constants and compose with an element
+of the full geometric product. For each cycle of length $a$ make
+the change, in every coordinate of the corresponding points,
+\[
+             x_i=\sum_{l=1}^a b_l^{q^i} y_l,\qquad 0\le i<a ,
+\]
+with the $x_i$ arranged in cycle order and the $b_l$ a $k$-basis
+of $\F_{q^a}$. It is invertible by separability. The lift fixes
+the transformed generic coordinates $y_l$. Their ideal together
+with the target is therefore Frobenius stable and the transformed
+component is defined over $k$. For instance a reduced row echelon
+basis of the ideal in each degree bound must be fixed by Frobenius.
+At a rational point of this component, Frobenius acts on the
+original marks by $\pi$.
+
+The effective Lang--Weil bound \cite[Theorem 7.1]{CM},
+\cite[Theorem 4.6]{GJVZ} and the affine degree bound
+\cite[Theorem 2.1]{LR} give at least
+\begin{equation}\label{eq:lw}
+ q^N-O_{D,r}\big(J_0^{2h}q^{N-1/2}
+        +J_0^{13h/3}q^{N-1}+h J_0^h q^{N-1}\big)
+\end{equation}
+rational points with distinct marks and nonzero Jacobians.
+Indeed each failed inequality is contained in a proper section
+of bounded degree, and there are $O_{D,r}(h)$ inequalities.
+Choose $c$ small enough that $q>2(N+1)J_0^{2h}$ and the error
+in \eqref{eq:lw} is $O_{D,r}(q^{N-1/4})$ for $h\le c\log q$.
+
+A specialized fiber cannot have more distinct simple preimages
+than the generic degree. Otherwise perturb the target by independent
+formal variables and lift all the simple points by the formal
+implicit function theorem. Their distinct constant terms give too
+many preimages over an extension of the generic field.
+Thus every marked list exhausts all simple preimages for that map.
+For each target, across all the twisted varieties together, there
+are at most $\prod_j n_j!$ ordered configurations on the open.
+Indeed an ordering of all simple points determines at most one
+Frobenius tuple, and the transformation for that tuple is invertible.
+
+Sum the lower bound \eqref{eq:lw} over the tuples with no fixed
+points in any list and divide by $\prod_j n_j!$. These targets
+have no simple rational preimage. Discard also the images of any
+singular rational inputs, at most $O_{D,r}(h q^{N-1})$ targets by
+the polynomial zero bound on the nonzero Jacobians. This gives a
+lower bound of $\prod_j d_{n_j}-O_{D,r}(q^{-1/4})$ for the common
+missing fraction. Applying the same counting argument to tuples
+with some fixed point gives a lower bound of
+$1-\prod_j d_{n_j}-O_{D,r}(q^{-1/4})$ for the covered fraction,
+since a fixed mark is rational. Restoring the maps with coincident
+critical images changes the missing fraction by $O_{D,r}(m/q)$ by
+\cref{lem:match}. This proves \eqref{eq:exact}.
+
+By inclusion--exclusion, $d_n=\sum_{j=0}^n(-1)^j/j!\ge1/3$ for
+$n\ge2$. Decrease $c$ if necessary so $3^m\le q^{1/8}$, giving
+\eqref{eq:main}.
+
+\paragraphhead{Optimality for ternary maps}
+For $r=3$ take $L=I$, $a=0$, all $P_i(T)=(T,T^2)$ and
+$H(t)=(0,t_1^3)$. The first sum and first coordinate of $z$
+solve for $t_2,t_3$ affinely in $t_1$ at a generic target.
+The remaining equation is cubic with leading coefficient one,
+so the generic degree is three. Translating the last output by
+distinct constants produces distinct critical images. In fact,
+if two coincided, \cref{lem:match}'s normal comparison forces
+$h_i=0$ for identical slopes and middle bases, and then forces
+the constants equal. Thus \eqref{eq:exact} gives
+$3^{-m}+O(q^{-1/4})$ for $m$ distinct such translates in range.
+This example proves sharpness for the maps in \cref{th:main}.
+It makes no assertion that every constituent set in a realization
+of the example has low pure energy. \hfill$\square$

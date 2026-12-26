@@ -1,0 +1,154 @@
+\section{The finite critical image}\label{sec:critical}
+In the geometric arguments the constants are $\bark$. For one
+map write $X=LY$ for the middle coordinates and
+$w_i=P_i'$. The values of each $w_i$ span $\bark^{r-1}$.
+Indeed a linear form killing $w_i$ makes its value on $P_i$
+constant since $D<p$. With $t_i$ independent, every $r-1$ of the
+columns $w_i(t_i)$ are generically independent by choosing their
+values successively. Write $n_i$ for the signed minor omitting
+column $i$, with signs chosen so that $\sum_i n_i w_i(t_i)=0$.
+We use $n_i$ for these minors only in this section.
+
+\begin{lemma}\label[lemma]{lem:fold}
+The map \eqref{eq:F} is dominant and generically finite separable
+of degree at most $B$. Its critical locus $\cR$ is an irreducible
+hypersurface. At its generic point the differential has corank one
+and the second derivative along the kernel has nonzero pairing
+with the conormal. The critical image closure $\cD$ is a
+hypersurface and the map $\cR\to\cD$ is birational.
+\end{lemma}
+\begin{proof}
+Holding $Y$ fixed, the Jacobian determinant in $t$ is
+\[
+ J=\det\begin{pmatrix}
+         1&\cdots&1\\
+         H_1+X_1 w_1(t_1)&\cdots&H_r+X_r w_r(t_r)
+       \end{pmatrix},\qquad H_i=\partial H/\partial t_i .
+\]
+Up to sign it is the full Jacobian. Its leading homogeneous part
+in $X$ is $\sum_i n_i\prod_{j\ne i}X_j$ up to a common sign.
+This is nonzero, which gives dominance and generic separability.
+B\'ezout gives the degree bound. Over $\bark(t)$ the leading
+part is irreducible. In any factorization the variables must
+split into disjoint sets by the degree one in each variable, and
+the factors must be homogeneous. For any nontrivial partition
+the displayed monomials have different degrees in one part,
+a contradiction. Thus $J$ is irreducible over $\bark(t)$ as well.
+Its content in $\bark[t]$ is constant, since any common factor
+of the $n_i$ is independent of each $t_i$. This proves the
+irreducibility of $\cR$.
+
+\paragraphhead{A critical point with a prescribed normal}
+Take generic $t$, a generic row vector $\zeta$ on the $z$-space
+normalized by $\zeta_{r-1}=1$, and an independent scalar $\xi$.
+Put $W_i(T)=\zeta P_i(T)$. Then
+\begin{equation}\label{eq:crit}
+ X_i=-\frac{\xi+\zeta H_i}{W_i'(t_i)},\qquad
+         \eta=-\big(W_1(t_1),\ldots,W_r(t_r)\big)L
+\end{equation}
+makes $(\xi,\eta,\zeta)$ annihilate the differential in the
+$(s,Y,z)$ coordinates. The rank in the $t$ columns is $r-1$,
+since their lower parts have highest terms
+$-\xi w_i(t_i)/W_i'(t_i)$ of rank $r-1$. Thus the normalized
+annihilator is unique and recovered rationally from $(t,Y)$.
+The parametrization has dimension $r+(r-2)+1=2r-1$, so it
+describes the generic point of $\cR$.
+
+At $\xi=\infty$ a kernel vector in the $t$ coordinates can be
+normalized to have leading entries $h_i=n_i W_i'(t_i)$.
+Indeed use the signed minors of the lower $r-1$ rows and divide
+by their common leading factor $(-\xi)^{r-1}/\prod_i W_i'(t_i)$.
+The upper row also annihilates the kernel on $\cR$.
+The coefficient of $\xi$ in the normal second derivative on this
+vector is therefore
+\begin{equation}\label{eq:hess}
+                  -\sum_i n_i^2 W_i'(t_i)W_i''(t_i).
+\end{equation}
+Here the Hessian of $\zeta H$ contributes only bounded terms in
+$\xi$, and the diagonal terms are $X_i W_i''(t_i)$.
+
+\paragraphhead{Nonvanishing of the second derivative}
+Suppose the sum in \eqref{eq:hess} vanished identically. By
+homogeneity it would vanish for every $\zeta$. Fix two distinct
+indices $i,j$ and fix the $r-2$ other parameters generically.
+Take $\zeta$ annihilating the $r-2$ corresponding columns $w_l$,
+unique up to a scalar. Put $A=W_i'(t_i)$ and $C=W_j'(t_j)$.
+They are nonzero as polynomials in the two independent variables.
+The minors $n_i,n_j$ are proportional to $C,-A$ with a common
+nonzero factor. The purported identity reduces to
+\[
+                \frac{A'}{A}+\frac{C'}{C}=0 .
+\]
+Each logarithmic derivative must be constant, by independence of
+the variables. A nonzero polynomial cannot equal a nonzero
+constant multiple of its own derivative, by degree. Thus $A'=0$.
+As the other $r-2$ parameters vary, their annihilating rows span
+the full dual space. Indeed the exterior products of the $r-2$
+columns span the exterior power by multilinearity, since each
+column separately spans. Restriction to the generic open subset
+does not change that span. It follows that $P_i''=0$, which
+would make $P_i$ affine because $p>D$. This contradicts affine
+spanning in dimension $r-1\ge2$.
+
+\paragraphhead{The image and its generic critical preimage}
+The nonzero second derivative implies that the kernel is transverse
+to $\cR$. For instance, in coordinates reducing the differential
+at the point to an identity block and one zero row and column,
+the derivative of the determinant along the kernel is the last
+component of that second derivative up to a nonzero factor.
+The restriction to $\cR$ has rank $2r-1$, so $\cD$ is a
+hypersurface and $\cR\to\cD$ is generically finite separable.
+At the generic image the normalized conormal to $\cD$ is
+$(\xi,\eta,\zeta)$ in \eqref{eq:crit}.
+
+Any other critical preimage $u$ over this generic image is
+itself generic on $\cR$, and has the same normalized conormal.
+Consequently $W_i(u_i)=W_i(t_i)$ for all $i$, and
+$\sum_i(u_i-t_i)=0$. Over the algebraic closure $K$ of
+$\bark(\zeta,\xi)$ in a common overfield, the $t_i$ are independent.
+The difference $u_i-t_i$ is algebraic over $K(t_i)$ and, by
+the sum constraint, over $K(t_j:j\ne i)$. It belongs to $K$.
+Otherwise $t_i$ would be algebraic over $K(u_i-t_i)$ and thus
+over the field generated by the other parameters up to algebraic
+extension. The polynomial $W_i$ of degree between one and $D<p$
+has no nonzero additive period, by the coefficient just below
+its leading term. Hence $u_i=t_i$ for all $i$. Generic separability
+now gives birationality.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:pairs}
+If the generic degree is at least two, the geometric monodromy
+action on the preimages is doubly transitive.
+\end{lemma}
+\begin{proof}
+Consider distinct $t,u$ with $\sum t_i=\sum u_i$. A collision
+requires the linear system in $X$
+\[
+       [P_i(t_i)-P_i(u_i)]_{i=1}^r X=H(u)-H(t)
+\]
+where the matrix is specified by its columns. At rank $r-1$
+the fibers are affine lines over an open subset of the irreducible
+equal-sum hyperplane. This rank occurs: at $u_i=t_i+\epsilon d_i$
+for nonzero $d_i$ summing to zero the first-order columns are
+$-d_i w_i(t_i)$, generically of rank $r-1$. The incidence on this
+open set is irreducible, by solving on each nonzero minor chart.
+
+At rank $j<r-1$, choose $j$ independent columns. The corresponding
+pairs of parameters cost at most $2j$ dimensions. For fixed such
+pairs the other $r-j$ pairs each have at most one dimension, since
+a nonzero linear form killing the chosen span gives a nonconstant
+polynomial $Q$ for that slot and imposes $Q(t_i)=Q(u_i)$.
+On a one-dimensional component where the difference $t_i-u_i$
+is constant, this constant must be zero by the same no-period
+argument. If any remaining pair is nondiagonal, either it lies
+in a zero-dimensional component or the sum equation cuts the
+product of the remaining components by at least one dimension.
+If all remaining pairs are diagonal, the sum equation constrains
+the $j$ chosen pairs, and $j=0$ is then excluded by distinctness.
+Thus the base has dimension at most $r+j-1$. Allowing $r-j$
+dimensions for $X$ gives at most $2r-1$, too small to dominate
+the target. There is exactly one dominating component of the
+ordered distinct-pair incidence when the degree is at least two.
+Over the generic point the components correspond to orbits on
+ordered distinct pairs by separable field decomposition.
+\end{proof}

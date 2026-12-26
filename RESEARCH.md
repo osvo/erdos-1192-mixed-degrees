@@ -139,6 +139,41 @@ geometric and integer tests were checked, and the full table of 138
 mixed-sum counts was reproduced. Neither review found an unresolved
 mathematical objection. These are informal AI reviews.
 
+## Several polynomial sums at once
+
+The [third supplement](joint/joint.pdf) tests many sums with independent
+middle directions. The missing targets for the single-sum theorem need
+not be the same for different choices. Exact correlations for [36 pairs
+at each of four primes](joint/pair_cover.csv) showed that all relative
+translations left gaps in those examples. The theorem treats arbitrary
+polynomial offsets of bounded degree, in sufficiently large characteristic.
+
+One obstruction to using a fold of the finite map is that some other
+solutions may escape to infinity at the same target. An inverse derivative
+identity rules this out, including for other maps with different bases.
+A second issue occurs when two maps have identical critical image closures.
+The middle bases then agree up to permutation and scaling. Matching
+normal vectors gives translations depending on a Fourier frequency. The
+exceptional frequencies cannot simply be dropped. The example at the end
+of Section 4 attains mean-square discrepancy of order $1/q$.
+
+The base three and the contact method have precedents for sums of curves
+in [Hong](https://hexagonmath.org/2612.07885v1). The proof here includes
+an arbitrary multivariate polynomial term and varying middle bases.
+The use of complete lists of preimages is related to the
+[submission by DotCSV](https://erdosproblemaday.com/submission/32s2ce).
+We give the counting argument in full. No conclusion depends on an
+external verdict on that submission.
+
+Two AI reviewers checked the argument, including the low-rank strata,
+the valuation numerator, double transitivity, matching, the estimates for
+growing lists and the examples. We made the large-prime requirement in the
+integer corollary explicit. A second execution reproduced the 144 rows of
+pair counts and the seven rows for the [examples](joint/examples.csv).
+The example attaining the order of the mean-square bound also received
+a separate check. No mathematical objection remained open in these
+informal reviews.
+
 ## Next mathematical step
 
 A proof against arbitrary order-three bases would need an additional reason
@@ -150,11 +185,9 @@ transfer. The immediate review targets for this manuscript are the disc
 count in Lemma 3, the valuation argument in Lemma 5 and the compatibility
 of the successive permutations in Proposition 7.
 
-The second supplement settles the single mixed image question for the
-comparison examples. To rule out arbitrary finite unions of these
-constructions, the missing targets would have to persist across different
-color patterns. A bound for one pattern gives no such conclusion. A
-concrete next question is whether two translated mixed images can have
-disjoint complements for unbounded primes when the slopes are the power
-curves and the offsets are allowed to vary. Even a joint omission theorem
-would still require a new argument to treat unrestricted bases.
+The third supplement treats a growing list of mixed images for the
+polynomial comparison examples. A sum from the full union may also use
+several points of one color. At order three the next case is two points
+of one color and one of another. One can try to recover the product of
+the two repeated parameters from their sum and the missing middle
+coordinate, then study a family of lines in the last two coordinates.

@@ -9,7 +9,7 @@ The question asks for an additive basis of every order with a linear bound on
 the second moment of its representation function. The case of unrestricted
 bases of order three remains open.
 
-## Two supplements for all orders $r\ge 3$
+## Supplements for all orders $r\ge 3$
 
 [Affine recovery in mixed sums forces large pure energy](recovery/recovery.pdf)
 studies a different construction with arbitrary functions and finite fields
@@ -23,9 +23,16 @@ The [proof and checks](directions/) include an integer version that handles
 carries. This note bounds the size of one mixed sum. Other choices of
 summands could fill its gaps.
 
+[Simultaneous gaps for polynomial sums with independent line directions](joint/joint.pdf)
+counts the common gaps of up to $c\log q$ mixed sums when the offsets and
+slopes are bounded-degree polynomials in large characteristic. The [proof
+and checks](joint/) include a sharp mean-square estimate for maps with a
+common critical image. This result requires independent middle directions
+within each sum.
+
 The [original manuscript and its code](https://github.com/osvo/erdos-1192-mixed-degrees/tree/52332a783bb0ebb68472a2de7a6c0bee3228c83d)
-remain available at their initial revision. The two supplements use
-independent arguments and do not change the original PDF.
+remain available at their initial revision. The supplements do not
+change the original PDF.
 
 ## Main result
 
