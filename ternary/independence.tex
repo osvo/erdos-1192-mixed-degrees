@@ -1,0 +1,233 @@
+\section{Independence across the three ranks}\label{sec:independence}
+We now restore every translation, so $s,Y,z$ always denote the
+common target coordinates. Low coordinates mean $s,Y$. All
+comparisons of divisors are geometric.
+
+\subsection{Rank one}
+Project the target modulo the common middle direction, ignoring
+$z$. By \eqref{eq:cubic} and compatibility within this test,
+one obtains the three power sums $S,U,W$ of the parameters.
+In terms of the target, $S=s+\mathrm{const}$ and $(U,W)$ is
+an invertible linear function of the middle quotient plus an
+affine function of $s$. These coordinates are independent. Put
+\[
+       P=(S^2-3U)/6,\qquad Q=-(W-SU+2S^3/9)/3 .
+\]
+The centered parameters $t_i-S/3$ must be the three roots, with
+multiplicity, of $X^3+PX+Q$. Mark a single root but require
+\emph{complete splitting} for a representation. Conversely,
+outside a proper exceptional set, three distinct rational roots
+give a representation.
+Choose their order and solve for the three free scalars.
+The remaining middle equation is for a weighted sum of the
+scalars, since the $b_i$ are proportional. Its coefficient
+matrix together with the two final coordinates need not be
+invertible for every ordering when the $P_i$ vary. We justify
+generic sufficiency explicitly below.
+
+Let $b_i=\beta_i b$. For one ordering of independent labels, the
+three columns $(\beta_i,P_i(t_i))^\tr$ are independent generically.
+Indeed each column separately spans the ambient three-space,
+by the affine span of its slopes and $\beta_i\ne0$. Successively
+choose independent columns. The product over the six orderings
+of these nonzero determinants is a nonzero symmetric polynomial
+of bounded degree. Its vanishing is therefore a proper bounded-degree
+condition on $S,U,W$ by Newton's identities and algebraic independence.
+Outside it, complete splitting with distinct roots suffices.
+
+Over $\bark(s,Y)$ the group is $\Sym_3$, by the elementary
+symmetric functions of three independent roots and a free
+middle coordinate. The branch divisor $4P^3+27Q^2=0$ is
+irreducible in the low variables, since $P,Q$ together with
+$S$ and an unused middle variable are polynomial coordinates.
+At the generic divisor there is a double root and a simple root,
+and varying $Q$ gives one transposition. The equation is monic,
+so no other finite branch is possible.
+
+Here is the precise rule for coincidences. A middle translation
+leaving this discriminant polynomial invariant must lie along
+$b$, as a constant translation of $P,Q$ preserving the cusp
+polynomial is zero. This follows by comparing coefficients of
+$P^2$ and $Q$. Equivalently the middle directional derivatives
+that vanish identically have kernel $kb$. Equality of two
+discriminant divisors thus forces the same projective middle
+direction. In common coordinates their transformations have
+the form
+\[
+ S'=S+\lambda,\quad U'=aU+b_0W+\text{affine in }S,\qquad
+ W'=cU+dW+\text{affine in }S .
+\]
+Equality up to a nonzero scalar of the two discriminant polynomials
+forces $b_0=0$ by comparing cubic parts in $(U,W)$.
+Then $P'=aP+u(S)$ and $Q'=dQ+v(S)P+w(S)$.
+Comparing coefficients of $Q$ and $P^2$ in turn gives
+$v=w=u=0$. The leading $S^2$ term in $P'$ gives $a=1$ and the
+$SU$ term in $Q'$ gives $d=1$. Thus the centered cubics coincide,
+so we retain one copy of each distinct discriminant.
+
+\subsection{Rank three and separation from rank two}
+For rank three, eliminating the free scalars gives the map of
+\cite[Theorem 1]{Joint}
+\begin{equation}\label{eq:rainbow}
+   (t,Y)\longmapsto
+   \left(a+\sum_i t_i,\ Y,\ H(t)+\sum_i (LY)_i P_i(t_i)\right)
+\end{equation}
+with $L$ invertible and degree bound $D+2$ for $H,P_i$.
+Mark a preimage $t$. We use the following conclusions of
+\cite[Lemmas 2--6]{Joint}. The finite critical image closure is
+an irreducible hypersurface, with one simple fold above its
+generic point. The degree is at least two and the action on
+preimages is doubly transitive. Two rank-three maps with equal
+critical images have equal counts of rational preimages away
+from $O_D(q^5)$ targets. Keep one of each such class.
+
+For use with other ranks we check the shape of this branch.
+A normalized conormal $(\xi,\eta,\zeta)$, in the coordinates
+$(s,Y,z)$, has $\zeta_2=1$. For independent $t,\xi,\zeta_1$,
+put $W_i=\zeta P_i$. At the generic fold,
+\begin{equation}\label{eq:fold}
+ X_i=(LY)_i=-\frac{\xi+\zeta H_i}{W_i'(t_i)},\qquad
+ \eta=-(W_i(t_i))_{i=1}^3 L,\qquad H_i=\partial_{t_i}H.
+\end{equation}
+In particular the branch dominates $(s,Y,\zeta_1)$. Indeed
+at fixed $\zeta$ the Jacobian of $(s,X)$ in $(t,\xi)$ has
+leading coefficient in $\xi$ of degree two, up to sign
+\[
+              \prod_i\frac{W_i''}{(W_i')^2}
+                   \sum_i\frac{W_i'}{W_i''}.
+\]
+This is nonzero since each $W_i$ is generically quadratic and
+the $t_i$ vary independently. Thus the branch in the last plane
+at generic low coordinates has varying tangent direction. This
+remains true on each geometric component there, by conjugacy.
+In particular no component is a line.
+
+It cannot coincide with the branch envelope of a varying,
+nonpencil rank-two test. At the generic contact for such a test,
+with labels $u_i$ and middle directions $b_i^*$, we have
+\begin{equation}\label{eq:normal}
+                 \eta b_i^*=-\zeta P_i^*(u_i)\quad(1\le i\le3).
+\end{equation}
+Indeed the envelope parameter is a generic point on the image
+curve of \eqref{eq:variable} and can be lifted to the label
+curve. Differentiate at fixed $s,z_1$ in middle direction $b_i^*$.
+This fixes $R$ for this test. Contributions from moving the point
+of the label curve vanish by the contact equation. At fixed labels
+one can increase the $i$-th free variable, giving precisely the
+right side of \eqref{eq:normal} with the conormal sign.
+All derivatives used here extend to the lifts, since the
+generically finite curve maps have bounded degree below $p$.
+Equivalently, one can differentiate on the smooth open of the
+label curve first and then use the zero derivative of the section
+at contact.
+
+If the branches coincided, \eqref{eq:fold} and \eqref{eq:normal}
+would make all $u_i$ algebraic over $\bark(t,\zeta_1)$ since
+each projected slope is nonconstant. Thus $\ell Y$ for the
+rank-two test would be algebraic over that field by
+\eqref{eq:curve}, allowing for the translation. But in
+\eqref{eq:fold} its coefficient of $\xi$ is
+$-\sum_i(\ell L^{-1})_i/W_i'(t_i)$, which is nonzero by
+independence of the $t_i$ and nonconstancy of the $W_i'$.
+This contradicts independence of $\xi$.
+
+\subsection{Joint action}
+\begin{lemma}\label[lemma]{lem:joint}
+After the identifications described here, the joint geometric
+group of the lists of marks is the product of their symmetric
+groups. All identifications preserve the indicated rational
+mark conditions outside $O_D(q^5)$ targets per discarded test.
+\end{lemma}
+\begin{proof}
+In addition to the rank-one and rank-three identifications, keep
+one pencil per conjugate pair of branch lines by
+Lemma~\ref{lem:twists}. For envelope tests work first over an
+algebraic closure of $\bark(s,Y)$ in the final plane. If two
+envelopes agree, \eqref{eq:recover} recovers the same curve of
+$(m,h)$ in common coordinates. Thus the marks are the same.
+Translations of the last coordinates are absorbed into $h$.
+We identify these tests. The equality of the image curves over
+the algebraic closure gives equality of the reduced image
+closures over the original field, since the curves are
+geometrically integral.
+
+For parallel tests choose the same normalized last conormal
+$\zeta$ whenever its projective direction agrees as a rational
+function of the low coordinates. By \eqref{eq:parallel}, equal
+projective directions force equal planes of middle directions.
+Indeed the two entries of $V$ are relatively prime, independent
+affine linear forms, so the two ordered pairs of entries are
+constant multiples. Their middle kernels agree. For this class
+use the same low parameters $s,R$ and the same two complementary
+coordinates $U$. Changes of origins are absorbed into the
+coefficient $H$ of \eqref{eq:parallel-section}. If two envelopes
+in $(U,\zeta z)$ agree, \eqref{eq:recover} again gives identical
+mark curves. Retain one representative. These identifications
+can all be made over $k$, including the square factor of
+Lemma~\ref{lem:twists}. The exceptional sets from changing charts
+or taking closures are discussed in Section~\ref{sec:count}.
+
+First isolate the transpositions for rank-three and envelope
+tests. Work at a generic point of the designated nonlinear branch
+over generic low coordinates, with $z_1$ generic and $z_2$ the
+varying coordinate. The other nonlinear envelopes are distinct,
+including across types by \eqref{eq:normal}. If geometric
+components of two irreducible divisors over the low field
+coincide after base change, their closures over that field
+coincide, so splitting into components causes no extra case.
+Other exceptional branches of a section curve are lines by
+Lemma~\ref{lem:section}. Parallel and pencil tests can branch
+only on lines in the last plane at generic low coordinates.
+Rank-one tests are constant there.
+
+For rank-three tests there is a further issue of poles in
+nonproper maps. The proof of \cite[Lemma 4]{Joint} applies to
+each of the nonlinear branches just used. Its only requirements
+on the divisor are a separable projection forgetting $z_2$ and
+a last conormal $\zeta=(\zeta_1,1)$ with $\zeta_1$ transcendental
+over $\bark$. Both follow from the contact calculation or
+\eqref{eq:fold}. To recall the argument, the inverse derivative
+of a parameter satisfies
+\[
+        \partial_{X_i}t_i+\sum_\nu
+                       P_{i,\nu}(t_i)\partial_{z_\nu}t_i=0.
+\]
+At a pole of order $\lambda>0$ in a local equation for the
+divisor, the leading derivative term from the quadratic part
+has order $-3\lambda-1$ with nonzero coefficient proportional
+to $\lambda\zeta w_i$. The degree bound on the projected graph
+bounds the numerator of $\lambda$ below $p$, and the denominator
+is at most the generic degree. The cited proof uses expansions
+over the separable closure of the remaining target field,
+so the coefficient derivations are defined. This excludes every
+pole. The only local action left at the chosen branch is therefore
+one transposition in its designated list.
+
+Conjugating by double transitivity produces the whole symmetric
+group on that list alone. Do this for every rank-three and
+envelope test. It now suffices to obtain the product on the
+remaining lists after projection, since elements in the first
+factors can be canceled individually.
+
+Next take a parallel test at a generic contact in
+$(U,\zeta z)$ over an algebraic closure of $\bark(s,R)$.
+Allow the other last coordinate to be free. The envelope
+dominates $U$ and is nonlinear there in the sense of
+Lemma~\ref{lem:section}. For tests with the same last normal
+there is no other contact on this divisor, and the exceptional
+hyperplanes of the lemma do not contain it. For a different
+last normal, possible branches at generic low coordinates are
+lines with that different normal. Neither conjugate line from
+a pencil can have a rational direction over $\bark(s,Y)$.
+Low rank-one covers are unramified. Thus there is once again
+an isolated transposition in the projected group. Conjugate
+and cancel these factors as well.
+
+Among the remaining pencil covers, each retained conjugate pair
+has a line not shared by any other pair. Varying a transverse
+coordinate at that line gives its own quadratic transposition.
+Finally the rank-one cubics have distinct discriminants with
+individual transpositions as proved above. Their actions on
+three roots are doubly transitive. The successive projections
+prove the product assertion.
+\end{proof}

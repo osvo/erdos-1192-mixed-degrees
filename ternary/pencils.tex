@@ -1,0 +1,138 @@
+\section{Pencils and their quadratic tests}\label{sec:pencil}
+The assumption that each slope parametrizes an affine parabola
+is important in this case.
+
+\begin{lemma}\label[lemma]{lem:pencil}
+In the pencil case all the $F_i$ are quadratic. After permuting
+the labels their quadratic coefficients are $A,A,-A$ with $A\ne0$.
+Shifting the three parameters by constants and making the
+corresponding affine changes of $s,R$ gives equations
+\begin{equation}\label{eq:pencil}
+                  x+y+v=S,\qquad x^2+y^2-v^2=T .
+\end{equation}
+Here $S=s+\mathrm{const}$ and $T=R/A+\mathrm{const}$.
+In a constant linear coordinate system on the final plane, the
+slope of the pencil line is
+\begin{equation}\label{eq:slope}
+                 m_*=d v+e,\qquad
+          d\in k^\times,\qquad e\in k(s,R).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work over an algebraic closure of $k(s,R)$. In \eqref{eq:variable}
+the function $h$ is affine in the two independent entries of $U$,
+while $m$ is independent of $U$. If $h$ belongs to the span of
+$1,m$ after extending scalars to include $U$, its constant term
+and both coefficients in $U$ already belong to this span. This
+follows by taking the quotient by the span and comparing the
+coefficients of $U$. All the functions are defined over $k(s,R)$,
+and the linear dependence descends there by geometric integrality.
+In particular the coefficient of changing $U$ by $a_i$,
+namely $\zeta P_i(t_i)$, is affine in $m$. There exist vectors
+$C_i\in k(s,R)^2$ with
+\[
+                   \zeta(P_i(t_i)-C_i)=0\quad (1\le i\le3).
+\]
+All three differences are generically nonzero, since the $t_i$
+vary and $P_i$ is an affine parabola. Thus the same projective
+direction is obtained by projecting each parabola from $C_i$.
+It is a rational function of each $t_i$ of degree one or two.
+
+For two distinct indices $i,j$ the polynomial
+\[
+    G_{ij}(x,y)=\det(P_i(x)-C_i,\ P_j(y)-C_j)
+\]
+is divisible by $E$ in these two plane coordinates. Its matrix
+of coefficients of $x^a y^b$ for $1\le a,b\le2$ is invertible,
+since it is the matrix of the alternating form in two bases
+of the plane. These four coefficients are in $k$.
+
+If $E$ is cubic, its degree in either coordinate is at most two
+by divisibility. Writing the cubic coefficient of $F_l$ as $D_l$,
+the two pure cubic terms in $E$ give
+$D_i=D_j=D_l\ne0$, where $l$ is the third index.
+Now $E$ has degree two in each variable, so $G_{ij}$ is a
+scalar multiple of $E$. The ratio of the coefficients of $xy$
+and $x^2y$ in $E$ varies with $s$, since these coefficients are
+$6D_l s+2A_l$ and $-3D_l$ with $A_l$ the quadratic coefficient.
+This contradicts the constant mixed coefficients of $G_{ij}$.
+
+In the quadratic case, if $A_i+A_l$ and $A_j+A_l$ were both
+nonzero then again $G_{ij}$ would be a scalar multiple of $E$.
+The mixed coefficient matrix of a quadratic is singular.
+Hence every $A_l$ has an opposite among the other coefficients.
+The only possibility up to relabeling is $A,A,-A$.
+Completing the squares gives \eqref{eq:pencil}.
+
+Here $v=S-x-y$ and the equation for $x,y$ is bilinear with
+nonzero mixed term. Thus $x$ parametrizes the curve birationally
+and $v$ has degree two on it. Indeed for fixed $v$,
+\begin{equation}\label{eq:Delta}
+               (x-y)^2=\Delta(v)=(v+S)^2-2(S^2-T),
+\end{equation}
+with two simple zeros of the right side. The common direction
+has degree at most two on the curve by projection from the
+parabola of $x$. It is a nonconstant rational function of $v$.
+It must therefore have degree one in $v$. A projection of
+$P(v)=P_0+v_1 v+w_1 v^2$ of degree one has center on the
+parabola. Indeed the two polynomials for $P(v)-C$ must have
+a common linear factor to reduce the degree. In the constant
+basis $v_1,w_1$ the resulting slope is $v+v_0$ for a center
+$P(v_0)$. This proves \eqref{eq:slope}, also allowing constant
+rescalings and shifts of that slope.
+\end{proof}
+
+The center of the actual pencil in the $z$-plane is a rational
+function of $s,Y$, by the same affine comparison of $h$ with
+$1,m$. For a generic $z$, the direction of the line through this
+center and $z$ gives $v$ rationally by \eqref{eq:slope}.
+A representation over $k$ thus gives a mark $w$ satisfying
+$w^2=\Delta(v)$, by \eqref{eq:Delta}. The two branch lines over
+the algebraic closure of the low field $K=k(s,Y)$ have slopes
+\begin{equation}\label{eq:branchdirs}
+                e-dS\ \pm\ d\sqrt{2(S^2-T)}
+\end{equation}
+in the indicated constant coordinate system. The coordinates
+in $K$ are now common target coordinates, with the original
+translation of the test included in $S,T$.
+The polynomial $S^2-T$ is irreducible even over $\bark$ in
+the variables $s,Y$, since it is linear with a nonzero constant
+coefficient in a middle variable. Hence the two lines are
+conjugate over $\bark(s,Y)$ and neither direction is rational
+over that field. They are the only branch lines at generic low
+coordinates, since the pole in the square test has even order.
+
+\begin{lemma}\label[lemma]{lem:twists}
+If two pencils have a common branch line over an algebraic
+closure of $K$, their square tests agree over $K(z)$ up to a
+square factor. In particular they cannot impose opposite
+quadratic conditions over $k$ away from the exceptional sets.
+\end{lemma}
+\begin{proof}
+The pairs of lines agree by conjugacy, so the pencil centers
+agree. The two slope coordinates on directions are related by a
+constant fractional linear transformation
+$m'_*= (a m_*+b)/(c m_*+d_0)$ over $k$. Put
+$L=2(S^2-T)$ and $L'=2((S')^2-T')$, and write the first pair
+as $m_\pm=M\pm d\sqrt L$ with $M=e-dS$. Comparing the squared
+difference of the two slopes gives
+\[
+ (d')^2 L'=\frac{(ad_0-bc)^2d^2 L}
+     {\big((cM+d_0)^2-c^2d^2 L\big)^2}.
+\]
+The denominator is nonzero since the two slopes are conjugate
+and nonrational. By unique factorization $L$ and $L'$ must be
+associates as polynomials over $\bark$, each being irreducible.
+It follows that $(cM+d_0)^2-c^2d^2 L$ is a nonzero constant.
+If $c\ne0$, a nonconstant polynomial linear in a middle variable
+would therefore be a square in $\bark(s,Y)$, which is impossible.
+So $c=0$.
+
+Since the centers agree, the relation between the slope coordinates
+holds for the line from that center to a variable point $z$.
+Consequently $v'=\alpha v+\beta$ with $\alpha\in k^\times$,
+$\beta\in K$. The two monic quadratics in \eqref{eq:Delta}
+have matching roots after this change, giving
+$\Delta'(v')=\alpha^2\Delta(v)$. This is a square factor over
+the original field, as required.
+\end{proof}

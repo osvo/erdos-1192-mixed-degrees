@@ -1,0 +1,92 @@
+\section{Covering costs and integers}\label{sec:cost}
+\paragraphhead{Proof of Theorem~\ref{th:cost}}
+For one piece the quotient and first coordinate determine the
+multiset of three labels, by Newton's identities. Given $j$
+distinct labels, the columns $(1,P(t_i))^\tr$ have rank $j$
+by the Vandermonde determinant. There are $O(q^j)$ first label
+triples, at most six matching orders, $q^3$ first free triples
+and $q^{3-j}$ matching choices of free scalars. Thus
+$E_3(B)=O(q^6)$.
+
+If $b$ distinct compatible pieces cover by ternary sums, the
+$\binom{b+2}{3}$ patterns, including repetitions, are all tests.
+Thus $b\gg_D(\log q)^{1/3}$ by Theorem~\ref{th:joint}.
+Two distinct pieces intersect in $O_D(q)$ points. Indeed, at
+each first coordinate they give two lines. Unless they coincide
+the intersection has at most one point. Coincidence requires
+proportional middle directions. After aligning their first
+coordinates and normalizing their free parameters to have the
+same middle vector, equality of the slopes and equality of
+the offsets modulo that common line are polynomial conditions
+of bounded degree in the first coordinate. For the latter use
+the middle coordinate along that vector to solve for the
+necessary shift in the free parameter. If all conditions hold
+identically the pieces agree. Hence there are only $O_D(1)$
+coincident lines for distinct pieces. Taking a subcollection
+of order $(\log q)^{1/3}$ and subtracting pairwise intersections
+gives $|S|\gg_D q^2(\log q)^{1/3}$. Now
+$E_3(S)\ge |S|^6/q^6$ proves the energy lower bound.
+
+For the upper bounds fix a single piece $B$ and put
+$L=\lceil C(\log q)^{1/3}\rceil$. Choose two lists of $L$
+translates $u_i,v_j$ for which all $L^2$ sums $u_i+v_j$ have
+distinct first coordinates. For example choose their first
+coordinates independently and uniformly. The probability of
+a collision is $O(L^4/q)$. The rank-one discriminants for
+$3B+u_i+v_j$ are all distinct. In fact, equality would give
+$P'=P$ for the depressed cubic, and the coefficient linear in
+$s$ in $(S')^2-S^2$ cannot cancel against $3(U'-U)$ for two
+translations of a fixed projected cubic, since $U'-U$ is
+constant. Thus the first-coordinate shifts would agree.
+
+By the rank-one formula the fraction missed by the union of
+these $L^2$ tests is
+\[
+                (5/6)^{L^2}+O_D(q^{-1/4})
+                     \le \exp(-c_1 L^2)
+\]
+for some absolute $c_1>0$ and sufficiently large $q$.
+Use $L$ further independent uniform translates $w_l$ of the
+whole union. The expected number missed by all of them is
+at most $q^6\exp(-c_1 L^3)<1$ if $C$ is large enough.
+All these sums are contained in $3S$ for $S$ the union of
+the $3L$ translates of $B$ by $u_i,v_j,w_l$.
+This gives the piece and size upper bounds. Finally
+$E_3(S)\le (3L)^6 E_3(B)$ by partitioning overlaps and using
+the triangle inequality in the Fourier $L^6$ norm, since
+the sixth power of that norm with normalized frequency average
+and unnormalized transform is the energy. Each disjoint part
+has energy at most that of its containing translate by direct
+counting. This proves Theorem~\ref{th:cost}. \hfill$\square$
+
+\begin{corollary}\label[corollary]{cor:integer}
+Let $A$ be an asymptotic basis of order three in the nonnegative
+integers. For prime $p$, put $M=p^6$ and map $[0,M)\cap\Z$
+bijectively to $\F_p^6$ by its six digits in base $p$ followed
+by any invertible linear transformation. Let $S$ be a union
+of $b\ge1$ compatible pieces, put $m=3^5\binom{b+2}{3}$ and
+assume $m\le c\log p$ with $c$ as in Theorem~\ref{th:joint}.
+For sufficiently large $p$ in terms of $A,D$, a fraction
+$\gg_D 3^{-m}/b^3$ of $A\cap[0,M)$ maps outside $S$.
+\end{corollary}
+\begin{proof}
+In a representation below $M$ all summands are below $M$.
+The sum of their digit vectors equals the target digit vector
+minus the incoming carries modulo $p$. The first carry is zero
+in least-significant-first order, and each other carry lies in
+$\{0,1,2\}$. Applying the common linear transformation gives
+one fixed translation per carry vector. Hence at least
+$(1-O_D(p^{-1/8}))3^{-m}M$ targets have no representation
+from the indicated pieces. All but a fixed number must have
+a representation from $A$, so at least $3^{-m}M/2$ targets
+require an outside summand for sufficiently large $p$.
+Here $3^m\le p^{1/8}$ ensures uniformity in the list size.
+Writing $a=|A\cap[0,M)|$ and $x$ for the number outside,
+we have $3xa^2\ge3^{-m}M/2$. If $a\le2bp^2$ this gives the
+assertion. Otherwise $|S|\le bp^2$ gives $x/a>1/2$.
+\end{proof}
+
+For bounded $b$ this is a positive fraction without any assumption
+on the second moment. The corollary gives no reason that an
+arbitrary basis of low energy would have to concentrate in these
+pieces. The unrestricted order-three question remains open.

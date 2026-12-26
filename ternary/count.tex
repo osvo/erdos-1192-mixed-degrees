@@ -1,0 +1,152 @@
+\section{Uniform counting}\label{sec:count}
+We give details because the number of tests grows and some
+of the marks are images of curves rather than the labels
+themselves.
+
+\paragraphhead{Bounded complexity of a single list}
+For each retained test take the closure $\cM$ of its generic
+target and a single mark. This is an irreducible variety of
+dimension six over $\bark$, defined over $k$. Its projection to
+the target has generic degree $n\ge2$ and is generically separable.
+We detail the degree bounds and the implication from a rational
+representation to a rational mark.
+
+For rank three use the graph in \eqref{eq:rainbow}. For rank
+one use the monic cubic. For a pencil use the equation
+$w^2=\Delta(v)$ where $v$ is obtained as a ratio of affine
+functions of $z$ over the low field. Take the closure from the
+open with nonzero denominator. The center of the pencil and
+the affine slope coefficients have bounded rational degrees
+in the low coordinates. For example, for the center solve
+$h=H_0+H_1m$ on \eqref{eq:curve}. Clear the common denominator
+and compare polynomial coefficients modulo $E$, dividing by
+a leading monomial with constant nonzero coefficient. This is
+a linear system of bounded size with a unique solution for
+$H_0,H_1$. The same procedure works for the projected center
+of the parabola. All these bounds depend only on $D$.
+The square has two simple branch lines, so the quadratic
+is irreducible over the geometric target field.
+
+For either type of nonpencil section use the image closure
+of the parameter curve in the indicated affine coordinates
+of the mark, with its base parameters present. Then impose
+\eqref{eq:section} with the remaining free coordinates. Equivalently,
+take the closure of the rational image with both target and
+mark obtained from \eqref{eq:line}. For varying directions $z_1$
+is free on a generic such line, and for parallel lines the last
+coordinate complementary to $\zeta z$ is free. Thus the generic
+mark incidence in each case is exactly the hyperplane incidence
+of Section~\ref{sec:sections}. Its irreducibility follows also
+from the free choice of the hyperplane coefficients before
+solving for $Z$. The graph and image constructions use polynomial
+equations of bounded degree in boundedly many variables. Introduce
+an inverse for each denominator, take closures of projections,
+and use B\'ezout and the projection bound. This bounds the degrees
+of $\cM$, the image curves, the finite maps from the label
+curves to them, and $n$, independently of all the coefficients.
+In particular one can take $p_0$ larger than the bounds for all
+these finite degrees, the thresholds in Lemma~\ref{lem:section}
+and $(D+3)^6$ in \cite{Joint}. These bounds involve the formulas
+for one test only. They are obtained before any use of separability
+for the projected curves, and no restriction on $p$ depending
+on the number of tests is used.
+
+The implication for a representation follows by applying the
+mark formulas to its actual three parameters and three free
+scalars. A failed chart condition cuts out a proper bounded-degree
+subset of this six-dimensional input space, or a proper
+bounded-degree condition directly on the target. In the first
+case there are $O_D(q^5)$ such rational inputs by the polynomial
+zero bound, and thus at most that many exceptional targets.
+For example, in the pencil case exclude a zero direction vector,
+the center itself and a pole of the inverse slope chart. The
+first is exceptional in the input, the latter two in the target.
+These are proper conditions by the generic formulas. Each target
+outside them with a representation gives the claimed rational
+mark. This argument does not require rational lifts of arbitrary
+points of an image curve. Identical generic mark curves in common
+coordinates have identical closures, so the same argument applies
+to discarded tests. For a pencil the explicit square factor
+identifies the two tests. For rank one the centered cubics agree,
+and rank three uses the estimate from \cite[Lemma 6]{Joint}.
+
+\paragraphhead{Counting all orders of all marks}
+Let $h\le m$ lists remain, with sizes $n_j$. We use the full-list
+count of \cite[Section 5]{Joint}, giving the details needed for
+the new incidences. For each test, targets with more than $n_j$
+distinct geometric marks lie in a proper closed set of bounded
+degree after taking the closure. Indeed take $n_j+1$ copies
+of $\cM_j$ with common target, restrict to distinct marks and
+project. No component of this open incidence dominates, by the
+generic degree. Its closure and image have bounded degree by
+the preceding bounds. This discards $O_D(hq^5)$ targets using
+the degree estimate of \cite[Theorem 2.1]{LR}.
+
+Take the component ordering all $n_j$ marks above the generic
+target for every $j$. Its closure is geometrically irreducible of
+dimension six by Lemma~\ref{lem:joint}, since the product group
+acts transitively on the joint orderings. Its degree is at most
+$J^h$ for a constant $J=J(D)\ge2$. To see this, take independent
+copies of the individual mark incidences and identify the targets
+by linear equations. Degrees of products of affine varieties
+multiply, and the sum of the degrees of components does not
+increase under linear sections. Alternatively intersect the
+cylinders of the incidences successively by the affine B\'ezout
+inequality. The indicated closure is a component because the
+generic fiber is finite.
+
+For a tuple $\sigma\in\prod_j\Sym_{n_j}$, twist the coordinates
+of each cycle of length $l$ using a basis $b_1,\ldots,b_l$ of
+$\F_{q^l}/k$ and the invertible linear change
+\[
+               x_i=\sum_{a=1}^l b_a^{q^i} y_a,\qquad 0\le i<l ,
+\]
+in cycle order and in each coordinate of the mark separately.
+The twist of the indicated component is defined over $k$.
+Indeed lift Frobenius on the constants to the generic field
+fixing the target variables, and compose with a geometric
+automorphism to give action $\sigma$ on the marks, possible
+by Lemma~\ref{lem:joint}. The lift fixes the $y_a$ by the
+change of basis, so their ideal with the target is Frobenius
+stable. Descent follows, for instance, by taking the unique
+reduced row echelon basis of the relations in each degree bound.
+Rational points of the twist give precisely the required
+Frobenius action on the recovered ordered marks.
+
+By effective Lang--Weil \cite[Theorem 7.1]{CM},
+\cite[Theorem 4.6]{GJVZ}, each twist has at least
+\begin{equation}\label{eq:LW}
+ q^6-O_D\big(J^{2h}q^{11/2}+J^{13h/3}q^5+hJ^h q^5\big)
+\end{equation}
+points with distinct marks in each list and away from the
+excess-mark exceptional sets. Indeed any equality of two
+marks lies in a proper linear section, taking a coordinate
+which differs generically. The preimages of the exceptional
+sets are proper sections of bounded degree per list by
+B\'ezout. Use \cite[Theorem 2.1]{LR} for their point counts,
+including sections defined over extensions. One can take
+$c$ sufficiently small that $q>14J^{2h}$ and that the error
+in \eqref{eq:LW} is $O_D(q^{6-1/4})$ throughout the stated range.
+
+On this open each ordered list exhausts its geometric marks.
+Over a fixed rational target at most $\prod_j n_j!$ points
+occur across all twists together, since a full ordering fixes
+the Frobenius permutation and the coordinate transformation
+is invertible. Select the permutations that are nonidentity
+on every rank-one list and have no fixed point in any other
+list. Sum \eqref{eq:LW} over those tuples and divide by
+$\prod_j n_j!$. Thus the fraction of targets meeting these
+conditions is at least the product of the corresponding
+permutation fractions, up to an additive $O_D(q^{-1/4})$.
+Counting complementary tuples gives the matching upper bound
+for these conditions. No factorial loss occurs in the error.
+
+A rank-one list contributes $5/6$. Each other list contributes
+$\sum_{i=0}^{n_j}(-1)^i/i!\ge1/3$ since $n_j\ge2$.
+Restoring repeated lists and allowing for failed charts or
+singular cubics costs $O_D(m/q)$ in the lower bound. Discarding
+duplicates only increases the product compared with the stated
+lower bound. For rank one alone, the generic converse on splitting
+gives the claimed equality for distinct discriminants. Finally
+take $c$ small enough that $3^m\le q^{1/8}$. This proves
+Theorem~\ref{th:joint}. \hfill$\square$

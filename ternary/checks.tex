@@ -1,0 +1,78 @@
+\section{A pencil example and finite checks}\label{sec:examples}
+\paragraphhead{An actual pencil}
+For $D\ge5$ the pencil alternative can occur with low energy
+in both pieces.
+In coordinates $(s,U,W,R,z_1,z_2)$ take
+\[
+\begin{aligned}
+ B_+&=\{(x,u,x^3,x^2,ux-x^4,ux^2-x^5):x,u\in k\},\\
+ B_-&=\{(v,v^3,u,-v^2,uv-v^4,-uv^2+v^5):v,u\in k\}.
+\end{aligned}
+\]
+For $B_++B_++B_-$ write $x,y$ for the first two labels,
+$l=x+y$, $v=s-l$, $b=(s^2+R)/2$. Then $xy=sl-b$.
+The necessary last-plane equation is
+\begin{equation}\label{eq:explicit}
+ z_2-bU+s^2W-s^3(s^2-b)
+            =l\big(z_1-sU+sW-3(s^2-b)^2\big).
+\end{equation}
+Indeed use $x^2=lx-xy$ and the analogous equation for $y$
+to eliminate the free scalars on the first two pieces. The
+last free scalar is $W-x^3-y^3$. Writing $C_j=x^j+y^j$, the
+remaining offset is
+\[
+ xy\,v^3+s v C_3-C_5+v^5+l(C_4+v^4)
+                       =s^3(s^2-b)-3l(s^2-b)^2,
+\]
+by $C_j=lC_{j-1}-xy C_{j-2}$. This gives \eqref{eq:explicit}.
+When the coefficient of $l$ is nonzero, it fixes $l$.
+If in addition $l^2-4(sl-b)$ is nonzero, a nonsquare gives
+no representation, and a square gives exactly two. In the
+latter case either ordering of the distinct roots works, since
+their two free scalars are determined by their sum and the
+first final coordinate. For fixed $s,U,W$ and $R$, each $l$
+occurs for $q-1$ choices of $z$ with nonzero coefficient.
+For fixed $s,l$ the discriminant runs bijectively with $R$.
+Thus on exactly $q^4(q-1)^2$ regular targets the two alternatives
+each occur half the time. The program \texttt{pencil.py} verifies
+these assertions on all targets for $p=5,7,11$.
+
+\paragraphhead{All ten patterns}
+All three variants use $D=3$. For variants 0 and 2 below,
+take $b_i$ to be the coordinate
+vectors, all $P_i(t)=(t,t^2)$, $g_i=0$ and $(f_i)_i=0$.
+Use the powers $t^2,t^3$ in the other two slots in increasing
+slot order for variant 0. In variant 2 interchange them for the
+second piece. Variant 8 uses the same slopes and $g_i$, but
+has middle outputs
+\[
+             (u,t^3,t^2),\quad (t^3,u,t^2),\quad
+             (t^3-u,-u,t^2).
+\]
+These three directions are distinct and coplanar. For the
+pattern using each once, $V=(s,R)$ in \eqref{eq:parallel}.
+The following are numbers missed by the full ternary sum
+of the union, with no external translations.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$&$p^6$&Variant 0&Variant 2&Variant 8\\
+\midrule
+5&$15\,625$&$1\,997$&$944$&$3\,484$\\
+7&$117\,649$&$9\,283$&$3\,753$&$11\,655$\\
+11&$1\,771\,561$&$74\,157$&$35\,513$&$180\,810$\\
+13&$4\,826\,809$&$166\,819$&$84\,232$&$145\,788$\\
+17&$24\,137\,569$&$652\,330$&$363\,718$&$1\,683\,872$\\
+19&$47\,045\,881$&$1\,141\,908$&$675\,483$&$1\,028\,520$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The program \texttt{full.cpp} enumerates all $p^6$ ordered
+parameter choices per multiset of three colors, with a bit
+for each rank at every target. These small primes are below
+the characteristic threshold of the theorem. The proof uses
+none of these counts.
+
+\paragraphhead{Provenance}
+OpenAI Codex (GPT-6) developed the arguments, manuscript
+and code. No human peer review or formal verification is claimed.

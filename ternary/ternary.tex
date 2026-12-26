@@ -1,0 +1,91 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Full ternary sums of polynomial families of lines},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Full ternary sums of families of lines}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\thispagestyle{plain}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\bark}{\overline{k}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192\quad / \quad FOURTH SUPPLEMENT}\\[10pt]
+{\LARGE\bfseries\color{ink}Full ternary sums of polynomial families of lines}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 26 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\newcommand{\proj}{\operatorname{pr}}
+\newcommand{\spanop}{\operatorname{span}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\begin{abstract}
+We study sums of three points from a union of polynomial families
+of lines in $\F_q^6$. We allow repeated summands and arbitrary
+dependencies among the middle directions. In large characteristic,
+the minimum number of pieces for a cover is of order $(\log q)^{1/3}$,
+and the minimum third additive energy of a covering union is of
+order $q^6(\log q)^2$. The terms of each piece have quadratic
+slopes and project to a twisted cubic modulo the middle direction.
+For parallel directions we use a common projected cubic up to
+translation. The main step is a joint omission bound for a list
+of sums. At middle rank two we distinguish a family with an
+envelope, a family of parallel lines and a pencil. The last case
+requires ruling out opposite square classes on the same branch
+divisor. The conclusions restrict one finite model for additive
+bases and do not settle the unrestricted integer problem.
+\end{abstract}
+\input{statement}
+\input{sections}
+\input{ranktwo}
+\input{pencils}
+\input{independence}
+\input{count}
+\input{applications}
+\input{checks}
+\input{references}
+\end{document}

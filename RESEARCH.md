@@ -174,6 +174,42 @@ The example attaining the order of the mean-square bound also received
 a separate check. No mathematical objection remained open in these
 informal reviews.
 
+## Repeated colors and dependent directions
+
+The [fourth supplement](ternary/ternary.pdf) treats full ternary
+sumsets in a model with cubic projections and quadratic slopes.
+Only rank-one tests require the three projected cubics to agree up to
+translation. Rank two includes both repeated colors and triples of
+distinct coplanar directions.
+
+The initial approach used a sum and a product of two repeated labels.
+It did not cover three distinct coplanar directions. The general
+reduction uses the irreducible conic or cubic of labels obtained after
+the first target coordinate and a middle quotient are fixed. This
+leaves a family of lines in the final plane. A nonlinear envelope
+gives a hyperplane-section problem. Parallel lines require changing
+the role of the target coordinates. In a pencil the unique line
+through a generic target is insufficient to produce a representation.
+The two remaining labels must satisfy a square condition. The
+[pencil comparison](ternary/pencils.tex) rules out opposite square
+classes from coincident pairs of branch lines. The [explicit pencil](ternary/checks.tex)
+was found by solving for cancellation of second differences.
+
+The common omissions give the lower orders. The upper bounds use
+three lists of translations of just one piece. The first two lists
+give many distinct low discriminants, and random choices for the
+third list cover the remaining targets. The same construction
+attains the number, size and energy orders together.
+
+Two AI readers separately examined the rank-two geometry and the
+independence and counting arguments. We made explicit the nonzero
+quadratic part and the comparison excluding zero coefficients in the
+parallel case, and qualified the converse on cubic splitting outside
+the exceptional set. The [full table](ternary/full.csv) and the
+[pencil table](ternary/pencil.csv) were reproduced. An independent
+sumset calculation over the field of five elements checked all
+three examples. No objection remained open in the reviews.
+
 ## Next mathematical step
 
 A proof against arbitrary order-three bases would need an additional reason
@@ -185,9 +221,10 @@ transfer. The immediate review targets for this manuscript are the disc
 count in Lemma 3, the valuation argument in Lemma 5 and the compatibility
 of the successive permutations in Proposition 7.
 
-The third supplement treats a growing list of mixed images for the
-polynomial comparison examples. A sum from the full union may also use
-several points of one color. At order three the next case is two points
-of one color and one of another. One can try to recover the product of
-the two repeated parameters from their sum and the missing middle
-coordinate, then study a family of lines in the last two coordinates.
+The remaining compatibility condition in the fourth supplement concerns
+rank one. A concrete extension would require simultaneous omissions for
+sums of three potentially different projected twisted cubics in the same
+quotient, compared across different quotient planes. Another route is to
+leave the common system of first, middle and last coordinates entirely.
+Neither direction alone would imply that an unrestricted integer basis
+must have this structure.

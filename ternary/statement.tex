@@ -1,0 +1,93 @@
+\section{Statement and scope}
+Let $k=\F_q$ have characteristic $p$ and put
+$G=k\oplus k^3\oplus k^2$, with coordinates $(s,Y,z)$. Fix
+$D\ge3$. A piece is a translate of
+\begin{equation}\label{eq:piece}
+ B(b,f,g,P)=
+ \{(t,f(t)+u b, g(t)+uP(t)):t,u\in k\}.
+\end{equation}
+Here $0\ne b\in k^3$, the degrees of $f,g$ are at most $D$,
+and $P(t)=P_0+v t+w t^2$ with $v,w$ independent in $k^2$.
+Write $\pi_b:k^3\to k^3/kb$ for the quotient. We assume
+\begin{equation}\label{eq:cubic}
+ \pi_b f(t)=A_0+A_1t+A_2t^2+A_3t^3,
+       \qquad A_2,A_3\text{ independent}.
+\end{equation}
+Thus the coordinate along $b$ in $f$ may have higher degree.
+
+A test is a translate of a sum of three pieces. Its rank is the
+dimension spanned by the three middle vectors $b$. In a rank-one
+test only, require that after extracting translations the three
+projected polynomials \eqref{eq:cubic} be the same. Translation
+of the parameter $t$ is allowed here, by changing the first
+coordinate of the external translate and reparametrizing the piece.
+The common polynomial may vary between rank-one tests. No
+compatibility is assumed for a rank-two or rank-three test.
+
+\begin{theorem}\label{th:joint}
+There exist $p_0,c>0$ depending only on $D$ such that for $p>p_0$
+and sufficiently large $q$ the following holds. For any list of
+$m\le c\log q$ tests, of which $a$ have rank one, the fraction of
+targets missed by every test is at least
+\begin{equation}\label{eq:bound}
+        (1-O_D(q^{-1/8}))(5/6)^a 3^{-(m-a)} .
+\end{equation}
+For a list of rank-one tests alone, with pairwise distinct projected
+cubic discriminant divisors, the fraction is
+$(5/6)^m+O_D(q^{-1/4})$.
+\end{theorem}
+
+Call a collection compatible if pieces with proportional $b$
+have a common projected polynomial as above, up to translation.
+This includes any collection with pairwise distinct projective
+directions, with no restriction on collinearities in the projective
+plane. Use $E_3(S)$ for the number of pairs of ordered triples
+from $S$ with the same sum. Repetitions are always permitted.
+
+\begin{theorem}\label{th:cost}
+For $p>p_0$ and sufficiently large $q$, among unions $S$ of
+compatible pieces satisfying $S+S+S=G$, the minimum number of
+pieces, minimum cardinality and minimum energy have respective orders
+\[
+        (\log q)^{1/3},\qquad q^2(\log q)^{1/3},\qquad
+                       q^6(\log q)^2 .
+\]
+The implied constants depend only on $D$. The three upper bounds
+can be attained together using translates of a single piece.
+\end{theorem}
+
+\paragraphhead{Relation to the basis problem}
+Erd\H os \cite[p.~99, (10)]{Erdos} asks whether for each order $r\ge2$
+there exists an asymptotic basis of nonnegative integers whose
+ordered representation counts $f_r(n)$ satisfy
+$\sum_{n\le X}f_r(n)^2=O_r(X)$. Ruzsa \cite{Ruzsa} proved the
+order-two case. At order three a finite covering of energy
+$O(q^6)$ in these groups for growing primes with bounded ratios
+would suffice by the transfer in \cite{Transfer}. Each piece
+individually has energy of this order. Theorem~\ref{th:cost}
+excludes the full union strategy in this class. Section~\ref{sec:cost}
+also gives a direct restriction on integer digits.
+
+Hong \cite{Hong} obtains joint bounds for sums of curves and
+studies a common quadratic projection. Related covering orders
+appear for tori \cite{Dot} and weighted moment graphs \cite{Mixed}.
+In \cite{Joint} a theorem for polynomial maps gives simultaneous
+omissions when the middle directions are independent within each
+sum. It does not treat a single sum with dependent directions.
+The present problem includes such sums and their interactions
+with the independent ones. For example, even three pieces with
+the three coordinate directions give ten unordered patterns.
+Only one has rank three.
+
+\paragraphhead{Conventions on degree and characteristic}
+All geometric assertions are over the algebraic closure of the
+constants unless a smaller field is specified. A generic point
+means a point with the function field of the variety under
+consideration. A mark is auxiliary data attached to a target.
+Away from exceptional sets, a representation over $k$ will give
+a mark over $k$. We use only this implication except when computing
+the exact fraction for rank one. Each type of mark below has bounded
+degree and uses boundedly many coordinates in terms of $D$.
+We take $p$ large enough in terms of these bounds. The uniformity
+and the count for a growing list are justified in
+Section~\ref{sec:count}.

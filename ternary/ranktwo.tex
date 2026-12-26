@@ -1,0 +1,118 @@
+\section{Rank two gives a family of lines}\label{sec:two}
+In this section subtract the external translation in each test.
+We use $s,Y,z$ for the resulting coordinates, recording the
+translation again when comparing tests. Choose a nonzero row
+$\ell$ killing the plane of the $b_i$, put $R=\ell Y$ and use two
+further coordinates $U=(U_1,U_2)^\tr$ on the middle space, so
+$Y\leftrightarrow(R,U)$ is a linear isomorphism. Write $a_i$ for
+the two coordinates of $b_i$ in the $U$-plane. Let
+$(c_1,c_2,c_3)$ span the kernel of the matrix with columns $a_i$.
+Put $F_i=\ell f_i$, of degree two or three by \eqref{eq:cubic}.
+The label curve is
+\begin{equation}\label{eq:curve}
+       t_1+t_2+t_3=s,\qquad \sum_{i=1}^3 F_i(t_i)=R .
+\end{equation}
+
+\begin{lemma}\label[lemma]{lem:curve}
+Over an algebraic closure of $k(s,R)$ the curve \eqref{eq:curve}
+is irreducible, of degree $\max_i\deg F_i$.
+\end{lemma}
+\begin{proof}
+Substitute $t_3=s-t_1-t_2$ and write the equation as $E=0$.
+The highest homogeneous form is nonzero and independent of $s,R$,
+since $x^j,y^j,(-x-y)^j$ are independent for $j=2,3$.
+A reducible conic or cubic has a line component. Its direction
+$d=(d_1,d_2,d_3)$ with $\sum d_i=0$ is among the finitely many
+directions of this leading form, so can be taken over $\bark$.
+Along a line with this direction $\sum F_i(t_i)$ must be constant.
+Over $\bark(s)$ only finitely many intercepts are possible. Indeed
+the polynomial $\sum d_i F_i'(t_i)$ is nonzero on the generic
+plane, because with $s$ free the three $t_i$ are independent and
+all three derivatives are nonconstant. A line of constancy is a
+factor of this polynomial in plane coordinates. The intercept,
+and hence the constant value, would be algebraic over $\bark(s)$,
+contrary to the independence of $R$.
+\end{proof}
+
+Choose a fixed right inverse of the matrix of the $a_i$ and
+solve the middle equations for a particular free vector $u^0$
+as an affine function of $U$ with coefficients polynomial in $t$.
+All possible final outputs at given labels lie on the line
+\begin{equation}\label{eq:line}
+ z=Z_0(t,U)+\lambda V(t),\quad
+ Z_0=\sum_i\big(g_i(t_i)+u_i^0 P_i(t_i)\big),\qquad
+ V=\sum_i c_i P_i(t_i).
+\end{equation}
+Here $V$ is generically nonzero, since the $t_i$ are independent
+when $s,R$ are free. Its projective direction varies over the
+constants $\bark$ since any summand with $c_i\ne0$ has spanning
+slope. We distinguish variation \emph{on the curve} from variation
+in the parameters $s,R$.
+
+\subsection{Parallel lines}\label{sec:parallel}
+Suppose $[V]$ is constant on the generic label curve. Let
+$\zeta$ be a row annihilating $V$, normalized with last entry one.
+The identity $\sum c_i\zeta P_i(t_i)=0$ on the curve implies that
+$E$ divides this polynomial in $t_1,t_2$.
+Before imposing $E=0$ the homogeneous quadratic part in the
+plane variables is
+$\sum_i c_i(\zeta w_i)T_i^2$, where $w_i$ is the leading
+vector of $P_i$ and $(T_1,T_2,T_3)=(t_1,t_2,-t_1-t_2)$.
+The three squares are independent. Each $\zeta w_i$ is nonzero
+because the projective row varies over $\bark$ as $s,R$ vary,
+and at least one $c_i$ is nonzero. Thus even in the putative
+cubic case the polynomial being divided is nonzero of degree two.
+Hence $E$ must be quadratic, and the quotient is a nonzero scalar
+in the parameter field. Write
+$F_i(T)=A_i T^2+B_iT+C_i$ with $A_i\ne0$ and
+$P_i(T)=w_iT^2+v_i T+P_{i0}$.
+Comparison in the basis of the three squares gives
+$c_i\zeta w_i/A_i$ equal to that same nonzero scalar for each
+$i$. In particular no $c_i$ vanishes. As $\zeta$ varies, this gives
+$c_i w_i=A_i W$ for a fixed nonzero vector $W$.
+Comparison of the linear terms in the plane now gives
+$c_i v_i=B_i W+V_0$ with $V_0$ independent of $i$. Consequently
+\begin{equation}\label{eq:parallel}
+                  V=V_0s+W R+V_*
+\end{equation}
+on the curve, for a constant $V_*$. The vectors $V_0,W$ are
+independent since $v_i,w_i$ are. In particular $[\zeta]$ is
+a nonconstant rational function of $s,R$.
+
+Over $k(s,R)$ write the remaining equation as
+\begin{equation}\label{eq:parallel-section}
+                  \zeta z=F(t)U+H(t),\qquad
+                   F(t)a_i=\zeta P_i(t_i).
+\end{equation}
+The identities follow since a change of $U$ by $a_i$ permits
+an increase of $u_i$ by one, and the ambiguity along $V$ is killed
+by $\zeta$. The image curve of $(F,H)$ is not a line. Indeed take
+two independent $a_i,a_j$. No nonconstant affine relation between
+$\zeta P_i(t_i)$ and $\zeta P_j(t_j)$ can hold. Its polynomial
+would have no mixed term, whereas $E$ in those variables has
+a nonzero mixed term from the third quadratic. Both univariate
+quadratic coefficients in the projections are nonzero.
+Mark a point of the image curve on \eqref{eq:parallel-section}.
+Lemma~\ref{lem:section} applies with $e=2$ over the algebraic
+closure of the parameter field. The unused coordinate of $z$
+is free.
+
+\subsection{Varying directions}\label{sec:varying}
+Now suppose $[V]$ varies on the curve. Put $\zeta=(-m,1)$,
+where $m=V_2/V_1$ is the slope of the line (subscripts here denote
+coordinates). Write
+\begin{equation}\label{eq:variable}
+                z_2=m z_1+h,\qquad h=\zeta Z_0(t,U).
+\end{equation}
+Take the closure of the image of $(m,h)$ on the label curve,
+now over $k(s,R,U)$. If this image is not a line, mark a point
+of it on \eqref{eq:variable}. Lemma~\ref{lem:section} applies
+with $e=1$. In particular its envelope in the $z$-plane is
+nonlinear, and the slope of its tangent varies over the algebraic
+closure of $k(s,Y)$. We call these the envelope tests.
+
+The remaining case is that $h$ is affine in $m$, meaning that
+the lines of \eqref{eq:variable} have a common finite center for
+generic $s,R,U$. We call this a pencil. It requires a different
+mark, as a generic point of the plane lies on just one member of
+a full pencil.

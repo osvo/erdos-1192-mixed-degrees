@@ -30,6 +30,17 @@ and checks](joint/) include a sharp mean-square estimate for maps with a
 common critical image. This result requires independent middle directions
 within each sum.
 
+## All ternary choices in one union
+
+[Full ternary sums of polynomial families of lines](ternary/ternary.pdf)
+handles every pattern, including repeated summands and dependent middle
+directions, subject to the cubic projection, quadratic slope and
+compatibility conditions in the [statement](ternary/statement.tex).
+The minimum third energy of a covering union in this model has order
+$q^6(\log q)^2$. The [proof and checks](ternary/) include all ten
+unordered patterns in three examples and a direct calculation for a
+family of concurrent lines.
+
 The [original manuscript and its code](https://github.com/osvo/erdos-1192-mixed-degrees/tree/52332a783bb0ebb68472a2de7a6c0bee3228c83d)
 remain available at their initial revision. The supplements do not
 change the original PDF.

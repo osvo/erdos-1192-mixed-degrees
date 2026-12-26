@@ -1,0 +1,92 @@
+\section{A curve cut by a moving hyperplane}\label{sec:sections}
+This section records a geometric argument used twice below.
+All coefficients here are in an algebraically closed field.
+Let $C$ be an irreducible affine curve of degree $d$ in coordinates
+$(F,H)$, with $F$ a row of length $e=1$ or $2$, and $H$ a scalar.
+Suppose $F$ is nonconstant and $C$ is not a line. For a variable
+column $U$ and scalar $Z$, mark the points on $C$ satisfying
+\begin{equation}\label{eq:section}
+                       Z=F U+H .
+\end{equation}
+We call the closure of the critical values from the generic
+smooth points of this incidence its envelope.
+
+\begin{lemma}\label[lemma]{lem:section}
+For $p>d^2+d+2$ the generic list of marks has size $d\ge2$,
+and its geometric group is doubly transitive. The envelope is
+an irreducible hypersurface, not a hyperplane, dominant over $U$.
+At its generic point the local action exchanges two marks and
+fixes the others. Any other branch divisors in this chart are
+contained in finitely many hyperplanes. The envelope recovers $C$.
+\end{lemma}
+\begin{proof}
+Use the normalization of the projective closure of $C$.
+The degree of a generic hyperplane section is $d$.
+Take a nonconstant coordinate $f$ of $F$ as separating parameter.
+Its degree as a function is at most $d<p$ by linear sections.
+Writing primes for derivatives with respect to $f$, the rows
+$(F',H')$ and $(F'',H'')$ are generically independent. To see
+this, for any other coordinate $g$ use its plane relation with
+$f$, of degree at most $d$ by projection. For nonconstant $g$,
+implicit differentiation expresses $g'$ as a quotient of
+polynomials of degree at most $d-1$, with denominator nonzero
+by separability. Unless constant, this quotient has degree at
+most $d(d-1)$ as a function on the normalization, by intersecting
+with the equation for a generic value. Thus $g''=0$ would make
+$g'$ constant, since a nonconstant inseparable function has
+degree at least $p$. In that case $g-g'f$ has zero derivative
+and degree at most $d$ if nonconstant, so it too is constant.
+Applying this to all coordinates would make $C$ a line.
+
+At the generic point of the curve impose $F'U+H'=0$.
+This defines an irreducible incidence of dimension $e$ over
+an open part of the curve, with $U$ in an affine hyperplane.
+There $F''U+H''$ is generically nonzero by the independence just
+proved. Consequently the map to $U$ is dominant and separable
+by implicit differentiation. Adding $Z$ from \eqref{eq:section}
+gives an irreducible envelope with generic differential
+\begin{equation}\label{eq:recover}
+                      \dd Z=F\,\dd U.
+\end{equation}
+The envelope is nonlinear since $F$ varies. The gradient recovers
+$F$ and then $H=Z-FU$. Hence the generic contacting point is
+unique and the closure of the recovered points gives $C$.
+The nonzero second derivative gives simple contact.
+
+For clarity about other branches, delete finitely many points
+from the normalization to work on the smooth affine chart just
+used, with $f$ a local parameter. Passing through any deleted
+point in the projective image imposes one linear condition on
+$(U,Z)$, possibly with no solutions in this chart. These include
+points at infinity and points over singularities. Away from
+these hyperplanes and the envelope all $d$ intersections are
+distinct and transverse. Indeed a multiple zero of the pulled-back
+linear section on the remaining curve satisfies the contact
+equation. At the generic envelope precisely one intersection is
+double and all others are simple. With $U$ fixed generically,
+a local parameter at that intersection writes the difference
+in $Z$ as a square times a unit. Over a separably closed residue
+field the unit has a square root. This gives a single transposition.
+At every transverse intersection the formal implicit function
+theorem gives an unramified branch. This argument works after
+any extension of the constants for which the displayed generic
+conditions still hold.
+
+Finally consider two distinct marks on the same section. Their
+$F$ values must differ, since equality would imply equality
+also of $H$. Over the corresponding nonempty open of $C\times C$
+the two equations give an affine space of dimension $e-1$ in
+$(U,Z)$. This incidence is irreducible, by solving on each
+nonzero difference chart. Its generic fiber over the target is
+nonempty since $d\ge2$. Components of the separable generic
+ordered-pair incidence correspond to orbits on distinct ordered
+pairs. Hence the action is doubly transitive.
+\end{proof}
+
+The facts about degree used here are the affine and projective
+B\'ezout inequalities and nonincrease of degree under linear
+projection, as in \cite[Section 4]{GJVZ}. In applications we
+may work first over an algebraic closure of a field of parameters.
+The local permutations obtained with that larger constant field
+restrict to permutations in the original splitting field. They
+fix any lists defined over the parameters alone.
