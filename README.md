@@ -41,6 +41,14 @@ $q^6(\log q)^2$. The [proof and checks](ternary/) include all ten
 unordered patterns in three examples and a direct calculation for a
 family of concurrent lines.
 
+[Simultaneous omissions for arbitrary twisted cubics](cubics/cubics.pdf)
+removes the compatibility condition just mentioned. The projected cubics
+may differ even for parallel directions. Its [proof and checks](cubics/)
+give a more general result on simultaneous omissions by triple sums of
+arbitrary affine twisted cubics, with different projections allowed in
+each test. The exponential bound here has a larger base than the one
+available for compatible pieces.
+
 The [original manuscript and its code](https://github.com/osvo/erdos-1192-mixed-degrees/tree/52332a783bb0ebb68472a2de7a6c0bee3228c83d)
 remain available at their initial revision. The supplements do not
 change the original PDF.

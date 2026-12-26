@@ -1,0 +1,96 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Simultaneous omissions for arbitrary twisted cubics},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Sums of arbitrary twisted cubics}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\thispagestyle{plain}
+
+\newcommand{\A}{\mathbb A}
+\newcommand{\bark}{\overline{k}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\Sym}{\mathfrak S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192\quad / \quad FIFTH SUPPLEMENT}\\[10pt]
+{\LARGE\bfseries\color{ink}Simultaneous omissions for arbitrary twisted cubics}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 26 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\Alt}{\mathfrak A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\pmc}[1]{\langle #1\rangle}
+\newcommand{\Vfour}{V_4}
+\newcommand{\Low}{\mathrm{L}}
+\begin{abstract}
+For boundedly many sums of three arbitrary affine twisted cubics
+over a finite field of large characteristic, a positive fraction
+of the targets is missed simultaneously. More precisely, $m$ sums
+miss a fraction at least $K^{-m}$ for $m\le c\log q$. This allows
+unrestricted dilations even when different curves have the same
+leading direction. With varying linear projections onto three-space,
+the result removes the compatibility hypothesis from a covering
+theorem for unions of polynomial families of lines in six dimensions.
+The proof uses Fourier comparison when different weighted assignments
+share a contact value. Curves whose mean critical values are
+proportional modulo linear forms reduce to a moment curve with
+linear perturbations. We track the common permutation actions of
+these perturbed sums. The unrestricted basis problem is still open.
+\end{abstract}
+\input{statement}
+\input{contacts}
+\input{private}
+\input{perturbed}
+\input{groups}
+\input{counting}
+\input{applications}
+\input{checks}
+\input{references}
+\end{document}

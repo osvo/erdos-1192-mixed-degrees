@@ -1,0 +1,83 @@
+\section{Counting the omitted targets}\label{sec:count}
+We give the counting step to make explicit the loss in the
+base $K$. Only one twisted variety is needed, as the requested
+permutation need only exist. The method of marking full lists
+is used in \cite[Section 7]{Hong}, \cite{Dot} and
+\cite[Section 5]{Joint}.
+
+Every retained count is an ordinary or enlarged polynomial map
+of three variables and degree at most three, followed in the
+test by comparison with the projected target. Take the generic
+lists of all $n_i\le27$ geometric preimages, ordered arbitrarily,
+over the common target field. The conclusion of the previous
+section gives a lift of $q$-power Frobenius fixing the target
+variables and acting on those orderings by a tuple of permutations
+$\sigma_i$, all fixed-point-free. In particular when a pure
+three-root action was used this means the induced action on
+ordered triples. The lift exists on the field with algebraically
+closed constants: start with an extension of Frobenius on the
+constants and compose with the geometric elements constructed
+above.
+
+Take the closure of this one generic ordering over $\bark$.
+It is irreducible of dimension $d$, and a component of the
+incidence of markings, as the generic fibers are finite.
+Each mark uses three equations of degree at most three, so the
+degree is at most $J^m$ with $J=3^{81}$ by B\'ezout. For each
+cycle of length $l$, choose a basis $b_1,\ldots,b_l$ of
+$\F_{q^l}/k$. On each coordinate separately change the variables
+of the marks in cycle order by
+\[
+                 x_i=\sum_{a=1}^{l} b_a^{q^i} y_a,
+                            \qquad 0\le i<l .
+\]
+The matrix is invertible by separability. The lift fixes each
+$y_a$, so the transformed component is defined over $k$.
+Indeed the ideal of relations in the target and the $y_a$
+is Frobenius stable, giving a basis over $k$ by unique reduced
+row echelon forms in each degree bound. At a rational point
+of this component the original marks are permuted by Frobenius
+in the prescribed order.
+
+Require the marks in each list to be distinct and nonsingular.
+These conditions remove at most $O(m)$ proper sections of bounded
+degree, as one may select one generically different coordinate
+for each pair of marks. Effective Lang--Weil
+\cite[Theorem 7.1]{CM}, \cite[Theorem 4.6]{GJVZ}, and the
+degree bound for lower dimensional sections
+\cite[Theorem 2.1]{LR}, give at least
+\begin{equation}\label{eq:count}
+ q^d-O_d\big(J^{2m}q^{d-1/2}+J^{13m/3}q^{d-1}
+                                +mJ^m q^{d-1}\big)
+\end{equation}
+points on the indicated open. We use the bound with
+$q>2(d+1)J^{2m}$. Taking $c$ small enough makes the error
+$O_d(q^{d-1/4})$.
+
+At most $n_i$ distinct simple solutions can occur in any
+specialized fiber. Otherwise lift a larger set of simple
+solutions under independent formal perturbations of the target
+by the implicit function theorem. Their distinct constant
+terms would give too many generic solutions. Thus the marks
+exhaust the simple solutions, and no simple rational one can
+exist. There are at most $(27!)^m$ points in this open above
+one target. Remove the targets of all singular rational inputs,
+at cost $O(mq^{d-1})$ by the polynomial zero bound on each
+nonzero Jacobian and surjectivity of each projection. Also
+remove the Fourier comparison exceptions, of this same order.
+All remaining targets miss the original tests. Dividing
+\eqref{eq:count} by $(27!)^m$, subtracting these exceptions and
+taking $c$ smaller so $(27!)^m\le q^{1/8}$ proves
+Theorem~\ref{th:main}, for example with $K=2\cdot27!$.
+
+For clarity on the characteristic, the degree of the graph of
+one ordinary map is at most $27$, as is that of an enlarged map
+in surface coordinates. Intersecting with its Jacobian gives
+degree at most $6\cdot27$ for all critical graph components
+together. Thus all generically finite restrictions to dominating
+critical components have bounded degree by linear section.
+The plane and conic functions in the contact calculations have
+bounded degrees independent of $m$, as do all the projections
+used for the pole test. These give an absolute characteristic
+threshold. The only growing degrees in the count are used in
+the field-size condition and error, not to justify separability.

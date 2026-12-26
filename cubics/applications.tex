@@ -1,0 +1,75 @@
+\section{Full ternary sums of lines}\label{sec:lines}
+We spell out the change to the result of \cite{Ternary}.
+In fact a list of $m\le c_D\log q$ translated sums of any
+three pieces \eqref{eq:piece}, with no compatibility requirement,
+misses at least $K_D^{-m}q^6$ targets in common, for $p$ and
+$q$ sufficiently large as in Corollary~\ref{cor:unrestricted}.
+
+Use the rank of the three middle directions as in
+\cite[Section 1]{Ternary}. A rank-one test can cover a target
+only if the first coordinate and the middle quotient modulo
+the common direction lie in a sum of three affine twisted
+cubics. The maps $(t,f(t)\bmod kb)$ are such cubics by the
+independence of the quadratic and cubic coefficients and the
+first coordinate $t$. All the resulting projections factor
+through the four low coordinates $(s,Y)$. Therefore the proof
+of Theorem~\ref{th:main} supplies a simultaneous Frobenius lift
+on their generic marking fields already over the low field,
+with the indicated comparisons valid off $O_D(m q^5)$ targets.
+
+For ranks two and three use the marks of
+\cite[Sections 2--5]{Ternary}. Their hypotheses did not impose
+any relation between the projected cubics. Recall the exact
+independence needed here. In the proof of \cite[Lemma 7]{Ternary}
+the nonlinear envelopes and rank-three folds supply the first
+isolated transpositions. After projection away from those factors,
+the parallel tests use contacts in two complementary middle
+coordinates and one last coordinate. After projecting away from
+these as well, each retained pencil has its own conjugate pair
+of last-plane branch lines. Every one of these branch divisors
+dominates the low coordinates. Its inertia therefore fixes
+\emph{any} finite separable extension defined over the low field
+alone: one may work with the low coordinates generic at that
+divisor, where a separable polynomial from their field has
+unit discriminant. All conjugates still act trivially on the
+low splitting fields. Double transitivity and successive
+projection, as in that proof, thus give the product of the
+retained higher-rank symmetric groups in the kernel of the
+low action, even with the new low tests.
+
+Extend the low Frobenius lift to the full field and use this
+kernel to derange every retained higher-rank list.
+The count in Section~\ref{sec:count} applies with a larger
+degree constant depending on $D$. For the image-curve marks
+of rank two use the bounded-degree incidences, failed-chart
+bounds and excess-mark loci established in
+\cite[Section 6]{Ternary}: the locus with $n+1$ distinct
+marks for a generic degree $n$ is contained in a proper
+bounded-degree closed set by taking $n+1$ copies with distinct
+marks and projecting. Hence removing it costs $O_D(q^5)$ per
+test, and the generic orderings still exhaust all marks.
+This proves the joint lower bound.
+
+For $b$ pieces take the $\binom{b+2}{3}$ unordered patterns
+with repetition. This forces $b\gg_D(\log q)^{1/3}$ for a cover.
+The intersection bound $O_D(q)$ for distinct pieces in
+\cite[Section 7]{Ternary} uses only comparison of two lines at
+each first coordinate, without compatibility. It gives the size
+lower bound by taking a subcollection of this order. Cauchy--Schwarz
+then gives the energy lower bound. The upper construction there
+used translates of a single piece and still applies. This proves
+Corollary~\ref{cor:unrestricted}.
+
+For the integer statement of \cite[Corollary 8]{Ternary}
+one can likewise remove compatibility, replacing $3^{-m}$
+by $K_D^{-m}$ after decreasing $c_D$. Indeed the $3^5$ possible
+incoming carry vectors per unordered pattern still give translated
+tests under any common invertible linear change of digit coordinates.
+Taking $m=3^5\binom{b+2}{3}\le c_D\log p$, let $a$ denote the
+number of elements of an asymptotic ternary basis below $p^6$
+and $x$ the number whose transformed digit vectors are outside
+the union. All but finitely many omitted targets need one of
+these elements. Thus $3xa^2\ge K_D^{-m}p^6/2$ for sufficiently
+large $p$, since we may ensure $K_D^m\le p^{1/8}$. For
+$a\le2bp^2$ this yields $x/a\gg_D K_D^{-m}/b^3$, and otherwise
+$x/a>1/2$ by the size of a piece.

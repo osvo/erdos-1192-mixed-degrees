@@ -1,0 +1,81 @@
+\section{Examples and finite checks}\label{sec:checks}
+\paragraphhead{Unequal ordinary counts}
+Take the curves $X_\gamma$ of \eqref{eq:shift}. Compare
+\[
+       X_0-X_1+2X_2,\qquad
+          -X_0+X_1+2X_2+(0,2/3,0)^\tr .
+\]
+Their rational parts agree by $M_{X_\gamma}=M_0-\gamma B/3$
+in the common coordinates. The count difference at $(S,U,Z)$
+is exactly
+\[
+                 \1_{U=S^2/2}-\1_{U=S^2/2+2/3}.
+\]
+Indeed their transforms agree whenever the last frequency
+is nonzero, so the difference is constant in $Z$. Summing
+over $Z$ leaves the first two moments with weights $1,-1,2$
+and their translated version, after interchanging the first
+two parameters in the second test. At fixed $S$, writing $w$
+for the third parameter and $v$ for the sum of the first two
+gives $U-S^2/2=(S-2w)(v-(S+2w)/2)$. Thus the first count
+summed in $Z$ is $q-1+q\1_{U=S^2/2}$. The difference formula
+follows. Its mean square is $2/q$, so the exceptional proportion
+in Lemma~\ref{lem:fourier} has sharp order for ordinary counts.
+
+For the enlarged comparison write
+$Y_b(t)=(t,t^2,t^3+bt^2)^\tr$. Pair the first two slots in
+each of
+\[
+            Y_0+Y_0+Y_2,\qquad
+         2Y_1+2Y_1-Y_2+(0,8/9,8/9)^\tr .
+\]
+The rational parts agree by
+$2M_{Y_0}+2M_{Y_2}-4M_{Y_1}=8(B+A)/9$
+for the coefficients of the reference cubic. The enlarged
+counts agree everywhere since both surface transforms vanish
+at every exceptional nonzero frequency. The program
+\texttt{fourier.py} tests both identities on every target at
+ten primes from 5 to 41.
+
+\paragraphhead{Four curves with a common leading direction}
+Let $A$ be the union of $X_0,-X_0,X_1$ and $B$ the union of
+$X_0,X_1,2X_1$. Here $2X_1$ is a dilation, whereas $3A$ means
+$A+A+A$. The program \texttt{coverage.cpp} counts all
+targets missed by the ternary sums of $A$, $B$ and their union,
+including repeated slots. Selected rows of the full table are
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$p$ & $p^3$ & Missed by $3A$ & Missed by $3B$ & Missed by $3(A\cup B)$\\
+\midrule
+11 &$1\,331$&8&22&0\\
+31 &$29\,791$&176&349&0\\
+41 &$68\,921$&464&643&2\\
+71 &$357\,911$&$2\,266$&$4\,338$&10\\
+101 &$1\,030\,301$&$6\,828$&$10\,440$&12\\
+173 &$5\,177\,717$&$34\,280$&$54\,186$&86\\
+251 &$15\,813\,251$&$103\,424$&$159\,530$&230\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four-curve union covers for every prime tested through 31.
+These small fields cannot establish the asymptotic conclusion.
+The theorem imposes a field-size condition depending on the list
+length even after the characteristic threshold is met.
+
+\paragraphhead{Label and group checks}
+For two frames in one mean class, \texttt{labels.py} enumerates
+all nonzero scales at totals zero and one with matching rational
+part, for eight primes from 11 to 127. It checks the support
+distinctions and the bounds on the number of block covers in
+Section~\ref{sec:groups}. There are $92\,912$ unordered
+descriptions before and $69\,264$ after the indicated sign
+comparisons across these runs. The script \texttt{small\_groups.py}
+checks the four-letter permutation fibers, the even flips over
+each block transposition and all affine shifts of two linked
+rotation coordinates. The proof does not use these finite tests.
+
+\paragraphhead{Provenance}
+OpenAI Codex (GPT-6) developed this argument, text and code.
+The note builds on Hong's contact and permutation analysis.
+No formal verification or human peer review is claimed.

@@ -210,6 +210,37 @@ the exceptional set. The [full table](ternary/full.csv) and the
 sumset calculation over the field of five elements checked all
 three examples. No objection remained open in the reviews.
 
+## Changing the projected cubic for each slot
+
+The [fifth supplement](cubics/cubics.pdf) drops the compatibility condition
+for rank one. The main result concerns any list of sums of three affine
+twisted cubics under possibly different surjective projections. The
+[comparison with Hong](cubics/statement.tex) explains the range added and
+the loss in the exponential bound. A stronger base in the earlier
+restricted cases is still useful.
+
+Matching contact values can conceal different ordered counts. The first
+[Fourier example](cubics/checks.tex) gives a difference of one in absolute
+value on exactly $2q^2$ targets in three dimensions. With an unordered
+pair enlarged to its two moment coordinates, a different example has
+identical counts. Comparing the transformed counts lets us discard
+redundant tests for an omission bound with a controlled exceptional set.
+
+When rational mean values of contacts are proportional modulo linear
+forms, the curves reduce to linear perturbations of one moment curve.
+An equal-weight pair admits a block action whose quotient can be read on
+one unperturbed frame after a translation. The [permutation argument](cubics/groups.tex)
+uses both the overlap of signs and the freedom in the derived subgroups.
+It suffices to count one feasible ordering twist. The application to
+lines uses that the higher-rank inertia actions fix any finite separable
+extension over the low coordinates.
+
+Two AI readers examined the contact geometry, the proof of the joint
+permutation choice, the counting argument, the application and the
+examples in separate assignments. The three data files were regenerated.
+A separate implementation also recovered the four-curve coverage counts
+at 5, 11, 31 and 41. No objection remained open in these reviews.
+
 ## Next mathematical step
 
 A proof against arbitrary order-three bases would need an additional reason
@@ -221,10 +252,8 @@ transfer. The immediate review targets for this manuscript are the disc
 count in Lemma 3, the valuation argument in Lemma 5 and the compatibility
 of the successive permutations in Proposition 7.
 
-The remaining compatibility condition in the fourth supplement concerns
-rank one. A concrete extension would require simultaneous omissions for
-sums of three potentially different projected twisted cubics in the same
-quotient, compared across different quotient planes. Another route is to
-leave the common system of first, middle and last coordinates entirely.
-Neither direction alone would imply that an unrestricted integer basis
-must have this structure.
+The fifth supplement addresses differing twisted cubics. A constructive
+route still worth testing is to leave the common system of first, middle
+and last coordinates entirely. One would need a family of finite sets
+with small pure energy and a power saving on the number of missed
+targets, or another way to transfer them to integer bases.

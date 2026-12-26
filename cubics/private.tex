@@ -1,0 +1,208 @@
+\section{Isolating one transposition}\label{sec:private}
+We recall the geometry behind the contact method in
+\cite[Lemmas 3.1--3.3]{Hong}. We include details for the
+quotients and the separation used here.
+
+For an ordinary sum the three derivative columns are generically
+independent, since each column as its parameter varies spans
+three-space. Hence the map is dominant and separable, of degree
+at most $27$ by B\'ezout. An enlarged sum is a quotient of
+the ordinary one and has the same dominance and separability.
+At a generic normal $\ell$ the contact point on the target
+is the gradient of \eqref{eq:data}, by differentiation using
+stationarity in each parameter. Use two affine coordinates on a
+projective chart of normals. The contribution to the Hessian
+from a slot with contact $t$ is the rank-one matrix
+\begin{equation}\label{eq:hessian}
+                 -a\,\frac{v(t)v(t)^\tr}{\ell X''(t)},
+\end{equation}
+where $v(t)$ consists of the two components of the tangent
+paired with the chart variables. A change of chart gives the
+corresponding pairing on the tangent plane. If the sum Hessian
+is nonsingular, the contact image is a surface with dominant
+normal map. Its conormal recovers $\ell$ projectively. In
+particular two such surfaces can agree only if their values
+\eqref{eq:data} agree for some choices of roots.
+
+\paragraphhead{Local action at the surface}
+The derivative of the sum in the three parameters has rank two
+there. Its columns span the plane killed by $\ell$, by the
+Hessian rank. The second derivative paired with $\ell$ is
+diagonal with nonzero entries $a_i\ell X_i''(t_i)$. Its value
+on the kernel is nonzero. Indeed, writing $J$ for the two
+rows of tangent coordinates and $D$ for this diagonal matrix,
+the Hessian is $-JD^{-1}J^\tr$. By expansion in the two-column
+minors, $\det(JD^{-1}J^\tr)\det D$ equals the quadratic form
+of $D$ on the signed-minor kernel vector. Thus there is a
+simple fold. The local equation after eliminating two variables
+is a square times a unit in a parameter transverse to the fold.
+This gives one transposition per such point. A quotient by a
+pair exchange at two distinct labels identifies two interchanged
+folds into one, because the exchange acts freely there.
+
+Any competing critical point over the generic surface is itself
+a contact for the same normal. To see this, a critical component
+dominating that surface has dimension two and maps separably
+onto it. The latter follows by the degree bound for the graph
+of the critical component and $p$ larger than that bound.
+The rank there is therefore two. This argument applies also
+to the enlarged map. A critical point of the enlarged map
+lifts to critical points of the ordinary map, since the pair
+quotient is finite and the ordered differential factors through
+it. These facts justify comparison with all ordered assignments,
+including ones coming from enlarged tests.
+
+There is no additional action at infinity over a surface of
+dominant normals. Here is one proof. At its generic point
+write the last target coordinate as a separable function of
+the first two, using a last coordinate with nonzero conormal
+entry. Over the separable closure of the field of the first
+two coordinates, expand inverse branches in fractional powers
+of a local equation $v$ with $\dd v=\ell$ at the divisor, in
+the chart with last entry one. As in \cite[Lemma 4]{Joint},
+these expansions are tame since the individual degree is
+below $p$. The numerator of a pole order $\lambda$ in lowest
+terms is also below $p$. In fact the graph projected to the
+target and a single parameter has a hypersurface equation of
+bounded degree. Equating the two least orders in this equation
+bounds that numerator by the degree in the varying target
+coordinate. Differentiating $t_i=c v^{-\lambda}+\cdots$ gives
+leading row $-\lambda c v^{-\lambda-1}\dd v$. Its pairing
+with the growing column $a_i X_i'(t_i)$ would have order
+$-3\lambda-1$ with nonzero leading coefficient, since a generic
+normal does not annihilate the cubic coefficient. This
+contradicts the inverse chain rule
+$(\nabla t_i)a_i X_i'(t_i)=1$. This argument on ordered lifts
+also covers the enlarged maps. Every remaining simple branch
+is unramified by the formal implicit function theorem.
+
+The same local actions apply on pullback by $\pi$. A surface
+whose normals dominate the projective plane of the quotient
+pulls back to a hypersurface whose normal directions span the
+annihilator of $\ker\pi$. It projects dominantly to every
+other three-dimensional quotient with a different kernel.
+Otherwise it would be a cylinder over a proper closed subset
+there, so its normals would annihilate that kernel as well.
+Consequently inertia at such a surface fixes all the actions
+belonging to different kernels.
+
+\begin{lemma}\label[lemma]{lem:private}
+After the comparisons of Lemma~\ref{lem:fourier}, each of the
+following types can be given an action on which some geometric
+element is a single transposition, acting trivially on all other
+retained actions.
+\begin{enumerate}[label=(\roman*)]
+\item Three distinct frames, with the ordinary count.
+\item Two frames $X,Y$ with nonproportional means modulo linear
+forms, the slots being $aX,bX,cY$. Use the ordinary count for
+$a\ne b$ and the enlarged count for $a=b$.
+\end{enumerate}
+All remaining actions in this statement use the ordinary count
+and involve one frame, or two frames with proportional means.
+\end{lemma}
+\begin{proof}
+\paragraphhead{Existence of suitable contacts}
+For three distinct frames with distinct tangent conics, there
+is a nonsingular choice by \cite[Lemma 3.3, case of three
+conics]{Hong}, which allows scalar weights. Its hypotheses here
+are three independently chosen points of intersection of the
+generic normal line with the three distinct smooth direction
+conics. To recall the argument, if every determinant vanished,
+taking a mixed difference in the choices of two slots would
+make the three Hessian differences pairwise orthogonal for the
+polar form of the determinant. Approach a general tangent to
+the first conic. Its difference has a simple pole on the double
+cover with rank-one leading matrix, while the other two
+differences are regular and nonsingular at the specialization.
+Indeed each is a difference of rank-one matrices on distinct
+lines. The latter two would be orthogonal to each other and to
+the rank-one leading matrix. In a basis making that matrix
+diagonal with just the first entry nonzero, both would have
+zero bottom-right entry and nonzero off-diagonal entries.
+Their mixed determinant cannot vanish.
+
+If two frames share a conic, choose the same tangent
+direction for them. Their contributions cannot cancel identically.
+Indeed use a separating coordinate on the common conic and
+write their velocity vectors as $f_1 V,f_2 V$ for one vector
+representative $V$ of its direction. Implicit differentiation
+of the contact equation makes the Hessians proportional to
+$a_1 f_1,a_2 f_2$ with the same nonzero rank-one matrix.
+Cancellation would imply that the differential of
+$a_1 X_1+a_2 X_2$ in this parametrization vanishes. Its entries
+have poles of order at most three at the two distinct parameter
+poles on the conic, impossible since each has a genuine pole
+in some coordinate and $p>3$. The third slot supplies a
+different direction, using the other contact if needed.
+This also proves nonsingularity for two frames on the same
+conic with the two $X$ slots at opposite contacts.
+
+For two distinct conics choose opposite contacts for $X$.
+We give the calculation for the possible degeneracy, following
+\cite[Section 6.4]{Hong}. Let $H_1,H_2$ be the two unweighted
+$X$ Hessians and $K$ a weighted $Y$ Hessian. If $a=-b$,
+switching the two indices changes $R=aH_1+bH_2$ to $-R$.
+Then $\det(R+K)+\det(-R+K)=2\det R\ne0$.
+For $a^2\ne b^2$ suppose both assignments always give
+zero determinant. Approach a general tangent to the $Y$
+direction conic. The two $H_i$ remain regular rank one with
+distinct column lines, whereas $K$ has a simple pole on the
+double cover, with nonzero rank-one leading term $K_0$ by
+\eqref{eq:hessian}. The two leading determinant equations
+force the mixed determinant of each $H_i$ with $K_0$ to
+vanish, since the coefficient matrix has determinant $a^2-b^2$.
+This would give $K_0$ both distinct column lines.
+
+For $a=b$, use $X=M$ and normal $(u,v,1)$. The opposite
+pair gives the Hessian of $2aM_X$, namely
+\[
+                  2a\begin{pmatrix}0&-1/3\\-1/3&4v/9\end{pmatrix}.
+\]
+On the $Y$ direction conic write a general point as $(1,t,g)$
+and $\dd Y/\dd t=h(1,t,g)^\tr$. Here $t$ is nonconstant
+and separating since the projection has degree at most two.
+At $u=-vt-g$ with $v$ free, $K$ is
+$-ch(1,t)^\tr(1,t)/(v+g')$. The vanishing of the sum
+determinant would give
+\[
+                    a(v+g')+ch(2v+3t)=0.
+\]
+Thus $h=-a/(2c)$ and $g'=3t/2$. On the original polynomial
+parameter line $\dd Y_1=h\,\dd t$, so $t$ has no finite pole,
+as its degree is at most two. It is linear, since
+$\dd Y_2=ht\,\dd t$ would have degree three for quadratic
+$t$, whereas $\deg Y_2\le3$. Integrating in degree below $p$
+now gives $Y=h(t,t^2/2,t^3/4+\mu t)^\tr$ up to translation.
+After rescaling $t$ this lies in the same mean class as $X$,
+contrary to hypothesis.
+
+\paragraphhead{Comparison of assignments}
+With three distinct frames all three radicals have nonzero
+coefficients. Any competitor must use precisely those frames
+once each, with the same unsigned scales and $B_0$. Keep one
+ordinary count by Lemma~\ref{lem:fourier}. Within a representative
+the signs at the specified value are unique, including when
+conics coincide by Lemma~\ref{lem:mean}.
+
+For two frames and $a\ne b$, the chosen opposite contacts
+have nonzero coefficients at $X,Y$. The competitor must
+use those two frames. Their independent means determine both
+total scales. A single $X$ slot cannot have total $a+b$ and
+unsigned coefficient $\pmc{a-b}$, since $ab\ne0$.
+The doubled frame and both its scales are now forced, up to
+slot order, and so is the offset. Within the assignment,
+switching the two contacts changes the signed coefficient.
+An equal-contact assignment cannot give the same coefficient.
+
+For $a=b$ only the $Y$ radical occurs. The rational part
+modulo linear forms is not proportional to $M_Y$. A competitor
+therefore needs a second frame, consuming two slots to cancel
+its own radical. Opposite scales at one contact on that frame
+would contribute zero mean. Thus it too has equal scales at
+opposite contacts, a nonproportional mean and the same unsigned
+singleton. Keep one enlarged count by Lemma~\ref{lem:fourier}.
+For the representative the only two ordered assignments differ
+by the pair exchange. The quotient has one fold.
+In each case the local calculation gives the asserted isolated
+transposition.
+\end{proof}

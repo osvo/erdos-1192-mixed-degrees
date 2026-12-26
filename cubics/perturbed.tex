@@ -1,0 +1,216 @@
+\section{The remaining actions}\label{sec:perturbed}
+Project the joint group away from the actions of
+Lemma~\ref{lem:private} for now. In each quotient and each
+mean class use \eqref{eq:shift} with fixed coordinates for the
+whole class. We call a triple \emph{pure} if it uses a single
+frame, with possibly different weights. A \emph{mixed} triple
+in this section uses two distinct frames of the same mean class.
+The labels of folds retain the quotient, $B_0$ and the nonzero
+unsigned radical coefficients in \eqref{eq:data}. A label
+with some nonzero radical identifies its mean class. For a
+balanced label with no radical we will have nonzero total scale,
+so its rational part still identifies the class. Write
+$T$ for the sum of the three weights. Within the class,
+$B_0\bmod\{\text{linear forms}\}=T M_0$. In particular $T$
+is determined even when it is zero. For fixed weights and
+frames, $B_0$ determines the external offset.
+
+The sign choices for distinct frames in \eqref{eq:shift} are
+independent. Thus a label with its unsigned coefficients and
+$B_0$ determines one irreducible contact surface whenever the
+normal parametrization has rank two. Indeed for each generic
+normal the signed choices form one conjugacy orbit, and
+differentiating the scalar value recovers the point. Conversely
+different labels give distinct surfaces by Lemma~\ref{lem:mean}.
+This includes labels from different classes, and from different
+quotients by the cylinder observation of Section~\ref{sec:private}.
+Only balanced labels can be shared across different pure
+frames. We will not require independence of their inertia.
+
+\subsection{Degree and finite ramification}
+In the chosen coordinates subtract the offset and write the
+three equations
+\begin{equation}\label{eq:power}
+     S=\sum a_i t_i,\qquad U=\sum a_i t_i^2,\qquad
+     Z=\sum a_i(t_i^3+\gamma_i t_i).
+\end{equation}
+Consider $Z$ as a function on the geometric curve over the
+algebraic closure of $k(S,U)$. It is useful to record the
+degree on the \emph{ordered} parameters. The following argument
+is the conic calculation of \cite[Section 6.5, Step 2]{Hong}
+with the additional linear terms.
+
+For $T\ne0$ the curve is a smooth conic with two distinct
+points at infinity. Centering at $S/T$ leaves the nondegenerate
+restriction of the diagonal form to the perpendicular of the
+constant vector, of norm $T$. Each pole has order three unless
+its leading direction kills all three weighted power sums.
+Grouping equal nonzero entries of such a direction and using
+the Vandermonde matrix of their first through $j$-th powers,
+for $j$ distinct entries, shows that a pair of weights must be
+opposite. Conversely each opposite pair gives one such point.
+
+At that point, permute the weights to $(a,-a,c)$ and call
+the third parameter $w$. Then
+\[
+ t_1-t_2=(S-cw)/a,\qquad
+ t_1+t_2=(U-cw^2)/(S-cw).
+\]
+At $w=S/c$ these give a simple pole in $t_1+t_2$. The difference
+of cubes is $(t_1-t_2)(3(t_1+t_2)^2+(t_1-t_2)^2)/4$.
+The leading polar numerator in $Z$, with denominator $S-cw$,
+is $3(U-S^2/c)^2/4+a(\gamma_1-\gamma_2)(U-S^2/c)/2$.
+It is generically nonzero. Hence the pole is simple. The degree
+is $6,4,2$ for respectively zero, one or two opposite pairs.
+
+For $T=0$ write $(a,b,c)$ for the weights, $t_1=w+x$,
+$t_2=w+y$, $t_3=w$. Then $y=(S-ax)/b$ and
+$w=(U-ax^2-by^2)/(2S)$. The third coordinate is a quartic in
+$x$ with leading coefficient $-3a^2(a+b)^2/(4Sb^2)\ne0$,
+as the linear perturbation contributes degree at most two.
+This also proves geometric connectedness in every case.
+All the points removed at infinity are poles of $Z$.
+
+At a finite critical point the first two rows of the derivative
+are independent at generic $S,U$, as otherwise all three labels
+are equal. The normal therefore has last coordinate one.
+For a mixed triple $aX,bX,cY$ put $X=X_\gamma$,
+$Y=X_{\gamma'}$ and $\delta=(\gamma-\gamma')/3\ne0$.
+Solving the normal equations gives the labels
+\[
+        t_1=x+v,\quad t_2=x+\epsilon v,\quad t_3=x+w,
+        \qquad w^2=v^2+\delta,\qquad \epsilon=\pm1 .
+\]
+Indeed the normal is $(3x^2-3v^2-\gamma,-6x,1)$.
+With $r=a+\epsilon b$ and $N=rv+cw$, one has
+\begin{equation}\label{eq:dominates}
+     S=Tx+N,\qquad U=Tx^2+2xN+Tv^2+c\delta .
+\end{equation}
+When $r\ne0$ these equations are dominant and separable in
+the two contact parameters. For $T\ne0$, $TU-S^2$ contains
+the term $-2rcvw$ in addition to a polynomial in $v$, so is
+nonconstant on $w^2=v^2+\delta$. For $T=0$ it is $S=N$
+which is nonconstant, and $U$ recovers $x$ generically.
+The nonconstant functions here have bounded degrees below $p$.
+When $r=0$, dominance holds precisely if $T^2\ne c^2$,
+by the same equations. A failure of dominance contributes no
+critical point above generic $S,U$. The roots of the two
+normal quadratics are simple there as well, since either
+double-root condition would reduce the parameter dimension.
+The dominance calculation shows the Hessian is nonsingular
+for each surviving assignment, by differentiating the contact
+point. Thus Section~\ref{sec:private} gives the following actions.
+
+\paragraphhead{Mixed triples with $a\ne b$}
+The finite branch labels are exactly
+\begin{equation}\label{eq:mixlabels}
+      (X:\pmc{a+b},\,Y:\pmc c),\qquad
+      (X:\pmc{a-b},\,Y:\pmc c),
+\end{equation}
+omitting the first if $a+b=0$. At each such divisor inertia
+is a single transposition. Indeed the two possible coefficients
+at $X$ are distinct up to sign, and each signed assignment
+within the chosen label is unique. Finite inertia and its
+conjugates generate the full symmetric group on $n$ letters,
+$n=6,4$ or $2$ as above. To see this, the geometric cover
+of the $Z$-line is connected and tame. A proper quotient of
+its Galois group killing all finite inertia would give a
+nontrivial tame cover branched only at infinity, impossible
+by Riemann--Hurwitz \cite{RH}. A transitive group generated
+by transpositions is symmetric. These line actions are also
+available over the whole target field.
+
+If $n=2$ we may instead keep the case $a=b$ of the next
+paragraph after changing signs and offset. In fact $a=-b$
+and $c=\pm a$, so the ordinary counts compare to
+$cX,cX,-cY$ by Lemma~\ref{lem:fourier}. The total is the same,
+and the means differ only by a linear form, absorbed over $k$.
+This replacement is used throughout the rest of the proof.
+
+\paragraphhead{Mixed triples with $a=b$}
+Keep the ordered action in blocks of two given by swapping
+the two $X$ slots. There are $j=3,2,1$ blocks for
+$c\notin\{-a,-2a\}$, $c=-2a$, $c=-a$, respectively.
+The label $(X:\pmc{2a},Y:\pmc c)$ gives a single flip in one
+block. When $j\ge2$, the assignment with opposite $X$ contacts
+gives label $(Y:\pmc c)$, with two folds interchanged by the
+swap, hence a transposition on blocks. When $j=1$ this last
+assignment is absent. In particular the action on $j$ blocks
+is the symmetric group. For $j\ge2$ this follows by transitivity
+and the transposition, or from the following explicit equation.
+
+In fact the block cover is the same as for the pure triple
+$aY,aY,cY$ after translating $U$ by $2a(\gamma-\gamma')/3$.
+To verify this, put $w=t_3$. The singleton equation is
+\begin{equation}\label{eq:quotient}
+ Z=\frac{3}{2a}(S-cw)(U-cw^2)-\frac{(S-cw)^3}{2a^2}
+             +\gamma(S-cw)+c(w^3+\gamma' w).
+\end{equation}
+Replacing $\gamma$ by $\gamma'$ and translating $U$ as indicated
+preserves it. The displayed shift changes the rational contact
+data exactly by the linear difference of the means, so the
+transformed pure test has the original $B_0$.
+
+\subsection{Pure triples}\label{sec:pure}
+We record the corresponding single-frame calculation to specify
+which coincidences are permitted below. In this paragraph write
+$[e]$ for a noncollapsed split $\{e,T-e\}$, $e(T-e)\ne0$,
+on the frame $X$. It has coefficient $\pmc{2e-T}$ there when
+$2e\ne T$, and no radical when $2e=T$ (the balanced split).
+In all cases $B_0$ is part of the label. Subtract $\gamma S$
+from $Z$ in \eqref{eq:power}. The Jacobian is a nonzero constant
+times the Vandermonde determinant of the three parameters.
+Thus finite critical points at generic $S,U$ have two occupied
+contact parameters, one per part of the split, with weights
+given by the two totals. A collapsed split gives no such point.
+The two-column derivative of the first two sums in the two
+contact parameters is invertible for a noncollapsed split with
+distinct parameters, so every assignment gives a fold.
+A balanced split permits both assignments of the two parameters
+to the same two parts. This gives two folds when the slots have
+distinct weights. These are all the finite ramifications on
+the generic line. We recall the resulting groups, as in
+\cite[Section 6.5, Steps 2--3]{Hong}.
+
+\begin{itemize}
+\item For three distinct weights with $T\ne0$ and no opposite
+pair, the action is $\Sym_6$. The three labels are distinct.
+At most one is balanced. All finite generators are transpositions,
+except possibly one double transposition at the balanced value.
+For completeness, the graph of conjugates of the single
+transpositions must be connected. Otherwise its equal-size
+components give two or three blocks. A double transposition
+cannot exchange blocks of size three and can only induce
+one transposition on three blocks of size two. The induced
+connected cover on $j=2,3$ blocks would have total ramification
+at most $0+1$ or $1+2$, respectively, allowing $j-1$ at infinity.
+Both are less than $2j-2$, impossible by Riemann--Hurwitz.
+\item For distinct weights with $T=0$ the group is $\Sym_4$,
+with three distinct simple split labels. For distinct weights
+$(r,-r,T)$ the degree is four with pole orders three and one.
+Labels $[r],[-r]$ survive. At least one is simple, and the
+group is transitive with an element of order three by the
+pole. Its order is divisible by twelve and it contains an odd
+permutation, so it is $\Sym_4$.
+\item For $(a,a,a)$ use the natural $\Sym_3$ action on the three
+roots. A nonidentity permutation suffices to prevent an ordered
+decomposition. Its only finite label $[a]$ acts by transposition
+on roots. The group follows from the independent elementary
+symmetric functions or Newton's identities.
+\item For $(a,a,c)$, $c\ne a$, use blocks as in
+\eqref{eq:quotient} with $\gamma'=\gamma$. The counts $j=3,2,1$
+are the same as for a mixed repeated pair. For $j\ge2$, label
+$[a]$ exchanges two blocks by two ordered folds. Label $[2a]$
+flips a single pair unless $c=2a$, in which case it flips two
+pairs by the two balanced assignments. These are different
+labels since $c\ne a$ and $a\ne0$. The action on blocks is
+$\Sym_j$. When $j=1$, the sole label $[2a]=[-T]$ flips the
+one pair.
+\end{itemize}
+In these statements the geometric group over the generic line
+is generated by finite inertia and its conjugates, by the same
+tame argument as for the mixed case. For every projection to
+one list it therefore suffices to use the global inertia at the
+indicated contact surfaces and its conjugates. Indeed at generic
+$S,U$ each finite contact is transverse in $Z$, so the local
+permutations on that line come from these divisors.

@@ -1,0 +1,129 @@
+\section{Contact data and two Fourier comparisons}\label{sec:data}
+In one quotient fix a polynomial representative $X(t)$ of each
+frame, with zero constant term. We absorb constant vectors into
+the external offset. A slot is $aX(t)$ with $a\in k^\times$.
+For a row $\ell$ write
+\[
+   \ell X(t)=A t^3+B t^2+C t,\quad
+   D_X=B^2-3AC,\quad
+   M_X=\frac{2B^3}{27A^2}-\frac{BC}{3A},\quad
+   R_X=\frac{2D_X^{3/2}}{27A^2}.
+\]
+The forms $A,B,C$ are independent. At the two roots of
+$\ell X'(t)=0$ the scalar values are $M_X\pm R_X$, as seen
+by centering $t$ at $-B/(3A)$. Choose the signs of the radicals
+once, consistently for a fixed frame. The critical value of a
+weighted assignment is
+\begin{equation}\label{eq:data}
+             B_0(\ell)+\sum_X d_X R_X,\qquad
+ B_0(\ell)=\ell v+\sum_i a_i M_{X_i},\qquad
+ d_X=\sum_{i:X_i=X}\epsilon_i a_i,\quad\epsilon_i=\pm1 .
+\end{equation}
+The rational part $B_0$ includes offsets. We use
+$\pmc{a}=\{a,-a\}$ for an unsigned nonzero coefficient.
+
+\begin{lemma}\label[lemma]{lem:mean}
+Equality of critical values with specified choices of roots
+forces equality of $B_0$ and of each $d_X$ separately. In
+particular equality up to conjugacy forces equality of the
+unsigned nonzero coefficients at each frame.
+Two frames have proportional $M_X$ modulo linear forms if and
+only if, in one linear coordinate system, they have representatives
+\begin{equation}\label{eq:shift}
+                     X_\gamma(t)=(t,t^2,t^3+\gamma t)^\tr .
+\end{equation}
+This normalization works for a whole proportionality class,
+with a different $\gamma\in k$ for each distinct frame.
+\end{lemma}
+\begin{proof}
+The distinct irreducible conics $D_X=0$ give independent
+square classes in the rational function field by orders on those
+conics. Thus their square roots can be changed in sign independently.
+For a fixed conic, after selecting a common square root the
+coefficients of its $3/2$ power are nonzero constants times $1/A^2$.
+Distinct frames on this conic have different pole lines $A=0$.
+Indeed if $A'=\alpha A$ and $D_{X'}$ is proportional to $D_X$,
+then $B'=\beta B+\lambda A$ with $\alpha,\beta\ne0$.
+Translate the parameter to remove $\lambda A$, which leaves
+the discriminant unchanged. Comparison gives
+$C'=\beta^2 C/\alpha$. Up to translation this is a scalar
+copy after linear reparametrization. Conversely reparametrizing
+a polynomial twisted cubic by an affine change and scaling
+preserves its conic. The distinct pole lines therefore separate
+the coefficients for each frame. This proves the first assertion.
+
+For the second, the only pole line of $M_X$ is $A=0$, of
+order two. Proportionality modulo linear forms gives
+$A'=\alpha A$ and comparison of leading polar parts gives
+$B'=\beta B+\lambda A$. Remove the $A$ term again, changing
+the mean only by a linear form when the constant term of the
+curve is removed. The proportionality factor is $\beta^3/\alpha^2$.
+Comparing the simple poles yields
+$C'=(\beta^2/\alpha)C+\mu A$. In coordinates where $X=M$,
+the other polynomial is therefore
+$(\beta^3/\alpha^2)X_\gamma((\alpha/\beta)t)$ for some $\gamma$.
+All operations use coefficients in $k$. Conversely the means
+in \eqref{eq:shift} differ from that of $M$ by $-\gamma B/3$.
+In this family the conics are distinct for different $\gamma$.
+\end{proof}
+
+A frame description is unambiguous over $k$. In particular an
+invertible affine change between two polynomial parametrizations
+of the same affine twisted cubic induces an automorphism of the
+parameter line, since the linear coordinate recovering the
+parameter is regular. The coefficient comparisons above also
+show directly that the scalings and reparametrizations needed
+when comparing frames are defined over $k$.
+
+\paragraphhead{Ordered and enlarged counts}
+For a test with a repeated identical pair $aX,aX$ we sometimes
+enlarge the allowed pairs to the full surface parametrized in
+the coordinates of $X=M$ by
+\begin{equation}\label{eq:surface}
+            (S,U)\longmapsto
+            (S,U,3SU/(2a)-S^3/(2a^2)).
+\end{equation}
+This follows from Newton's identities for $S=a(x+y)$,
+$U=a(x^2+y^2)$. Over the algebraic closure this is the quotient
+by interchanging $x,y$. Over $k$ every actual pair still gives
+a point of the surface. Count representations by a point of
+the surface and the remaining slot, ignoring the requirement
+that the pair splits. We call this the enlarged count.
+The ordinary count always uses three ordered parameters.
+
+\begin{lemma}\label[lemma]{lem:fourier}
+In each of the following comparisons the two indicated counts
+agree except on $O(q^2)$ targets of the quotient.
+\begin{enumerate}[label=(\roman*)]
+\item Two ordinary counts with the same $B_0$ and the same
+multisets of unsigned scales in each frame.
+\item Two enlarged counts with the same $B_0$ and the same
+singleton frame and unsigned singleton scale. The paired
+frames need not agree.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix a nontrivial additive character $\psi$ on $k$. Take
+unnormalized Fourier transforms on $k^3$ with the plus sign.
+At frequencies where all the leading forms $A$ are nonzero,
+the transform of a slot $aX$ is $\psi(aM_X)$ times a sum
+unchanged on replacing $a$ by $-a$. Indeed after centering
+the cubic the remaining polynomial is odd. At the same
+frequencies \eqref{eq:surface} has transform
+$q\psi(2a M_X)$. Summing first in $U$ forces $S=-2aB/(3A)$
+and gives this formula. Thus the transforms agree in either
+comparison at every such frequency. They also agree at zero.
+
+There are $O(q^2)$ other frequencies. At each nonzero frequency
+a slot contributes at most $2\sqrt q$ in modulus by the Weil
+bound \cite[Equation (1)]{Weil}, since the scalar polynomial
+is nonconstant of degree at most three. A surface contributes
+at most $q$, since for $A=0$ a nontrivial linear sum is zero.
+For the difference of the counts Parseval now gives mean square
+$O(q^{-6}q^2q^3)=O(q^{-1})$. The counts are integers.
+\end{proof}
+
+The allowance of an exceptional set is useful for the joint
+omission problem. When we keep one count after a comparison, a
+zero of that count suffices for both tests outside that set.
+Each quotient exception lifts to $O(q^{d-1})$ targets in $k^d$.
