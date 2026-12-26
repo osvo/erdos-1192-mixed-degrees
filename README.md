@@ -9,6 +9,18 @@ The question asks for an additive basis of every order with a linear bound on
 the second moment of its representation function. The case of unrestricted
 bases of order three remains open.
 
+## Ternary products of unrelated projective lines
+
+[Sharp simultaneous gaps for signed products of three projective lines](singer/singer.pdf)
+gives the least common missed fraction up to a vanishing relative error
+for $m\le c\log q$ tests in the units of a four-dimensional finite
+étale algebra modulo scalars. The optimal base is $53/144$ for arbitrary
+signs and $1/2$ when both signs occur in every test. For $q=2^e\ge256$,
+in the quartic field, the [proof and checks](singer/) give the exact
+minimum of $e+1$ tests for products of two lines divided by a third
+at a fixed discriminant with invariant $h\ne1$. The exceptional class
+cannot cover. This construction uses an increasing number of tests.
+
 ## Projective boxes for every order $r\ge 2$
 
 [Additive energy of lines through shifted integer boxes](boxes/boxes.pdf)

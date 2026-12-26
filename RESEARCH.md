@@ -323,6 +323,38 @@ An independent calculation checked the four orbit-weighted summaries,
 the 45 Fourier and incidence identities and the two examples of minimum
 energy at $p=19$. The finite checks play no part in the proof.
 
+## Signed products of three ordinary lines
+
+The [eighth supplement](singer/) studies a class already covered by
+[DotCSV's omission theorem](https://erdosproblemaday.com/submission/32s2ce).
+[Codex and Davis](https://itsdavis.com/solved-conjectures/results/erdos-1192-quadratic-energy/signed/)
+had obtained a density formula with one underlying type. The questions
+here are the optimal exponential constant with unrelated lines and
+the minimum at one discriminant. The cyclic experiments first found
+full covers with five, six and seven tests at field sizes 16, 32 and 64.
+Their numbers of regular patterns, 30, 62 and 126, suggested a family
+of binary trace equations without the all-equal patterns.
+
+After normalization, differences of membership bits are linear
+functionals of the norm divided by the squared discriminant. At fixed
+form the cross-ratio triples are controlled by a degree-three rational
+function. The initial proof constructed a form by choosing its
+invariant in the base field. Checking whether the form could instead
+be prescribed led to the exception at invariant one and a proof for
+every other form. The explicit thresholds use curves of genera at
+most two and seven. The geometric argument for arbitrary tests separates
+the branch surfaces of the degree-six maps using all four coordinate
+faces. One face alone can have a nontrivial order-three symmetry.
+
+Two AI readers examined the mathematical candidate without a supplied
+verdict and checked the revised fixed-form argument. One traced the
+branch and group arguments and the quantitative point estimate. The
+other tested the mixed identities and descent independently, without
+claiming a complete verification of the geometry and uniform estimate.
+No concrete mathematical objection remained. The [finite checks](singer/run.py)
+include 64 rows for the split torus, 14 for quartic fields and nine
+for the parameter spaces. The general integer problem remains open.
+
 ## Next mathematical step
 
 A proof against arbitrary order-three bases would need an additional reason

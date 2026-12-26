@@ -1,0 +1,90 @@
+\section{The two extremal questions}
+Let $k=\F_q$ and let $A$ be a product of finite extensions of $k$ of
+total dimension four. Write $T$ for the open set of units in
+$\PP(A)$ and $G=T(k)=A^\times/k^\times$, so $|G|=q^3+O(q^2)$.
+Over $\bark$ the four embeddings give coordinates with componentwise
+multiplication. A line is \emph{ordinary} if the four coordinate
+linear forms on it have distinct zeros. All lines used below are
+defined over $k$. For a line $L$ put $B(L)=L(k)\cap G$. A test is
+\[
+             g B(L_1)^{\epsilon_1} B(L_2)^{\epsilon_2}
+                   B(L_3)^{\epsilon_3},
+ \qquad g\in G,\quad \epsilon_i\in\{1,-1\}.
+\]
+Each factor can be chosen independently, with repetitions. A test
+is \emph{mixed} if both signs occur. Otherwise call it positive or
+negative according to the common sign. Two lines have the same type
+if they differ by a translation in $G$. Equivalently, their ordered
+coordinate zeros agree up to a projectivity over $\bark$. Indeed
+the unique projectivity matching three and hence all four zeros
+is Frobenius invariant, and the coordinate rescalings then give a
+rational projective point of $T$.
+
+\begin{theorem}\label{th:sharp}
+There is an absolute $c>0$ such that, uniformly in $A$ and
+$1\le m\le c\log q$, the minimum fraction of $G$ missed in common
+by $m$ tests is
+\[
+         (1+O(q^{-1/8}))\,\rhoo^m,\qquad
+             \rhoo=\frac{265}{720}=\frac{53}{144}.
+\]
+If only mixed tests are used, the minimum is
+$(1+O(q^{-1/8}))\,2^{-m}$.
+\end{theorem}
+The first minimum is attained to this precision by distinct
+translates of a single product of three pairwise different types.
+The mixed answer comes from a rank formula. In characteristic two
+the rank may be smaller than the number of different tests, even
+when no two have the same generic membership condition.
+
+\begin{theorem}\label{th:exact}
+Take $q=2^e\ge256$ and $A=\F_{q^4}$. Consider mixed
+tests of the form $g B(U)B(V)/B(W)$. Among lists with a single
+common projective discriminant form as in \cref{eq:form}, the
+minimum number needed to cover $G$ is exactly $e+1$. For each
+fixed common form, a list covers if and only if its differences
+of trace parameters span $k$ over $\F_2$.
+More precisely, number the embeddings in Frobenius order and
+put $h=d_{03}d_{12}/(d_{02}d_{13})$. Every fixed form with
+$h\ne1$ admits a covering list of length $e+1$. No list with
+$h=1$ covers, of any length.
+\end{theorem}
+
+\paragraphhead{Context}
+Erd\H os \cite[p.~99, (10)]{Erdos} asked whether every order $r\ge2$
+admits an asymptotic basis of the nonnegative integers for which
+the sum of squares of the ordered representation counts through $X$
+is $O_r(X)$. Ruzsa \cite{Ruzsa} settled order two. One approach
+looks for finite coverings of small energy \cite{Transfer}.
+Each ordinary line here has $q+O(1)$ points of $G$ and third energy
+at most $6|B(L)|^3$. Translate the line to contain $1$, write it as
+the span of $1,\theta$ and use that $\theta$ has minimal polynomial
+of degree four. Products of three factors determine the corresponding
+binary cubic up to scalar, which recovers the factors up to order.
+In particular a bounded union of signed translates has energy
+$O(|G|)$ by the Fourier norm triangle inequality.
+
+For signed translates of \emph{one} line, Codex and Davis
+\cite[Theorems 1--2]{Davis} proved the covering orders and a joint
+density formula in all orders, including the projective Singer and
+Bose--Chowla examples. DotCSV \cite[Sections 1--6]{Dot} treated
+unrelated varieties, including all the lines here, proving a lower
+bound $C^{-m}$ with a non-sharp constant and sharp orders for
+covering costs. Thus the obstruction to bounded unions in our model
+was already known. We determine the optimal exponential constant,
+explain the mixed relations and give a covering theorem at a
+specified discriminant. For related omission results in additive
+groups see \cite{Hong}. The estimates here place no restriction on
+integer bases outside the indicated construction.
+
+\paragraphhead{Conventions}
+We work with the geometric target function field $\bark(T)$ unless
+a field of definition is specified. A quadratic character means a
+homomorphism to $\F_2$ of the appropriate absolute Galois group.
+In odd characteristic we use square classes and in characteristic
+two we use the quotient by $\wpas(z)=z^2+z$. We assign bit $1$
+to a swap of two roots. The arithmetic distinction between a
+geometrically trivial character and the zero character will matter.
+All assertions about a generic test can discard sets of bounded
+degree and smaller dimension. The point count in \cref{sec:count}
+controls their contribution uniformly.

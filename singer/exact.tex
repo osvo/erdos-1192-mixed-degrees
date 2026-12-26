@@ -1,0 +1,224 @@
+\section{A sharp number of tests at one discriminant}\label{sec:exact}
+Here $A=\F_{q^4}$, $q=2^e$. Order the four embeddings cyclically
+so that $q$-power Frobenius moves each to the next. We use
+only the orientation $t=x^{-1}$, with translations absorbed into
+the third line as in \cref{eq:quadratic}.
+
+Fix a common $D$ and a reference test labelled $0$. Normalize
+all the quadratics to this same $D$. Put $\lambda_j=\rho_j+\rho_0$
+using \eqref{eq:center}, and $N(t)=\prod_i t_i$ in this section.
+On $D\ne0$ the actual missing bits $m_j$ satisfy
+\begin{equation}\label{eq:bits}
+        m_j(t)+m_0(t)=
+        \tr_{k/\F_2}\left(\lambda_j \frac{N(t)}{D(t)^2}\right).
+\end{equation}
+Here and below $\tr_{k/\F_2}$ denotes the absolute trace. These
+are exact by the field case of \eqref{eq:quadratic} and the
+descent calculation. At $D=0$ every test succeeds because a
+binary quadratic with zero middle coefficient over a perfect
+field of characteristic two has a projective root.
+At $D\ne0$ the ratio on the right is nonzero. Thus a spanning
+list of differences suffices by nondegeneracy of trace.
+
+\begin{lemma}\label[lemma]{lem:levels}
+For $q\ge64$, on every level $N(t)/D(t)^2=\xi\in k^\times$
+both values of the reference bit occur. In fact each value
+occurs $q^2/2+O(q^{3/2})$ times, uniformly in $\xi,D$ and the
+reference test.
+\end{lemma}
+\begin{proof}
+Choose the unique representative of norm one, using bijectivity
+of fourth powers in $k$. Now $D=d=\xi^{-1/2}$. The geometric
+rescaling of opposite edge coefficients in \cref{lem:rank} may
+be made with product one by a common rescaling. On the norm-one
+torus the coordinates $u,v,w$ there give a purely inseparable
+map, since $t_0^2=uvw$. By the calculation with $V+V'=S$ the
+level surface is geometrically irreducible after reduction.
+On it the reference class over $\bark$ is
+$(L+\rho)/d^2$. By \eqref{eq:expand}, adding
+$\wpas(\alpha u/d)$ leaves a simple pole with coefficient
+$\alpha\gamma w/d^2\ne0$. The quadratic extension is therefore
+geometrically nontrivial and remains so under a purely inseparable
+extension. The two Artin--Schreier surfaces obtained with the
+rational representative $A_0C_0/d^2$ and its translate by a
+constant of absolute trace one are both geometrically irreducible
+after reduction. Their degrees are absolutely bounded, from the
+norm, level and quadratic equations. Each has $q^2+O(q^{3/2})$
+rational points by Lang--Weil. Each matching target lifts twice
+and every other one zero times. This proves the asymptotic estimate.
+
+For an explicit range we give a second argument for existence.
+Normalize $d_{02}d_{13}=1$ over $k$ and take opposite coefficients
+equal to $\alpha,1,\alpha^q$ in pair order $01,02,03$. The rational
+translation justifying this normalization is proved in the next
+subsection. It permutes the targets, and rescaling the form merely
+reindexes the levels. In the notation of \cref{lem:rank},
+$u^{q^2+1}=1$, $w=u^{-q}$ and $v^{q+1}=1$. These choices are free
+subject to the displayed relations. Indeed take $t_0^2=uvw$,
+$t_1=u/t_0,t_2=v/t_0,t_3=w/t_0$ and check Frobenius cyclically.
+Set
+\[
+        X=U+U'\in \F_{q^2},\qquad S=v+v^{-1}\in k.
+\]
+The level equation is $X+X^q=d+S$.
+
+Choose $S\ne0,d$ with $\tr_{k/\F_2}(1/S)=1$. It gives two
+distinct choices $v,v^{-1}$ in the norm-one group by the
+quadratic criterion. For $X=X_0+c$ with $X_0+X_0^q=d+S$ fixed
+and $c\in k$, the required $u$ exists exactly when
+\begin{equation}\label{eq:elig}
+    \tr_{k/\F_2} f(c)=1,\qquad
+    f(c)=\frac{\alpha}{X_0+c}+\frac{\alpha^q}{X_0^q+c}.
+\end{equation}
+In fact $u+u^{-1}=X/\alpha$, with $X\ne0$, and this is the
+absolute trace criterion over $\F_{q^2}$ followed by trace
+transitivity.
+
+Write $T_e(z)=\sum_{i=0}^{e-1}z^{2^i}$ even for extension-field
+elements. Since $R^q+R=E_{01}+E_{02}+E_{03}=U+v+W$ by the three
+edge reversals under a cyclic shift, the reference bit is
+\[
+       T_e((L+\rho)/d^2)+(U+v+W)/d .
+\]
+This follows by telescoping $T_e(\wpas(R/d))$. Replacing $v$
+by $v^{-1}$ changes this bit by
+\[
+       T_e(X S/d^2)+S/d
+              =b+\tr_{k/\F_2}(cS/d^2)
+\]
+with a fixed $b\in\F_2$. Indeed the square plus itself of the
+left side is zero since $X+X^q=d+S$.
+It suffices to make this difference one subject to \eqref{eq:elig}.
+
+For $\psi(y)=(-1)^{\tr_{k/\F_2}y}$ the two sums over $c\in k$
+of $\psi(f(c))$ and $\psi(f(c)+cS/d^2)$ have respective absolute
+values at most $2\sqrt q+1$ and $4\sqrt q$. The corresponding
+Artin--Schreier curves have two and three simple geometric poles,
+hence genera one and two by the different formula and
+Riemann--Hurwitz \cite[Chs.~3,5]{Sti}. The poles of $f$ are
+nonrational. At infinity the first curve has two rational points
+and the second has one, giving these bounds by Hasse--Weil.
+The sum of $\psi(cS/d^2)$ is zero. Expanding the two binary
+indicators gives at least $(q-6\sqrt q-1)/4>0$ choices for
+$q\ge64$. For any such $c$ the two values of $v$ give both bits.
+\end{proof}
+
+If the span is proper choose a nonzero $\xi$ orthogonal to it.
+By \cref{lem:levels,eq:bits} there is a common omission. More
+precisely, if the dimension of the span is $j$, the exact number
+of nonzero orthogonal levels is $2^{e-j}-1$, so the total missed is
+\[
+         (2^{e-j}-1)\big(q^2/2+O(q^{3/2})\big).
+\]
+In particular $e+1$ tests are necessary. It remains to show that
+the span can be full at one form.
+
+\subsection{Realizing an affine basis}
+For an ordinary line define the parameter
+$a=P_{03}/P_{02}$ with the minors used in \eqref{eq:center}.
+The other ratio $P_{01}/P_{02}$ equals $1+a$ and $a^q=1+a$.
+Every parameter of trace one from $\F_{q^2}$ to $k$ occurs.
+Indeed $\theta\in\F_{q^4}\setminus\F_{q^2}$ gives the line
+spanned by $1,\theta$. Two such $\theta$ give the same parameter
+exactly when they are related by $\mathrm{PGL}_2(k)$, since the
+cross ratio identifies the four labelled conjugates and the
+unique projectivity descends. Stabilizers are trivial by degree
+four. The number of orbits is $(q^4-q^2)/(q^3-q)=q$, as required.
+
+Let $a,b,c$ parametrize $U,V,Z$, respectively. The third line
+$Z$ is free since trace orthogonality is involutive. Normalize
+$d_{02}d_{13}=1$ by a common scalar over $k$. Then
+\[
+           d_{03}d_{12}=h=abc,\qquad d_{01}d_{23}=h^q.
+\]
+For fixed $h$ the forms may all be made identical by translations.
+In detail, let $r_{ij}$ be the desired coefficient divided by the
+original one. The opposite products of the ratios are one.
+The equations $s_i s_j=r_{ij}$ have a unique solution over
+$\bark$, obtained from $s_0^2=r_{01}r_{02}/r_{12}$ and then
+the three edges at $0$. The opposite products check the other
+edges and give $\prod_i s_i=1$. Uniqueness gives Frobenius
+equivariance. Multiplying $Z$ by this element effects the
+translation without changing its type. Now \eqref{eq:center} reads
+\begin{equation}\label{eq:rhocubic}
+       \rho=\frac{h^q}{1+a}+1+a+h\frac{1+a}{a}
+                  =a+b+c+h .
+\end{equation}
+
+Prescribe any such form with $h\ne1$. Here $h\in\F_{q^2}^\times$
+and $d_{01}d_{23}=h^q$ after normalization by Frobenius symmetry.
+The available $s=a+b+c$ include all parameters for which
+\begin{equation}\label{eq:family}
+             z^3+s z^2+(1+h+h^q+s)z+h=0
+\end{equation}
+has three distinct roots with $z^q=z+1$. Conversely every such
+triple has these coefficients by expanding
+$(1+a)(1+b)(1+c)=h^q$. We claim that these $s$ affinely span the
+trace-one coset over $\F_2$. Fix $\omega^q=\omega+1$ and change
+coordinates to $z-\omega,s-\omega$. In these coordinates the
+degree-three rational map
+\[
+             s=z+1+\frac h z+\frac {h^q}{z+1}
+\]
+is defined over $k$, since conjugating the coefficients and
+replacing $z$ by $z+1$ adds $1$ to $s$. Its three poles are
+simple. Writing $B=\sqrt h$, its derivative is
+$(1+B/z+B^q/(z+1))^2$. Its critical points solve
+$z^2+(1+B+B^q)z+B=0$. At such a point the quadratic term
+$h/z^3+h^q/(z+1)^3$ vanishes only if
+$h=z^3$ and $h^q=(z+1)^3$. Indeed if the two ratios agree,
+the derivative equation forces their common value to be $1$.
+If the critical equation has a double root, $h=z^4$ instead,
+which rules this out since $z\ne0,1$. If both distinct critical
+points $z,z'$ had vanishing quadratic term, one would have
+$z'=\zeta z$, $z'+1=\zeta^2(z+1)$ after choosing a primitive
+cube root $\zeta$. The two multipliers must differ by subtraction.
+These equations give $z=\zeta$ and $h=1$, excluded.
+Thus some critical point has index two and gives a transposition
+in the geometric group. This transitive group is $S_3$.
+
+The ordered-distinct-root curve over $s-\omega$ is therefore
+geometrically irreducible. Above infinity the Galois closure
+is unramified since the three branches at the simple poles
+are distinct over $\bark$. Consequently the function
+$\eta(s-\omega)$ has simple poles on this curve for each
+$\eta\in k^\times$. Adjoining a solution of
+$Y^2+Y=\eta(s-\omega)+\delta$ gives a geometrically irreducible
+curve for every constant $\delta\in k$.
+
+Here an explicit field-size bound follows from the genus.
+The smooth projective ordered-root curve has genus at most one.
+Indeed after division by the known root and clearing the
+diagonal, the residual equation for two distinct roots is the
+off-diagonal component of $s(z)=s(z')$ in $\PP^1\times\PP^1$,
+of bidegree $(2,2)$. It is irreducible by the $S_3$ action on
+ordered pairs and determines the third root. Its arithmetic
+genus is one by adjunction. The Artin--Schreier double cover
+has six simple geometric poles above infinity, so its smooth
+model has genus at most seven by Riemann--Hurwitz \cite{Sti}.
+There are at most two finite branch values, each with at most
+three points above it on the degree-six Galois cover, hence at
+most twelve points to discard on the double cover in addition
+to the six poles. Hasse--Weil gives at least $q+1-14\sqrt q>18$
+rational points for $q\ge256$. Taking $\delta$ of either absolute
+trace proves that every nonzero binary linear functional on
+$s-\omega$ takes both values on the split parameters. This is
+exactly the affine span claim.
+
+Choose an affine basis of $e+1$ of these parameters. The
+corresponding triples with the common form have spanning
+differences by \eqref{eq:rhocubic}.
+
+Finally, if $h=1$, the rational function for $s$ is invariant
+under $z\mapsto 1/(z+1)$, of order three. A fiber with three
+distinct roots is one orbit. If $z^q=z+1$, then $1/(z+1)$
+satisfies the same trace-one condition only when
+$1/z=z/(z+1)$, so $z^2+z+1=0$ and the orbit is a singleton.
+The only repeated-root fibers have such a fixed point with
+multiplicity three, by the critical equation and the vanishing
+quadratic term there. These points have trace one exactly when
+$e$ is odd. For even $e$ no triple of the given kind has $h=1$.
+For odd $e$ there are only the two constant triples and the
+difference span has dimension at most one. This proves
+\cref{th:exact}. The list length grows with $q$, so the argument
+does not yield a bounded-energy basis for the integer question.

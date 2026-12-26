@@ -1,0 +1,96 @@
+\section{The density estimate}\label{sec:count}
+We record the uniform point-counting fact used here. Mark the
+geometric preimages in the ordered lists of the preceding sections,
+using the full six sheets in every same-sign test, and the roots
+of \eqref{eq:quadratic} for mixed tests. Every property used below
+is invariant under relabelling of the sheets with their intrinsic
+block structure. Over a dense open the covers are finite \'etale.
+One can remove the coordinate faces, branch divisors and the mixed
+exceptions described above. Rational affine charts for the source
+lines may be used after removing also the images of their points
+at infinity, which have bounded degree. Use an affine chart for
+the target. All exclusions together cost $O(mq^2)$ rational targets
+by the degree bound \cite{LR}. We use preimages on the original
+lines with rational bases, so all maps are defined over $k$.
+
+Let $\Gamma$ be the geometric group on the marked lists, and
+$\tau\Gamma$ the coset of lifts of $q$-power Frobenius on constants.
+The fraction of rational targets with any specified
+conjugation-invariant condition on the action is its proportion
+in this coset up to $O(K^m q^{-1/2})$, for an absolute $K$ and
+$m\le c\log q$ with $c$ small enough. Here are details of the
+uniformity, following the method in \cite{Davis,Dot}.
+The closure of a geometric generic marking is an irreducible
+threefold of degree at most $J^m$ for an absolute $J$.
+It is a component of a system of $O(m)$ bounded-degree incidence
+equations by generic finiteness, so this follows from B\'ezout.
+Over the open it is a connected component of the scheme of
+orderings of the distinct sheets and has exactly $|\Gamma|$
+geometric points per fiber. Indeed the generic orbit has that
+size, and a finite \'etale cover of a normal integral base is
+a disjoint union of its irreducible components.
+
+For each permutation tuple $\pi\in\tau\Gamma$ and every cycle
+of length $l$, change the coordinates of the marks in cycle order
+by the invertible transformation
+\[
+        x_i=\sum_{j=1}^l b_j^{q^i} y_j,\qquad 0\le i<l ,
+\]
+where $(b_j)$ is a $k$-basis of $\F_{q^l}$. Apply this separately
+to each scalar coordinate. A lift inducing $\pi$ fixes the
+new generic coordinates, so the transformed component is defined
+over $k$ by Galois descent. At rational points the ordered marks
+are permuted by $\pi$ under Frobenius. Conversely this action
+on a marking above a rational target gives a rational point of
+the twist. Effective Lang--Weil \cite[Theorem 7.1]{CM},
+\cite[Theorem 4.6]{GJVZ} gives
+\[
+          q^3+O(J^{2m}q^{5/2}+J^{13m/3}q^2+mJ^m q^2)
+\]
+points over the open, using $q>8J^{2m}$. The last term bounds the
+proper sections removed, by \cite[Theorem 2.1]{LR}.
+Each ordering in the component above a rational target determines
+exactly one permutation tuple in the coset. In detail, Frobenius
+takes the chosen component to its relabelling by $\tau$, and
+the stabilizer of that component among relabellings is the
+geometric group. The components on the open are disjoint.
+Summing over the allowed tuples and dividing by $|\Gamma|$
+gives the stated estimate, with no factorial loss beyond the
+exponential degree bound.
+
+Under the uniform measure on this coset the projection
+\eqref{eq:product} is uniform. All mixed conditions fail with
+probability $2^{-h}$ by \cref{lem:rank}. Each three-type test
+fails with probability $\rhoo$, the proportion of permutations
+of six letters with no fixed point. A pure class fails with
+probability $5/6$. A remaining class fails whenever its cubic
+permutation is a three-cycle, of probability $1/3$. For a
+single class use the three-cycle, or use a transposition with
+a flip on its unique fixed block. Conditional on the base action
+the latter bit is fair, independently in all such classes by
+\cref{lem:flips}. The probability used for a single class is
+therefore $1/3+(1/2)(1/2)=7/12$. This proves the lower estimate
+\begin{equation}\label{eq:lower}
+   \frac{|\{\text{common omissions}\}|}{|G|}
+       \ \ge\ \rhoo^d 2^{-h}
+               (5/6)^{b_0}(7/12)^{b_1}(1/3)^{b_2}
+                      -O(K^m q^{-1/2}).
+\end{equation}
+When $b_1=b_2=0$ the estimate is an equality up to the given
+error. Each remaining class uses at least two tests, and
+$1/3>\rhoo^2$. The product in \eqref{eq:lower} is at least
+$\rhoo^m$. With only mixed tests it is $2^{-h}\ge2^{-m}$.
+
+To attain the two bounds, three distinct types are available for
+large $q$. Indeed lines spanned by $1,\theta$ with the four values
+of $\theta$ distinct give $q^4-O(q^3)$ choices of $\theta$, and any
+one type accounts for at most $|\mathrm{PGL}_2(k)|$ such choices.
+Distinct translates of a three-type product have distinct branch
+surfaces by \cref{lem:branch}. For mixed tests take translates of
+one fixed product with a fixed orientation. The stabilizer of
+its projective form in characteristic two is trivial because all
+six edges occur. In odd characteristic the incident coefficients
+recover the alternating array up to a common scalar, again giving
+a trivial stabilizer. Thus we may take $h=m$. Choosing $c$ small
+enough that $K^m q^{-1/2}\rhoo^{-m}=O(q^{-1/8})$ proves
+\cref{th:sharp}.

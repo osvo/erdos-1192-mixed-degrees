@@ -1,0 +1,179 @@
+\section{Repeated types and the joint group}\label{sec:cubic}
+After absorbing translations, write a same-sign test with a
+repetition as $B(U)^2 B(V)$, or its inverse. Here the square denotes
+a product set. Write $t$ for the target after undoing translation
+and inversion. Products on the two copies of $U$ form, geometrically,
+a plane with equation $\sum c_j y_j=0$. This follows by evaluation
+of binary quadratics at four distinct points. Any three evaluations
+are independent, so every $c_j$ is nonzero. The parameter $z$ on
+$V$, with coordinate forms $l_j$, must satisfy
+\begin{equation}\label{eq:cubic}
+            P_t(z)=\sum_j c_j t_j \prod_{i\ne j} l_i(z)=0 .
+\end{equation}
+The cubics here form a basis by evaluation at the four zeros.
+Hence this is a generic binary cubic and its geometric group on
+the three roots is $S_3$. Each root specifies a block of two
+ordered preimages. A root over $k$ is necessary for membership.
+If all three types agree, membership on the separable open
+is equivalent to all three roots being rational, by factorization
+on the common line. All root maps and block structures descend
+over $k$, by their description without split coordinates.
+
+For exactly two equal types the geometric group on the six
+preimages is the full wreath product $C_2^3\rtimes S_3$.
+Indeed the face calculation with $a,a,b$ gives a swap on the
+pair where the slot of type $b$ vanishes, independent of the
+other two pairs because $M_a\ne M_b$. This is a single flip in
+one block. Conjugating by the action on roots gives all three
+flips. In particular the single-test missed fraction tends
+to $1/3+1/4+1/48=29/48$, from the block permutations with zero,
+one and three fixed blocks respectively.
+
+\begin{lemma}\label[lemma]{lem:sign}
+Identify cubic maps \eqref{eq:cubic} related by a fixed projectivity
+of the root line and a scalar on the binary cubic, over $\bark$.
+The projectivity descends over $k$. The sign characters for the
+remaining cubic maps and for the distinct three-type products of
+\cref{lem:branch} are geometrically independent of one another
+and of the space of mixed characters.
+\end{lemma}
+\begin{proof}
+The sign divisor of a cubic is supported in the torus on the
+repeated-root surface. It avoids all four vertices before inversion
+since each basis cubic has three distinct roots. In odd characteristic
+it is the reduced irreducible quartic discriminant. Indeed the
+repeated-root forms are parametrized by a squared factor and
+another factor. At a polynomial with just one double root the
+discriminant has a simple zero, as one sees at $X^2Y$ by varying
+the $Y^3$ coefficient. Its tangent plane consists of variations
+vanishing at the double root, by differentiation of the
+parametrization. The dual curve is therefore the twisted cubic of
+evaluations. It recovers the root coordinate up to projectivity,
+including in characteristic three.
+
+In characteristic two write the binary cubic coefficients in
+decreasing order as $A,B,C,D$, local to this proof. The sign
+character is represented by
+\[
+        J=AD+BC,\qquad
+        H/J^2,\qquad H=AC^3+B^3D+A^2D^2 .
+\]
+For a monic cubic with roots $x,y,z$ the two cyclic expressions
+$x^2y+y^2z+z^2x$ and $xy^2+yz^2+zx^2$ have sum $J$ and
+product $H$. This proves the assertion by homogenization.
+The reduced divisor $J=0$ is a smooth quadric. On $A=1$ write
+$B=b,C=c,D=bc$. The differential of $H$ restricted to the
+quadric is $(c+b^2)^2\,dc$. In particular it is nonzero
+generically and its zero locus there is the triple-root curve.
+The global differential on this quadric is interpreted in local
+frames of the square of the line bundle of $J$. Changing frames
+multiplies it by a square, so the same zero locus is obtained
+on the opposite chart $D=1$ by exchanging $X,Y$ (the numerators
+then differ by a square or agree). These charts omit only finitely
+many points of the quadric. Hence its divisorial zero locus recovers
+the twisted cubic of triple roots.
+
+We check the possible coincidences of quadrics. Fix the orientation
+and set $p_{ij}=[ij]_V[lh]_V$ for complementary pairs.
+In \eqref{eq:cubic} the diagonal coefficient $\delta_i$ of $J$
+is $c_i^2$ times the product of the three brackets avoiding $i$.
+The cross coefficient $\gamma_{ij}$ is
+$c_i c_j[ij]_V[lh]_V^2$. Both formulas follow by factoring
+$l_l l_h$ out of the two corresponding basis terms and taking
+the product of the three pairwise brackets. They also apply
+after rescaling the coordinates by a translation. Thus
+\[
+               \frac{\gamma_{ij}^2}{\delta_i\delta_j}
+                      =\frac{p_{ij}^2}{p_{il}p_{ih}} .
+\]
+Normalize $p_{02}=1$, $p_{03}=a$, $p_{01}=1+a$ by the
+Pl\"ucker relation. The displayed ratio for $02$ determines
+$a(1+a)$, so at most two types occur. For a fixed type,
+align the coordinate zeros. The diagonal coefficients then
+determine the four multipliers up to common scalar, since
+squaring is injective. There are at most two inequivalent maps
+on a common quadric.
+
+If the two sign classes cancelled at that quadric, after
+normalizing the same $J$ the sum of the two numerators would
+be square on $J=0$. This is necessary by the leading coefficient
+of an Artin--Schreier double pole. Their restricted differentials
+would agree, giving the same triple-root curve. A projectivity
+of the space of cubics preserving this curve comes from a
+projectivity of the parameter line, since the complete cubic
+embedding spans the space and an automorphism fixing the curve
+pointwise is the identity. This contradicts inequivalence.
+The same projective uniqueness applies to the dual curve used in
+odd characteristic. In both cases the projectivity of the root
+line descends by uniqueness under Frobenius.
+
+For clarity, an equation of degree $j$ avoiding all coordinate
+vertices in $\PP^3$ has reciprocal closure of degree $3j$,
+obtained by multiplying the inverted equation by
+$(t_0t_1t_2t_3)^j$. It vanishes at every vertex, and on a
+coordinate face restricts to a nonzero monomial. Thus cubic
+divisors of opposite orientations do not coincide. The divisors
+of \cref{lem:branch} also avoid the vertices before inversion,
+with different degrees from those of a cubic in the same
+orientation. Mixed divisors vanish at all vertices but their
+face equations are not monomials, in either orientation.
+This separates every remaining comparison. Ramification at one
+divisor cannot cancel against characters unramified there.
+Together with \cref{lem:branch} and the double-pole checks this
+proves the claim.
+\end{proof}
+
+\subsection{Independence needed for the lower bound}
+Keep one six-sheeted product for each different three-type test
+up to permutations and the translations absorbed above. Equal
+branch surfaces give identical tests by \cref{lem:branch}.
+Keep one cubic root list per identification in \cref{lem:sign}.
+Let the resulting numbers be $d$ and $b$, and let $h$ be the
+geometric rank of the mixed characters. The geometric group on
+these lists and on the mixed bits is
+\begin{equation}\label{eq:product}
+                    S_6^d\times S_3^b\times \F_2^h .
+\end{equation}
+Indeed the projections are onto, and all their abelian signs
+together are onto by \cref{lem:rank,lem:sign}. Adjoin the symmetric
+factors successively, starting with the elementary abelian part.
+A proper subdirect product with the next factor would identify
+a nontrivial quotient of that factor with one of the preceding
+product. This follows by taking the subgroups paired with the
+identity on the other side. Every nontrivial quotient of $S_3$
+or $S_6$ maps onto its sign, contrary to joint sign independence.
+The arithmetic group has the same projection since all mixed
+relations already hold over $k$.
+
+Group all repeated-type tests by their common cubic root list.
+A class consisting of tests with all three types equal will be
+called pure. Among the others keep the six-sheeted action as well
+when there is exactly one test in the class, of type $U,U,V$ with
+$U,V$ different. Call these classes single. For the other classes
+we shall use just the necessary condition of a rational cubic root.
+Write $b_0,b_1,b_2$ for the numbers of pure, single and remaining
+classes, respectively.
+
+\begin{lemma}\label[lemma]{lem:flips}
+The geometric kernel over \eqref{eq:product} contains independent
+even flips on the three blocks in each single class.
+\end{lemma}
+\begin{proof}
+For a chosen single class adjoin its full wreath action to
+\eqref{eq:product}. The kernel projects to a permutation-invariant
+subspace of $\F_2^3$. If it does not contain the even plane,
+it is contained in the constant vectors. Indeed a nonconstant
+vector gives a pair flip by adding one of its permutations.
+In that case the quotient of the wreath group by the constant
+vectors would be a quotient of \eqref{eq:product}, with action on
+the three blocks equal to the specified $S_3$ projection. But
+all other factors commute with this $S_3$ and would have to
+map to invariant vectors of the even plane, which has none
+except zero. The one $S_3$ cannot map onto the resulting group
+of order $24$. This proves surjectivity onto at least the even
+plane in each projection of the joint kernel. To isolate a
+coordinate, add a kernel vector to its conjugate by a lift of
+a permutation acting on just those blocks in \eqref{eq:product}.
+A suitable choice gives a nonzero even flip there and zero in
+the other coordinates. Conjugation supplies the full plane.
+\end{proof}

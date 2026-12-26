@@ -1,0 +1,67 @@
+\section{Reproducible finite checks}
+The proofs above are independent of the following computations.
+The directory \texttt{singer} contains the scripts and three tables.
+The command \texttt{python3 run.py} compiles the C++17 programs,
+repeats the enumerations and checks every output row.
+
+\paragraphhead{Products on the split torus}
+In $(k^\times)^3$ use the lines
+$L_a(s)=(s-a,s,s-1)$, omitting coordinates equal to zero.
+The first three rows of each group in \texttt{split.csv} use
+positive products with types $(2,2,2),(2,2,3),(2,3,4)$,
+respectively. The fourth uses $(2,3,4)$ with the last factor
+inverted. In binary extensions the integers are polynomial
+bit strings. For the three-type positive product we give the
+number of common omissions from one, two and three translates.
+The two additional tests add $(1,2,3)$ and $(3,1,5)$ to the
+exponent coordinates of the target before checking membership.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$q$ & $|G|$ & One & Two & Three\\
+\midrule
+251 & 15\,625\,000 & 5\,850\,342 & 2\,191\,600 & 819\,939\\
+256 & 16\,581\,375 & 6\,206\,350 & 2\,322\,586 & 869\,575\\
+257 & 16\,777\,216 & 6\,281\,468 & 2\,351\,300 & 880\,799\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final row gives fractions approximately $0.3744,0.1401,0.0525$.
+The corresponding limits are $\rhoo,\rhoo^2,\rhoo^3$.
+
+\paragraphhead{Common forms over the quartic field}
+For each $q$, \texttt{quartic.cpp} groups the unordered triples
+by $h$, chooses a class of maximum difference rank and constructs
+the translations from the six edge ratios. It then enumerates
+the actual products and compares all nonsingular membership
+differences to \eqref{eq:bits}. The column headed $m-1$ removes
+the last test. The pattern count excludes $D=0$.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$q$ & $|G|$ & $m$ & Patterns & Missed by $m$ & Missed by $m-1$\\
+\midrule
+16 & 4\,369 & 5 & 30 & 0 & 79\\
+32 & 33\,825 & 6 & 62 & 0 & 406\\
+64 & 266\,305 & 7 & 126 & 0 & 1\,400\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are selected classes below the uniform bound of
+\cref{th:exact}. A separate enumeration of binary affine spans
+in $\F_{q^2}$ gives $8,412,3990$ full-rank parameters $h\ne0,1$
+for $q=16,32,64$, respectively. At $q=128,256,512,1024$ all
+$q^2-2$ such parameters have full rank. That computation tests
+the parameter space, without enumerating group targets.
+
+Independent checks include all $364$ triples of distinct types
+over $\F_{16}$ in the six-line recovery calculation, $4096$
+ordered cubic root triples and two implementations of the
+cancellation identity. The exceptional face stabilizers occur
+in the check over $\F_{16}$.
+
+\paragraphhead{Provenance}
+OpenAI Codex (GPT-6) developed the arguments, wrote the note
+and the code, and ran the computations. Separate AI agents
+examined the proofs and contributed independent checks.
+No human referee report or proof-assistant verification is claimed.

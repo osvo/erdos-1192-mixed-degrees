@@ -1,0 +1,173 @@
+\section{The quadratic characters of mixed products}\label{sec:mixed}
+
+\subsection{A binary quadratic from three lines}
+Write the target as $x$. For a test $g B(U)B(V)/B(W)$ put $t=x^{-1}$
+and $Z=g W^\perp$ with orthogonality under the trace pairing of $A$.
+Indeed $gtuv\in W$ is equivalent to $\Tr_{A/k}(tuvz)=0$ for all
+$z\in Z$. Inverting a test and target uses the other orientation
+$t=x$. The complementary minors formula shows that $Z$ is ordinary.
+Choose rational bases, writing $u_i,v_i,z_i$ for the four coordinate
+linear forms on the respective two-dimensional spaces, indexed by
+$i=0,1,2,3$. Denote the determinant of two rows by $[ij]_U$ and
+likewise for $V,Z$. In split coordinates the trilinear form is
+$\sum_i t_i u_i v_i z_i$.
+
+Fixing the variable on $U$ and taking a determinant in $V,Z$ gives
+the binary quadratic
+\begin{equation}\label{eq:quadratic}
+ Q=\sum_{i<j} [ij]_V[ij]_Z t_i t_j\,u_i u_j
+      = A_0 X^2+B_0 XY+C_0 Y^2.
+\end{equation}
+A rational projective root gives a rational kernel vector in $V$
+and conversely a solution gives such a root. In the field case every
+nonzero vector is a unit, so this is exact, including the identically
+zero quadratic. For general $A$ one must exclude boundary roots and
+kernels. For each of the four fixed zeros of an input coordinate the
+condition that it be a root is a nonzero quadratic in $t$, by the
+three terms avoiding that coordinate. Interchange $U,V$ to check
+the other input. Thus on a fixed dense open with bounded-degree
+complement, membership is equivalent to splitting of a separable
+binary quadratic over $k$. Write its character as $\chi$.
+Define
+\begin{equation}\label{eq:form}
+       d_{ij}=[ij]_U[ij]_V[ij]_Z,\qquad
+       D(t)=\sum_{i<j} d_{ij}t_it_j .
+\end{equation}
+In characteristic two $B_0=D$ and this quadratic form, up to a
+common nonzero scalar, is our projective discriminant form.
+In comparing orientations use
+$(\prod_i t_i)D(t^{-1})$ to write both in the same coordinates.
+All these forms descend to $k$ in rational coordinates when the
+characteristic is two.
+
+\subsection{Odd characteristic}
+The square class is that of $B_0^2-4A_0C_0$, a homogeneous quartic
+$H$. The coefficient of $t_i^2t_j^2$ is $d_{ij}^2$, and that of
+$t_i^2t_jt_l$ for distinct indices is $2d_{ij}d_{il}$, with $i$
+written first in both determinants. This follows by retaining the
+two terms divisible by $u_i$ in \eqref{eq:quadratic}.
+On a coordinate face this is a nonsingular conic in the three
+remaining pair products. In variables
+$d_{ij}t_it_j,d_{il}t_it_l,d_{jl}t_jt_l$, its matrix has diagonal
+$1$ and off-diagonal entries $1,-1,1$ in some order, of determinant
+$-4$. The pair products give a projective torus isomorphism there.
+No coordinate divides the restriction, so the face quartic and hence
+$H$ are geometrically irreducible. Indeed a homogeneous factor of
+positive degree would restrict to one of positive degree or vanish
+identically. Inversion gives the quartic $(\prod t_i)^2H(t^{-1})$,
+again irreducible by restriction to the torus.
+
+These two orientations cannot give proportional quartics. At a
+fixed index $i$ multiply the three coefficients of $t_i^2t_jt_l$
+and divide by the product of the three coefficients of $t_i^2t_j^2$.
+The result is $8$ for the displayed orientation. Inversion replaces
+the three edges incident to $i$ by a triangle. Each edge is now used
+once in each direction, giving $-8$. Within an orientation,
+proportional quartics have proportional alternating arrays $d_{ij}$
+by the incident-edge products and the squares. The multiplier of
+the arrays is rational over $k$, since the arrays transform by the
+same permutation of ordered indices under Frobenius. Thus the two
+quartics differ by a square over $k$, up to the square from choosing
+projective representatives. The mixed characters in odd characteristic
+are independent after keeping one per quartic, by orders of vanishing.
+
+\subsection{A cancellation identity in characteristic two}
+Here $\chi$ is represented by $A_0C_0/D^2$. Put
+$E_{ij}=d_{ij}t_i t_j=E_{ji}$. Write $u_i=a_i X+b_iY$, and use
+the orientation $i<j$ in
+\[
+       R=\sum_{i<j} E_{ij}\,\frac{a_i b_j}{[ij]_U},
+       \qquad N=A_0C_0+R^2+RD .
+\]
+Over the split field the same character is represented by $N/D^2$.
+For a pair $ij$ write $P_{ij}=[ij]_U[lh]_U$ where $l,h$ are its
+complement. Direct expansion gives
+\begin{align}
+ N={}&E_{01}(E_{12}+E_{13})+(E_{02}+E_{12})E_{23}
+             +\rho\, t_0t_1t_2t_3 ,                         \label{eq:corner}\\
+ \rho={}&d_{01}d_{23}\frac{P_{02}}{P_{01}}
+       +d_{02}d_{13}\frac{P_{01}}{P_{02}}
+       +d_{03}d_{12}\frac{P_{01}}{P_{03}}.                  \label{eq:center}
+\end{align}
+To verify this, scale the rows to $(1,b_i)$ on a dense chart.
+The coefficient of $E_{ij}^2$ vanishes. For two incident edges
+it is one if the common index is the middle of the three, zero
+otherwise. For disjoint edges $ij,lh$ with the chosen orientations it is
+$(b_i+b_l)(b_j+b_h)/((b_i+b_j)(b_l+b_h))$. These identities of
+rational functions extend to all ordinary rows.
+
+Individual changes by $R/D$ need not be defined over $k$. However,
+two tests in one orientation with the same form can be normalized
+to have identical $d_{ij}$ by scaling their binary quadratics over
+$k$. On reversing an edge the associated ratio in $R$ changes by
+one. Hence $(R+R')/D$ descends to $k$, since Frobenius reverses the
+same edges for both tests. Consequently their character sum is
+represented \emph{over $k$} by
+\begin{equation}\label{eq:tracechange}
+                 (\rho+\rho')\frac{\prod t_i}{D^2}.
+\end{equation}
+In particular $\rho+\rho'\in k$. For a sum of an even number of
+tests in each orientation at the same form, add these differences.
+Inversion leaves the displayed quotient unchanged when the forms
+are matched as above.
+
+\begin{lemma}\label[lemma]{lem:rank}
+A sum of mixed characters in characteristic two vanishes
+geometrically exactly under the following conditions at each common
+form. There are evenly many tests of each orientation and their
+combined coefficient in \eqref{eq:tracechange} is zero. Every such
+relation also holds arithmetically. In either characteristic the
+assignment of bit one to every mixed test respects every relation.
+\end{lemma}
+\begin{proof}
+The quadratic $D$ is geometrically irreducible. A factorization
+would split the four variables between two linear forms because
+the diagonal is zero. All six edge coefficients are nonzero.
+Thus different forms can be examined one at a time at their generic
+divisors. We give the local argument over $\bark$.
+
+By coordinate scalings normalize the three pairs of opposite edge
+coefficients to $\alpha,\beta,\gamma$ respectively, each nonzero.
+For example the three ratios of opposite pair products can be
+prescribed by extracting roots over $\bark$. Set $\prod t_i=1$
+and use $u=t_0t_1,v=t_0t_2,w=t_0t_3$. Passing to this torus
+amounts to a purely inseparable change of function fields. In these
+coordinates set
+\[
+ U=\alpha u,\ U'=\alpha/u,\quad V=\beta v,\ V'=\beta/v,\quad
+ W=\gamma w,\ W'=\gamma/w.
+\]
+The letters in this calculation denote functions. The form becomes
+$D=U+U'+V+V'+W+W'$ and the two corner expressions in
+\eqref{eq:corner} become
+\[
+ L=(U+U')W'+UV'+U'V,\qquad
+ L'=(U+U')W+U'V+UV'.
+\]
+Indeed inversion interchanges primed and unprimed terms. The
+pullbacks for the other forms have distinct supports because
+the change is purely inseparable.
+
+On $D=d$, for any $d\in\bark$, we have
+$V+V'=S=d+U+U'+W+W'$. This surface is integral. The quadratic
+for $V$ has Artin--Schreier class $\beta^2/S^2\equiv\beta/S$
+over $\bark(u,w)$, with a simple pole, since $S$ has simple
+zeros in $u$ over $\overline{\bark(w)}$. It is generically smooth
+and the equation has order one there. Use the expansion at $u=\infty$
+with $V$ small, obtained by solving $V(S+V)=\beta^2$ recursively.
+Then
+\begin{equation}\label{eq:expand}
+ L=\alpha^2 u^2+\alpha(d+\gamma w)u+O(1),\qquad
+ L'=L+(U+U')(W+W').
+\end{equation}
+At $d=0$ each of $L,L',L+L'$ has a nonzero coefficient of $u$,
+even after addition of a constant. Thus it is not a square in the
+surface function field. If either orientation count is odd, the
+coefficient of the double pole modulo $D$ is therefore nonsquare,
+impossible for $\wpas(z)$ plus a regular function. If both are even
+and the combined coefficient is nonzero, the class reduces to a
+nonzero constant over $D$, a simple pole. This too is impossible.
+The converse over $k$ follows from the explicit descent in
+\eqref{eq:tracechange}. The odd-characteristic assertion follows
+from the quartic calculation.
+\end{proof}

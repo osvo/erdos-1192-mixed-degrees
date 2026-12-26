@@ -1,0 +1,74 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,
+  pdftitle={Sharp simultaneous gaps for signed products of three projective lines},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Signed products of three projective lines}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\bark}{\overline{k}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\wpas}{\wp}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\bp}{\boldsymbol}
+\newcommand{\rhoo}{\rho_\ast}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192\quad / \quad SUPPLEMENT}\\[10pt]
+{\LARGE\bfseries\color{ink}Sharp simultaneous gaps for signed products\\[3pt] of three projective lines}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 26 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+In the group of units of a four-dimensional finite \'etale algebra
+over $\F_q$, modulo scalars, consider translates of signed products of
+three projective lines with distinct coordinate zeros. The three lines
+can be unrelated. In every characteristic the minimum fraction missed
+by $m$ such tests is
+$(1+o(1))(53/144)^m$ uniformly up to a small multiple of $\log q$.
+The constant is the derangement proportion of $S_6$. For products
+with both signs the corresponding constant is $1/2$, and we describe
+all relations between the quadratic tests. In the cyclic quartic
+model in characteristic two, a common discriminant can support a
+complete cover by $1+\log_2 q$ tests. This is optimal for that class.
+The argument separates branch surfaces at coordinate planes and
+treats the wild quadratic relations by explicit trace identities.
+The unrestricted integer basis problem remains open.
+\end{abstract}
+\input{scope}
+\input{mixed}
+\input{positive}
+\input{cubic}
+\input{count}
+\input{exact}
+\input{checks}
+\input{references}
+\end{document}

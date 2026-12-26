@@ -1,0 +1,215 @@
+\section{Three distinct types with the same sign}\label{sec:six}
+Over $\bark$ write the multiplication map as
+\[
+ f:(\PP^1)^3\longrightarrow\PP^3,\qquad
+          (s_1,s_2,s_3)\longmapsto
+          \left[g_j\prod_{i=1}^3 l_{ij}(s_i)\right]_{j=0}^3 .
+\]
+The $l_{ij}$ are the coordinate forms of the lines.
+Three inputs cannot kill all four coordinates. Pullback of a
+hyperplane has class $(1,1,1)$, which is ample, so $f$ is finite
+of degree six. At each coordinate vertex the six assignments of
+the three vanishing coordinates to the inputs give distinct
+unramified points. In particular the map is separable.
+Negative products use the reciprocal target.
+
+\subsection{The calculation at a face}
+Use the face $x_0=0$ and normalize the coordinate forms in each
+slot on its affine chart to
+\[
+                 (s-a,s,s-1,1),\qquad a\ne0,1.
+\]
+The three parameters are denoted by $a,b,c$ and the absorbed
+coordinate multipliers by $g_j$. On the part of this face with
+$x_1x_2x_3\ne0$ use $y_j=x_jg_3/(x_3g_j)$ for $j=1,2$.
+If the first slot vanishes at $a$ the remaining parameters $v,w$
+satisfy
+\[
+      (y_1,y_2)=P_a\cdot(vw,(v-1)(w-1)),\qquad P_a=(a,a-1),
+\]
+where the dot denotes componentwise product. Thus the remaining
+two parameters are the two roots of a quadratic. Its branch curve
+$M_a$ is the translate by $P_a$ of the conic
+$(y_1-y_2+1)^2-4y_1=0$ in odd characteristic and of the line
+$y_1+y_2+1=0$ in characteristic two. For distinct $a$ these
+are distinct, since the diagonal stabilizer of the conic or line
+is trivial by its coefficients. Their quadratic characters are
+independent. In characteristic two the representative on the
+untranslated face is $y_1/(y_1+y_2+1)^2$, with nonsquare leading
+coefficient at the pole. In odd characteristic use the simple
+zero along the conic.
+
+At the geometric generic point of the face the six preimages are
+unramified and split into three pairs, one per vanishing slot.
+The above permutations occur in the geometric group over the
+three-dimensional target. Indeed with $x_0$ a uniformizer, all
+simple preimages lift uniquely over series with the respective
+residue fields by the formal implicit function theorem. Residue
+automorphisms act on the lifted lists by the same permutations.
+
+\begin{lemma}\label[lemma]{lem:six}
+For three different types the geometric group is $S_6$.
+\end{lemma}
+\begin{proof}
+It is transitive by irreducibility of the source, and contains
+three disjoint individual transpositions by the face calculation.
+Draw edges for all transpositions in the group. The connected
+components have equal, even size since the three disjoint edges
+cover the vertices. A connected graph gives the full symmetric
+group. In the remaining case the three pairs form a block system.
+The permutation interchanging the two members of every block
+commutes with the group, giving a nonidentity automorphism of
+the degree-six function field over the target. Here we use the
+identification of a field automorphism with an equivariant
+permutation of its embeddings. By finiteness and normality this
+extends to an automorphism of $(\PP^1)^3$ over $\PP^3$.
+Such an automorphism permutes the factors and acts by projectivities
+on them. Indeed the three nef extremal rays give the three projections
+by their primitive complete linear systems. Preserving each coordinate
+hyperplane pullback thus matches the four labelled zeros of a slot
+with those of its image. Distinct types force the factor permutation
+to be trivial, and fixing the four zeros forces the identity.
+\end{proof}
+
+\subsection{The branch surface and its rigidity}
+We give the details in small characteristic as a single same-sign
+test need not have the monodromy of a product from one line.
+
+\begin{lemma}\label[lemma]{lem:branch}
+With three different types the branch surface $B$ of $f$ is
+geometrically irreducible of degree $12$ in odd characteristic
+and $6$ in characteristic two. The sign of the six sheets is
+ramified at $B$. Among positive products, $B$ determines the three
+types with repetition and the overall translation after representatives
+of the types are fixed. A reciprocal surface is distinguished from
+a positive one.
+\end{lemma}
+\begin{proof}
+On the torus, take the tangent direction of a slot in logarithmic
+coordinates, meaning the ratios of differentials to coordinates.
+For our chart this gives the conic parametrized by
+\[
+           [s(s-1):(s-a)(s-1):(s-a)s].
+\]
+These are smooth conics through the three coordinate vertices
+and $[1:1:1]$ in $\PP^2$. Different types give distinct conics,
+as the parameters at these four points recover the ordered zeros.
+The ramification equation says that the three directions lie on
+one line. Over the dual plane the choices of one point on each
+conic give three independent quadratic extensions. In odd
+characteristic the distinct dual conics are simple branch divisors.
+In characteristic two a conic with equation
+$hXY+jXZ+lYZ=0$ has nucleus $[l:j:h]$, so distinct conics here
+have distinct nuclei. The pencils through these nuclei are the
+pole lines in the dual plane. For a parametrization
+$[1:t:t^2]$ the corresponding quadratic has character
+$AC/B^2$ in line coordinates $[A:B:C]$, with nonsquare
+leading coefficient along $B=0$. This proves independence.
+
+The incidence over the dual plane is finite, so its unique
+two-dimensional component dominates the plane. For a general
+collinear triple the line is unique and transverse to all three
+conics. Locally the first two points determine it and moving the
+third cuts the determinant simply. The locus of three identical
+directions has dimension zero. It follows that the ramification
+divisor $R$ on the torus is irreducible and generically reduced.
+There is no boundary component by the generic face calculation.
+The Jacobian divisor has class $(2,2,2)$ by the canonical bundle
+formula, so the cycle $f_*R$ has degree $12$.
+
+We compute its section at $x_0=0$. On the first slot divisor $s=a$
+the Jacobian factors as the two remaining zeroth forms times the
+Jacobian of the map to the face, up to a unit, by expanding along
+the zeroth coordinate. That last Jacobian vanishes simply at
+$v=w$. Its image is $M_a$, with degree one from the diagonal
+in odd characteristic and two in characteristic two. The locus
+where two slots vanish at $a,b$ maps with degree one to the line
+$N_{ab}$ parametrized by $P_a P_b\cdot(w,w-1)$. The same locus
+appears on both slot divisors. The projection formula therefore
+gives on this face
+\[
+       \nu(M_a+M_b+M_c)+2(N_{ab}+N_{bc}+N_{ca}),
+       \qquad
+       \nu=\begin{cases}1&\text{in odd characteristic},\\
+                          2&\text{in characteristic two}.
+            \end{cases}
+\]
+This accounts for degree twelve in each case. In characteristic
+two these six lines are distinct. The three $P_a$ are distinct,
+as are their three pair products, and $P_aP_b$ has coordinates
+summing to $1+a+b\ne1$.
+
+Thus the degree $[\,\bark(R):\bark(B)\,]$ divides $\nu$.
+In characteristic two it is even. At a general ramification point
+the differential has rank two and its kernel is tangent to $R$.
+In local coordinates with two outputs as parameters this follows
+by differentiating the remaining output twice in the third variable.
+Its second derivative is zero. Hence the restriction to $R$ has
+differential of rank at most one and is inseparable. Its residue
+degree is exactly two, purely inseparable. In odd characteristic
+the residue degree is one. The following argument checks the
+local lengths in both cases.
+
+At a general point of the locus $s=a,v=w$ in the source face,
+away from any two-slot zero and the other face branch curves, the
+target has one double preimage and four simple preimages. The
+length two follows by restricting to the face, since the pullback
+of its equation is a parameter times a unit there. The four simple
+preimages persist over a strict henselian neighborhood. The finite
+map is flat between smooth varieties of equal dimension. Equivalently,
+target parameters form a regular sequence in the local source rings,
+so the finite modules are locally free. It follows that the remaining
+degree over the generic branch point is at most two. Its index
+times residue degree is at least two by failure of unramifiedness.
+Thus the index is two in odd characteristic and one in
+characteristic two. Over a strictly
+henselian trait at the generic branch point, the two sheets stay
+together, by ramification in odd characteristic or by the purely
+inseparable residue extension in characteristic two. The other
+four sheets split. Thus inertia contains a transposition, detecting
+the sign. The stated surface degrees now follow from $f_*R$.
+
+To recover the product, first work on the same face. In odd
+characteristic the three conics recover the unordered
+$P_a,P_b,P_c$ up to one componentwise multiplier. They lie on
+the line $y_1-y_2=1$. Since two distinct points determine the
+line and its diagonal stabilizer is trivial, they recover the
+three parameters and the face translation.
+
+In characteristic two the six lines recover, up to a common
+multiplier, the set
+\[
+          S=\{P_a,P_b,P_c,P_aP_b,P_bP_c,P_cP_a\}.
+\]
+The first three are collinear. The last three cannot be collinear,
+as their coordinatewise inverses up to scale are $P_a,P_b,P_c$
+and the inverses of these three lie on the irreducible conic
+$y_1+y_2=y_1y_2$. A triple with two singles and a pair is
+impossible by the line equation. If a collinear triple contains
+$P_aP_b,P_aP_c$ then its line is the $P_a$-translate of the
+line of singles. It cannot contain $P_a$, since $(1,1)$ is not
+on the latter line. It contains $P_b$ precisely when
+$b/a+(1+b)/(1+a)=1$, or $b=a^2$. In that case the triple is
+$P_a\{P_a,P_b,P_c\}$. The case $P_c$ is the same. Therefore
+every possible choice of the three singles gives the very same
+unordered parameters after the unique normalization of their
+line. Any remaining face multiplier stabilizes $S$. A nontrivial
+one has order three since it acts freely, its order divides six
+and no element has order two. Its two entries and $1$ must be
+distinct, since by the collinearity calculation it is $P_a$
+or its inverse for some $a$.
+
+With the types fixed, compare the translations on all four
+faces using the same line representatives. If a ratio of
+translation entries is nontrivial, every triple of entries
+containing that pair must be three distinct multiples of
+$1,\omega,\omega^2$, where $\omega$ is a primitive cube root.
+The two remaining entries must then be equal, contradicting
+the condition on a triple containing both of them and one member
+of the original pair. Thus the translation is uniquely determined.
+In odd characteristic this already follows from the individual
+face translations. Finally $B$ avoids all four coordinate
+vertices. Its reciprocal closure contains them all, as seen by
+clearing denominators in its equation using its nonzero pure
+powers. This distinguishes the two orientations.
+\end{proof}
