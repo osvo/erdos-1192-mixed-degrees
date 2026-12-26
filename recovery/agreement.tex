@@ -1,0 +1,202 @@
+\section{Extracting affine coefficients}
+For low agreement between rows and columns see, for example,
+Chiesa, Manohar and Shinkar \cite[Theorem 2.2]{CMS}, who give
+a list conclusion for bivariate polynomials over a large field.
+We give a graph argument of Balog--Szemer\'edi--Gowers type
+(compare \cite[Section 6.3]{Green}) with constants independent
+of all vector space dimensions, including the dimension of the
+output. For spaces $Z,W$ write $\mathcal A(Z,W)$
+for the vector space of affine maps from $Z$ to $W$.
+
+\begin{lemma}\label[lemma]{lem:rows}
+Fix $\rho,\beta>0$. Let $D\subseteq V$ have density at least
+$\rho$ and $Z$ be any finite-dimensional $k$-space. Suppose
+$F(x)\in\mathcal A(Z,W)$ for $x\in D$ and
+$C_y\in\mathcal A(V,W)$ for $y\in Z$ satisfy
+\[
+       \Pp_{y\in Z}[F(x)(y)=C_y(x)]\ge\beta\qquad(x\in D).
+\]
+For $q$ sufficiently large in terms of $\rho,\beta$, some affine
+map $V\to\mathcal A(Z,W)$ agrees with $F$ on at least
+$c(\rho,\beta)|V|$ points of $D$, where $c(\rho,\beta)>0$.
+\end{lemma}
+\begin{proof}
+\emph{Collinear triples.}
+For every $D'\subseteq D$ of density $\alpha$ in $V$, let $A'$
+be the graph of $F$ on $D'$. With $x,x'$ uniform in $V$ and
+$\lambda$ uniform in $k\setminus\{0,1\}$ independently, put
+$x''=(1-\lambda)x+\lambda x'$. We have
+\begin{align}
+ \Pp\big[\,x,x',x''\in D',\
+ F(x'')=(1-\lambda)F(x)+\lambda F(x')\,\big]
+ \ \ge\ (\alpha\beta)^3-4/q .\label{eq:lines}
+\end{align}
+Indeed, choose $y\in Z$, $v,w\in V$ and three parameters in $k$
+independently. The three points $v+tw$ at these parameters all
+belong to $D'$ and agree with $C_y$ with probability at least
+$(\alpha\beta)^3$, by averaging the cube of the proportion of good
+parameters over $y,v,w$. The probability of a repeated parameter is
+at most $3/q$. Conditional on distinct parameters, the three points
+have the law of $x,x',x''$ above. This follows by solving for $v,w$
+from the first two points and taking the relative position of the
+third parameter. The affine identity holds after evaluation at $y$.
+For any triple in $D'$ failing the identity as maps, the chance of
+equality at a uniform $y$ is at most $1/q$. This proves \eqref{eq:lines}.
+
+\emph{A large subset with few differences.}
+Apply \eqref{eq:lines} to $D$ and write $A$ for its graph, $n=|A|$.
+For some $\lambda\ne0,1$ the bipartite graph on $(1-\lambda)A$ and
+$\lambda A$ joining pairs whose sum is in $A$ has at least
+$\gamma n^2$ edges, for a constant $\gamma>0$. Call an ordered
+pair of left vertices bad if it has fewer than $\eta n$ common
+neighbors, with $\eta=\gamma^3/512$.
+The mean number of bad pairs in the neighborhood of a random
+right vertex is at most $\eta n^2$.
+At least a $\gamma/2$ fraction of right vertices have degree
+at least $\gamma n/2$. Thus some neighborhood of size $l\ge\gamma n/2$
+has at most $2\eta n^2/\gamma\le l^2/8$ bad pairs.
+Deleting the vertices with more than $l/4$ bad partners in this
+neighborhood leaves at least $l/2$ vertices. Each two survivors
+have at least $l/2$ intermediates in the original neighborhood
+forming good pairs with both.
+
+Every good pair has difference in
+\[
+   L=\{d:\#\{(a,b)\in A^2:a-b=d\}\ge\eta n\},\qquad |L|\le n/\eta ,
+\]
+by adding a common neighbor. Each difference of survivors therefore
+has at least $l/2$ distinct expressions as a sum of two elements
+of $L$. There are at most $2|L|^2/l\ll n$ such differences. Dividing
+the survivors by $1-\lambda$ yields $B\subseteq A$ with
+$|B|\gg n$ and $|B-B|\ll |B|$.
+
+\emph{Recovering field directions.}
+We use the Pl\"unnecke--Ruzsa inequality \cite[Theorem 1.2]{Petridis}
+in the form
+\[
+ |B+C|\le K|B|\quad\Longrightarrow\quad
+ |mC-n'C|\le K^{m+n'}|B| \qquad(m,n'\ge0)
+\]
+for nonempty finite sets and nonnegative integer multiplicities,
+where $0C=\{0\}$. In particular $|B+B|\ll |B|$ by taking $C=-B$.
+Apply \eqref{eq:lines} again, this time to the domain of $B$.
+Every retained row still has its original agreement guarantee.
+For $\gg q$ scalars $\tau\ne0,1$, there are $\gg |B|^2$ pairs
+$b,b'\in B$ with $(1-\tau)b+\tau b'\in B$.
+For each such scalar, fix $b$ giving $\gg |B|$ such $b'$.
+The set
+\[
+                C_\tau=\tau B\cap\big(B-(1-\tau)b\big)
+\]
+has size $\gg |B|$. By the Ruzsa triangle inequality,
+\[
+ |B+\tau B|\le
+   \frac{|B-C_\tau|\,|C_\tau+\tau B|}{|C_\tau|}
+ \le\frac{|B-B|\,|B+B|}{|C_\tau|}\ll |B|.
+\]
+For the first inequality one fixes a representation of each sum
+and subtracts and adds a freely chosen element of $C_\tau$.
+
+The same average in \eqref{eq:lines}, taken over pairs first,
+shows that $\gg |B|^2$ ordered pairs of distinct points lie on
+lines containing at least $\kappa q$ points of $B$ for some
+$\kappa>0$. Diagonal pairs cost $O(1/|B|)$ in proportion.
+Parameterize each such line as $z+kv$ and write
+$T=\{u:z+uv\in B\}$. For all but $O_\kappa(1)$ scalars $\tau$,
+\begin{equation}\label{eq:halffield}
+                         |T+\tau T|>q/2.
+\end{equation}
+Indeed, writing $l'=|T|$, the sum over $\tau\in k$ of the numbers
+of solutions in $T^4$ to $u+\tau v'=u'+\tau v''$ equals
+$q(l')^2+(l')^3(l'-1)$, by separating $v'=v''$.
+Each summand is at least $(l')^4/q$ by Cauchy--Schwarz, and at
+least twice that for an exceptional $\tau$. There are at most
+$q^2/(l')^2$ exceptions.
+
+Averaging over the $\gg q$ scalars with small $|B+\tau B|$, we
+can fix one for which \eqref{eq:halffield} holds on the lines
+of $\gg |B|^2$ of our pairs. Let $D_0$ be the union of the
+one-dimensional linear subspaces $kv$ parallel to these lines.
+As $(T+\tau T)-(T+\tau T)=k$, we obtain
+\[
+       D_0\subseteq B+\tau B-B-\tau B,\qquad
+       |D_0|\gg |B|,\qquad |mD_0|\ll_m |B| .
+\]
+The lower bound counts pair differences, each occurring at most
+$|B|$ times. The last bound follows from Pl\"unnecke--Ruzsa with
+$C=B\cup\tau B$.
+
+\emph{Passing to a subspace.}
+Choose $X\subseteq 3D_0$ maximal with the translates $x+D_0$
+pairwise disjoint. They lie in $4D_0$, so $|X|\ll1$, and
+$3D_0\subseteq X+2D_0$ by maximality and symmetry.
+Since $D_0$ contains zero and is closed under all scalar multiples,
+successively reducing sums of three terms gives
+\[
+ \langle D_0\rangle_k
+   \subseteq\langle X\rangle_k+2D_0
+   \subseteq (3|X|+2)D_0 .
+\]
+For the second inclusion each scalar multiple of an element of $X$
+belongs to $3D_0$. Hence this span has size $O(|B|)=O(q^a)$ and
+dimension at most $a$ for large enough $q$. A positive fraction of
+pairs of $B$ differ in the span, so one coset contains $\gg q^a$
+points of $B$. Projection onto $V$ is injective on those graph
+points. Its image on the coset therefore has dimension $a$, since
+$q^{a-1}$ points would be too few. Projection is thus an affine
+isomorphism on the coset, which gives the required graph.
+\end{proof}
+
+\paragraphhead{Application to the coefficients}
+Put $\theta=\delta/(2r)$ and let $I_i$ consist of parameters $x$
+for which at least $\theta |U|$ values of $u$ in \eqref{eq:piece}
+give points of $C_i$. Start with the successful pairs $(t,Y)$ in
+\eqref{eq:agreement} and insist on $t_i\in I_i$ for every $i$.
+This costs at most $r\theta$ in density since for fixed $t$ the
+change from $Y$ to $(u_i)_i$ is a translation, and success already
+requires membership in $C_i$. Thus density at least $\delta/2$ remains.
+
+Suppose the current set of pairs has density $\alpha>0$.
+For index $i$, discard all pairs for which the fiber over $t_i$
+has relative density less than $\alpha/2$. The remaining density
+is at least $\alpha/2$. Choose $j\ne i$ and fix $s=S(t)$ and
+all $t_l$ except $t_i,t_j$ so that the density in the remaining
+variables $x=t_i,Y$ is at least $\alpha/2$. This is possible by
+averaging, and $t_j$ has the form $s'-x$ for a fixed $s'$.
+A proportion at least $\alpha/4$ of $x$ have density at least
+$\alpha/4$ in $Y$ in this slice.
+
+On these $x$ apply \cref{lem:rows} with $Z=U^r$,
+$F(x)(Y)=R_Y(t)$ and $C_Y(x)=A_{s,Y}(t)$. The linear coefficient
+of $Y_i$ in the row is $P_i(x)$, so on a set $D_i\subseteq V$ of
+positive density contained in $I_i$ we have
+\begin{equation}\label{eq:coeff}
+        P_i(x)=P_i^0+L_i(x),\qquad
+        L_i:V\to\Hom_k(U,W)\text{ linear}.
+\end{equation}
+Return to the full set of pairs before slicing and keep those with
+$t_i\in D_i$. It retains positive density by the initial discard.
+Iterate for all $i$ and then fix one $Y$ retaining positive density
+in $t$. We obtain $E\subseteq\prod_i D_i$ of positive density in
+$V^r$. Put $\widetilde g_j=g_j-\sum_{i\ne j}P_i^0 f_{ji}$. On $E$,
+\begin{equation}\label{eq:H}
+      H(t)=\sum_i\widetilde g_i(t_i)
+             -\sum_{i\ne j} L_i(t_i) f_{ji}(t_j)
+\end{equation}
+agrees with a function affine on each fiber of $S$, since the
+removed term $\sum_i(P_i^0+L_i(t_i))Y_i$ is affine in $t$.
+
+If some $u_*\ne0$ satisfies $L_i(x)u_*=0$ for every $x$, consider
+all ordered $r$-tuples in $B_i$ with all parameters in $D_i$.
+Adding $\lambda_j u_*$ to its $j$-th free variable for
+$1\le j\le r$ preserves the sum whenever $\sum_j\lambda_j=0$.
+Indeed the change in the last coordinate is
+$(\sum_j\lambda_j)P_i^0u_*$. This partitions those tuples into
+orbits of size $q^{r-1}$ on each of which the sum is constant.
+At least $(|D_i|\theta |U|)^r\gg M$ tuples have all terms in $C_i$,
+and there are at most $M/q^{r-1}$ orbits. Cauchy--Schwarz gives
+$E_r(C_i)\gg q^{r-1}M$. Henceforth assume
+\begin{equation}\label{eq:inject}
+          u\longmapsto (x\mapsto L_i(x)u)
+          \quad\hbox{is injective for every }i.
+\end{equation}

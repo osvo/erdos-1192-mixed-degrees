@@ -1,0 +1,11 @@
+Nonempty line subsets: 2230
+Third differences: 54000
+q=2 recovered tuples=256 arbitrary graph coincidences=128
+q=3 recovered tuples=13122 arbitrary graph coincidences=3546
+q=4 recovered tuples=196608 arbitrary graph coincidences=28848
+q=5 recovered tuples=1562500 arbitrary graph coincidences=118316
+p=5 r=3 sharp energy=353125 low energy=173125 invertible fibers=480
+p=7 r=3 sharp energy=4050487 low energy=1457407 invertible fibers=2016
+p=5 r=4 sharp energy=616015625 low energy=26315625 unique mixed targets=390625
+integer tuples=2072 carry comparisons=18648 energies=[(53126, 103460), (57788, 103460), (58526, 103460)]
+All finite checks passed.

@@ -1,0 +1,141 @@
+\section{Sharpness and a low-energy comparison}
+Take $a=b=1$, $C_i=B_i$ and characteristic $p>r$ throughout this section.
+
+\paragraphhead{Order three}
+Let $c_1=(1,0)$, $c_2=(0,1)$, $c_3=(-1,-1)$ in $W=k^2$.
+For cyclic $(i,j,l)$ in $(1,2,3)$ choose
+\[
+ p_i=c_j-c_l,\qquad P_i(x)u=p_i xu,\qquad
+ g_i(x)=c_i x^3,\qquad f_{ji}(x)=-x^2,\quad f_{li}(x)=x^2.
+\]
+Then, with $s=t_1+t_2+t_3$,
+\begin{equation}\label{eq:sharp}
+        R_Y(t)=s^2\sum_i c_i t_i+\sum_i p_i Y_i t_i.
+\end{equation}
+Indeed the coefficient of $t_i t_j^2$ in the cubic on the right
+is $c_i+2c_j=c_j-c_l=p_i$, that of $t_i t_l^2$ is $-p_i$,
+and $t_1t_2t_3$ has coefficient zero. Thus \eqref{eq:agreement}
+holds with probability one. Moreover for each fixed $s$ the
+determinant of the linear part on the fiber has a nonzero
+$Y_1Y_2$ coefficient $\det(p_1,p_2)=3$, using $t_1,t_2$ as
+coordinates. It is invertible on at least a $1-2/q$ fraction of
+$Y$ by the elementary polynomial zero bound.
+
+For a pure sum from $B_i$, the vectors $c_i,p_i$ are independent.
+Consequently the sum specifies
+\[
+        \sum x,\qquad \sum x^2,\qquad \sum x^3,\qquad
+        \sum u,\qquad \sum xu .
+\]
+Newton's identities determine the multiset of the three $x$.
+For each nonconstant triple there are at most six matching
+orderings. Once the first free triple is given, each matching
+ordering permits $q$ free triples by the two independent linear
+conditions. For the $q$ constant triples there is one ordering
+and $q^2$ matching free triples. Hence
+$E_3(B_i)\le6q^3q^3q+q q^3q^2=O(q^7)=O(qM)$.
+
+\paragraphhead{Orders at least four}
+For each $i$ assign the $r-1$ powers $x^2,\ldots,x^r$ in any
+order to the functions $f_{ij}$ for $j\ne i$. Take $P_i=0$.
+For $i<r$ let $g_i(x)$ put $x$ in coordinate $i$ of $W$ with
+zeros elsewhere, and let $g_r=0$. Then $R_Y$ is an affine
+isomorphism on every fiber. For a pure sum the power sums of
+orders $1,\ldots,r$ determine the multiset of $x$ by Newton's
+identities. There are at most $r!$ matching orders, and the only
+restriction on the second free tuple is its sum. Thus
+$E_r(B_i)\le r!q^{2r}q^{r-1}=r!q^{r-1}M$.
+This finishes the sharpness assertion of \cref{th:main}.
+
+\paragraphhead{Comparison at the energy scale of the basis problem}
+For any $r\ge3$ use the same powers for $f_{ij}$, now with
+$g_i=0$ and $P_i(x)u=(xu,x^2u,\ldots,x^{r-1}u)$.
+The pure sum again determines the multiset of $x$. For $d'$
+distinct values, the Vandermonde matrix on the free variables
+has rank $d'$ using $\sum u$ and the $r-1$ remaining coordinates.
+There are $O_r(q^{d'})$ first tuples of $x$, at most $r!$ possible
+second orders, $q^r$ first free tuples and $q^{r-d'}$ matching
+free tuples. Summing gives $E_r(B_i)=O_r(q^{2r})=O_r(M)$.
+By \cref{cor:inv}, a bounded list of affine rules cannot recover
+the parameters on a positive limiting fraction of targets. Whether
+a nonlinear method can give the required coverage in a low-energy
+construction is a separate question.
+
+\clearpage
+\section{Finite checks}
+The script \texttt{check\_recovery.py} uses only integer operations
+and the Python standard library. For each example in Section~6 it
+computes all ordered pure sums by convolution, separately for each
+color. A second count groups the input tuples by multiset and
+uses the free-variable rank. The two energy counts agree in
+each row of the table. In the first two rows the last column
+counts the $(s,Y)$ for which the full affine map is invertible.
+In the last row the map is invertible on every fiber, as checked
+by counting all $390\,625$ mixed targets.
+\begin{center}
+\begin{tabular}{@{}rr r r r@{}}
+\toprule
+$p$&$r$&Sharp example $E_r(B_i)$&Comparison $E_r(B_i)$&Invertible fibers\\
+\midrule
+5&3&$353\,125$&$173\,125$&$480/625$\\
+7&3&$4\,050\,487$&$1\,457\,407$&$2\,016/2\,401$\\
+5&4&$616\,015\,625$&$26\,315\,625$&$3\,125/3\,125$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The following independent finite tests target particular identities.
+\begin{itemize}
+\item The line sumset count used to prove \eqref{eq:halffield} is
+checked on all $2\,230$ nonempty subsets for $q=2,3,4,5,7,11$.
+The two cube identities are tested in $54\,000$ evaluations with
+arbitrary tables sampled from a fixed seed in those fields.
+\item For $V=k^2$, $K=\{0\}\times k$ and $q=2,3,4,5$ the code
+recovers every input tuple used to construct a collision after
+\eqref{eq:family}, including $\lambda$ and both kernel variables.
+It compares the difference of the two sums with the defect of
+\eqref{eq:family} on a quadratic graph and on a sampled graph.
+\item For proper subsets of translated ternary pieces at $p=5$,
+the code checks the digit calculation on $2\,072$ ordered mixed
+tuples with sum below $5^6$, testing nine choices of the final
+two incoming carries per tuple.
+\end{itemize}
+These checks are independent of any lower bound on $q$ in the
+asymptotic argument.
+
+\paragraphhead{Provenance}
+This supplement concerns a different construction from the
+quadratic moment graphs in \cite{Mixed}. OpenAI Codex (GPT-6)
+developed the argument and wrote this note. The accompanying
+finite calculations are checks only. No formal verification
+or human peer review is claimed.
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Erdos} P.~Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey of problems in combinatorial number theory}.
+\emph{Annals of Discrete Mathematics} \textbf{6} (1980), 89--115.
+See \href{https://erdosproblemaday.com/problem/1192}{problem 1192}.
+\bibitem{Ruzsa} I.~Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis}.
+\emph{Monatshefte f\"ur Mathematik} \textbf{109} (1990), 145--151.
+\bibitem{Transfer} OpenAI Codex and C.~Davis,
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/98d50f2adf8efea92fd6b48e3e868e08827f21cc/research/erdos-1192-square-mean-bases/VECTOR-TRANSFERS.md}{Transferring almost-coverings of coordinate groups}.
+Research note, 2026.
+\bibitem{Hong} C.~M. Hong,
+\href{https://hexagonmath.org/2612.07885v1}{Sharp omission bounds for sums of curves and quadratic moment graphs}.
+Hexagon 2612.07885v1, Section~16.
+\bibitem{Mixed} J.~C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-1192-mixed-degrees/blob/52332a783bb0ebb68472a2de7a6c0bee3228c83d/paper.pdf}{Mixed degrees in weighted sums of quadratic moment graphs}.
+Research manuscript, 26 December 2026.
+\bibitem{Petridis} G.~Petridis,
+\href{https://arxiv.org/abs/1101.3507}{New proofs of Pl\"unnecke-type estimates for product sets in groups}.
+See Theorem~1.2.
+\bibitem{Tao} T.~Tao,
+\href{https://arxiv.org/abs/math/0503572}{A variant of the hypergraph removal lemma}.
+See Corollary~1.14.
+\bibitem{Green} B.~Green,
+\href{https://people.maths.ox.ac.uk/greenbj/papers/additive-combinatorics.pdf}{Additive combinatorics}.
+Lecture notes, Section~6.3.
+\bibitem{CMS} A.~Chiesa, P.~Manohar and I.~Shinkar,
+\href{https://theoryofcomputing.org/articles/v016a005/}{On axis-parallel tests for tensor product codes}.
+\emph{Theory of Computing} \textbf{16} (2020), no.~5, 1--34.
+\end{thebibliography}

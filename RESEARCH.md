@@ -67,6 +67,42 @@ priority or replace independent mathematical review.
 [recorded output](checks/EXPECTED.txt) cover the tests. The finite examples
 are separate from the proof. The field size threshold is asymptotic.
 
+## Separate investigation of affine recovery
+
+The [supplement](recovery/recovery.pdf) tries a different construction.
+In a mixed sum one free vector per color is eliminated using the middle
+target coordinates. The remaining equations might be easy to invert on
+many targets even when the individual sets have low energy. An initial
+argument propagated exact or almost exact affinity, leaving open agreement
+on a small fixed fraction of inputs. It required control on entire fibers.
+
+The current argument uses a graph of affine rows, popular differences and
+field lines to obtain affine coefficients on dense subsets. A partite
+simplex removal argument supplies all the required local configurations.
+Comparing third differences on those configurations gives a common
+parallelogram condition for $r\ge4$. For $r=3$ the opposite signs in a
+column allow two nonzero values. In the common-kernel case a scalar-indexed
+family of pairs of triples instead gives a factor of $q$ in the energy.
+The examples in Section 6 attain the exponents. The proof works in
+arbitrary characteristic for sufficiently large $q$.
+
+We also tested whether restricting each piece to an arbitrary subset
+could remove all the counted collisions. Pruning rows of small multiplicity,
+counting occupied orbits and requiring extra vertices in the removal
+argument give the result for subsets. This makes the integer application
+in Section 5 possible. In the carry calculation a successful guess can
+differ from the actual carry vector. Its effect is a fixed translation of
+the input to the affine map for each pair of carry vectors.
+
+Two AI reviewers examined the positive-agreement argument, the examples
+and the subsequent extension to subsets and integers. We clarified
+uniqueness for the full graphs, distinguished the bijection on the entire
+digit interval from its restriction to one carry class, and added the
+related row-versus-column result of Chiesa, Manohar and Shinkar. Both
+reviewers reproduced the [finite checks](recovery/EXPECTED.txt). No
+mathematical objection was left unresolved in those reviews. No formal
+verification, independent human review or general priority claim is made.
+
 ## Next mathematical step
 
 A proof against arbitrary order-three bases would need an additional reason
@@ -77,3 +113,9 @@ quadratic projection model, then check the error allowed in the integer
 transfer. The immediate review targets for this manuscript are the disc
 count in Lemma 3, the valuation argument in Lemma 5 and the compatibility
 of the successive permutations in Proposition 7.
+
+For the second model, the unresolved step is to control the image of
+$R_Y$ with no assumption on the inverse. The comparison examples in
+Section 6 have the desired energy bound. A specific next test is to vary
+their power assignments and measure the omitted fraction of mixed sums.
+Large nonlinear images would be consistent with the recovery theorem.

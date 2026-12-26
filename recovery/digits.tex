@@ -1,0 +1,57 @@
+\section{An obstruction for integer representations}
+Keep $r,a,b$ fixed and put $n=r(a+b)$. For a prime $p$ let
+$X=p^n$ and write $d_p(m)\in\F_p^n$ for the base-$p$ digits of
+$0\le m<X$, least significant digit first. Use $k=\F_p$.
+
+A rule for an integer target $m$ specifies, in advance for this
+prime, a linear isomorphism $T:\F_p^n\to G$, translations
+$\xi_1,\ldots,\xi_r\in G$, graphs $B_i$ as in \eqref{eq:piece},
+and a family of affine maps $J_{s,Y}:W\to S^{-1}(s)$, one for
+each $s,Y$. For each possible vector of incoming carries
+$c\in\{0\}\times\{0,\ldots,r-1\}^{n-1}$, it sets
+\begin{equation}\label{eq:digit}
+        (s,Y,z)=T(d_p(m)-c)-\sum_i\xi_i,\qquad t=J_{s,Y}(z).
+\end{equation}
+It computes the $u_i$ by elimination as in \eqref{eq:R}, constructs
+the corresponding points $b_i\in B_i$ and reads the candidate
+summands $a_i$ from $T d_p(a_i)=\xi_i+b_i$. Success means that
+all $a_i$ are in the given set and $\sum_i a_i=m$ as integers.
+The rule may try every $c$. We even count a successful tuple
+obtained using a guess different from its actual carries.
+
+\begin{corollary}\label[corollary]{cor:digits}
+Let $\mathcal B\subseteq\Z_{\ge0}$ have ordered representation
+counts $f_{r,\mathcal B}$ with
+$\sum_{m\le x} f_{r,\mathcal B}(m)^2=O(x)$.
+Any bounded number of such rules, allowed to vary with $p$, succeed
+on only $o(X)$ of the integers in $[0,X)$ as $p\to\infty$.
+The same conclusion holds if
+$\sum_{m\le rX} f_{r,\mathcal B}(m)^2=o(p^{\nu_r}X)$ along these scales.
+\end{corollary}
+\begin{proof}
+Write $D=d_p(\mathcal B\cap[0,X))$. A collision of two sums of
+$r$ digit vectors in $\F_p^n$ gives two integer sums differing by
+$\sum_{j=0}^{n-1} p^{j+1}e_j$, with each $|e_j|\le r-1$.
+There are at most $(2r-1)^n$ possibilities. For each difference,
+Cauchy--Schwarz bounds the number of ordered pairs by the sum of
+squares of the representation counts up to $rX$. Hence
+\[
+ E_r(D)\le (2r-1)^n\sum_{m\le rX} f_{r,\mathcal B}(m)^2
+           =o(p^{\nu_r}X).
+\]
+For each rule take $C_i=B_i\cap(TD-\xi_i)$, so $E_r(C_i)\le E_r(D)$.
+For each fixed carry vector $c_*$, formula \eqref{eq:digit} with
+$c_*$ defines a bijection from all integers in $[0,X)$ onto $G$.
+For a successful tuple whose actual carries are $c_*$, this target
+$(s_*,Y_*,z_*)$ equals $\sum_i b_i$ by the digit equations.
+If the guess was $c$, construction of the
+tuple forces $s=s_*$ and $Y=Y_*$. Thus $T(c_*-c)=(0,0,\omega)$
+and $z=z_*+\omega$. For each such pair of carry vectors we can
+use the affine family $z_*\mapsto J_{s_*,Y_*}(z_*+\omega)$ in
+\cref{cor:inv} for these subsets. There are at most $r^{2(n-1)}$
+pairs and a bounded number of rules. This proves the claim.
+\end{proof}
+In particular, for a basis with the requested second moment,
+almost all targets in these intervals would require another way to
+find a representation. A general basis need not supply any of
+the affine rules in \eqref{eq:digit}.

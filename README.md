@@ -9,6 +9,13 @@ The question asks for an additive basis of every order with a linear bound on
 the second moment of its representation function. The case of unrestricted
 bases of order three remains open.
 
+**Separate supplement for all orders $r\ge 3$.**
+[Affine recovery in mixed sums forces large pure energy](recovery/recovery.pdf)
+studies a different construction with arbitrary functions and finite fields
+of any characteristic. Its [proof and checks](recovery/) are independent
+of the moment-graph argument. The [original manuscript and its code](https://github.com/osvo/erdos-1192-mixed-degrees/tree/52332a783bb0ebb68472a2de7a6c0bee3228c83d)
+remain available at their initial revision.
+
 ## Main result
 
 Over $k=\mathbb F_q$ put

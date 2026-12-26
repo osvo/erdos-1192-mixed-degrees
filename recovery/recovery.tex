@@ -1,0 +1,177 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=26mm,bottom=28mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Affine recovery in mixed sums forces large pure energy},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Affine recovery and pure energy}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\tr}{\mathsf T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Ann}{\operatorname{Ann}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192\quad / \quad SUPPLEMENT}\\[10pt]
+{\LARGE\bfseries\color{ink}Affine recovery in mixed sums\\[2pt] forces large pure energy}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 26 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+Consider $r$ subsets of parametrized graphs in a finite vector
+space, each graph having a free vector in its own coordinate and
+arbitrary offsets. Once the free vectors are eliminated, can an affine
+rule recover the parameters on a positive fraction of targets?
+For $r=3$ this forces one set to have triple energy at least a
+constant times $q|G|$, where $q$ is the field size. For $r\ge4$
+the lower bound is a constant times $q^{r-1}|G|$. Both exponents
+are sharp. The bounds are uniform in the dimensions and characteristic. We
+extract affine pieces from agreement on rows and columns, then use
+local third differences on finite configurations. In order three
+these differences produce a family of collisions indexed by a
+field scalar. In particular a bounded list of these rules can
+recover representations for only a vanishing fraction of integer
+targets at the energy scale of Erd\H os problem 1192.
+The unrestricted existence problem remains open.
+\end{abstract}
+\section{A model for recovering the summands}
+Erd\H os \cite[p.~99, (10)]{Erdos} asks for every order $r\ge2$
+for an asymptotic basis of the nonnegative integers with the
+sum of squared ordered representation counts through $x$ bounded
+by $O_r(x)$. Ruzsa \cite{Ruzsa} settled order two. One route seeks
+finite coverings with energy $O_r(|G|)$ and then transfers them
+to integers \cite{Transfer}. Each set in a covering union must
+satisfy the same energy bound.
+
+Let $r\ge3$, $k=\F_q$ of arbitrary characteristic and
+$V=k^a$, $U=k^b$, $W=k^{(r-1)a}$ with $a,b\ge1$.
+Write
+\[
+ G=V\oplus U^r\oplus W,\qquad M=|G|=q^{r(a+b)}.
+\]
+For $1\le i\le r$ take arbitrary functions
+\[
+ f_{ij}:V\to U\ (j\ne i),\quad g_i:V\to W,\qquad
+ P_i:V\to\Hom_k(U,W).
+\]
+The $i$-th set is
+\begin{equation}\label{eq:piece}
+ B_i=\{(x,y,z)\in G:\ y_j=f_{ij}(x)\ (j\ne i),\
+              y_i=u,\ z=g_i(x)+P_i(x)u,\quad x\in V,\ u\in U\}.
+\end{equation}
+Each has $N=q^{a+b}$ points. Allow arbitrary subsets $C_i\subseteq B_i$.
+In a sum with one term from each
+set, first prescribe $s\in V$ and $Y\in U^r$. The remaining
+variables $t=(t_1,\ldots,t_r)$ satisfy $S(t)=\sum_i t_i=s$.
+The free variables are uniquely determined by
+$u_i=Y_i-\sum_{j\ne i} f_{ji}(t_j)$. The last coordinate is
+\begin{equation}\label{eq:R}
+ R_Y(t)=\sum_i g_i(t_i)
+           +\sum_i P_i(t_i)\left(Y_i-\sum_{j\ne i} f_{ji}(t_j)\right).
+\end{equation}
+Write $\mathcal E_C(t,Y)$ for the condition that each of the $r$
+points so determined belongs to its corresponding $C_i$.
+The domain $S^{-1}(s)$ and codomain $W$ have the same dimension.
+If $R_Y$ is an affine isomorphism there, every final coordinate
+has a unique mixed representation using the full graphs $B_i$.
+Membership in $C_i$ may restrict which representations are available.
+
+
+For $B\subseteq G$ let $E_r(B)$ count ordered pairs of ordered
+$r$-tuples in $B$ with equal sum. We call $E_r(C_i)$ a pure
+energy to distinguish it from counts using several different
+sets. All probabilities are uniform with independent variables
+unless otherwise indicated. Affine means affine over $k$.
+\newpage
+\begin{theorem}\label{th:main}
+For every $r\ge3$ and $0<\delta\le1$ there are $c>0$, $q_0$
+depending only on $r,\delta$ with the following property for
+$q\ge q_0$. Suppose a family of affine maps
+$A_{s,Y}:S^{-1}(s)\to W$ satisfies
+\begin{equation}\label{eq:agreement}
+          \Pp_{t\in V^r,\,Y\in U^r}
+          [\mathcal E_C(t,Y)\ \text{and}\ R_Y(t)=A_{S(t),Y}(t)]\ge\delta .
+\end{equation}
+Then
+\[
+ \max_i E_r(C_i)\ge c q^{\nu_r}M,\qquad
+ \nu_3=1,\quad \nu_r=r-1\quad(r\ge4).
+\]
+For every $r$ there are examples with $C_i=B_i$, agreement one and
+$\max_i E_r(B_i)\ll_r q^{\nu_r}M$ for arbitrarily large $q$.
+\end{theorem}
+There is no regularity condition on how the maps depend on $s,Y$.
+In particular they may be chosen separately on each fiber.
+\begin{corollary}\label[corollary]{cor:inv}
+Suppose $r,m$ are fixed and $q\to\infty$, with
+$\max_i E_r(C_i)=o(q^{\nu_r}M)$. For each $(s,Y)$ choose any $m$ affine
+maps $J_{s,Y}:W\to S^{-1}(s)$. The fraction of targets $(s,Y,z)$
+for which at least one output $t=J_{s,Y}(z)$ solves $R_Y(t)=z$
+and satisfies $\mathcal E_C(t,Y)$ tends to zero.
+\end{corollary}
+\begin{proof}
+It suffices to handle a single map per fiber. On a fiber where
+$J_{s,Y}$ has deficient rank its range has size at most $|W|/q$.
+Distinct successful $z$ need distinct outputs. On every other
+fiber use its inverse for $A_{s,Y}$ and take any affine map on
+the deficient fibers. The probability in \eqref{eq:agreement}
+bounds the proportion of successful targets from the full-rank
+fibers. Apply \cref{th:main}.
+\end{proof}
+
+\paragraphhead{Scope}
+The obstructions in \cite{Hong,Mixed}
+for graphs with a common quadratic projection do not impose the
+recovery condition of this note. Here the coordinate functions can
+be arbitrary, and we require success of affine rules. We have no
+argument imposing such rules on a general covering. The freedom
+to take arbitrary subsets $C_i$ will let us apply \cref{cor:inv}
+to the representations belonging to an integer set in \cref{cor:digits}.
+
+\paragraphhead{Outline}
+First we find regions of positive density on which the $P_i$ are
+affine, without paying a factor depending on $a$ or $b$. A consequence
+of hypergraph removal supplies finite patterns inside the successful
+inputs. Third differences along each pattern relate the second
+differences of the $f_{ij}$. For $r\ge4$ this forces many additive
+parallelograms in the joint graph of the offsets. In order three one needs
+additional identities, which produce many equal sums of triples
+in a larger projection. No global polynomial description of the
+$f_{ij}$ is used. In the proof, positive proportions and the
+symbols $\gg,\ll$ allow constants depending only on $r,\delta$ or
+the fixed parameters of the auxiliary lemma in question. We always
+take $q$ sufficiently large in terms of those parameters alone.
+
+\input{agreement}
+\input{patterns}
+\input{collisions}
+\input{digits}
+\input{examples}
+\end{document}

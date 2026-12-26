@@ -1,0 +1,135 @@
+\section{From the local identities to collisions}
+\paragraphhead{Projection and parallelograms}
+Let $\pi:G\to G'$ be a surjective homomorphism, $C\subseteq G$,
+and $A'\subseteq G'$ a set each of whose points has at least
+$m_0$ preimages in $C$. For each projected sum, the number of
+ordered $r$-tuples of points of $C$ giving that sum after projection
+is at least $m_0^r$ times its representation count in $A'$.
+Cauchy--Schwarz on each fiber of size $M/|G'|$ gives
+\begin{equation}\label{eq:proj}
+       E_r(C)\ \ge\ \frac{|G'|}{M}\,m_0^{2r}E_r(A') .
+\end{equation}
+In particular, fix an index $j$, a space $Z_1$ and a surjective
+linear map $\alpha:\bigoplus_{i\ne j}U\to Z_1$. Write
+$F(x)=\alpha\big((f_{ji}(x))_{i\ne j}\big)$. If
+\begin{equation}\label{eq:test}
+ \Pp_{x,h,k'\in V}
+ [x,x+h,x+k',x+h+k'\in I_j,\ \Delta_h\Delta_{k'}F(x)=0]\gg1,
+\end{equation}
+then $E_r(C_j)\gg |Z_1|M$. Indeed, the graph $\Gamma_F$ over $I_j$ in $V\oplus Z_1$
+has $E_2(\Gamma_F)\gg |V|^3$ by counting the parallelograms
+$(x+h+k',x)$ and $(x+h,x+k')$. For every finite set $A'$ in a
+finite abelian group, H\"older's inequality gives
+\[
+         E_r(A')\ge E_2(A')^{r-1}/|A'|^{r-2}.
+\]
+To see this, $E_j(A')$ is the mean of
+$|\sum_{a'\in A'}\chi(a')|^{2j}$ over all characters $\chi$,
+and $E_1(A')=|A'|$. Interpolate between the first and $r$-th
+moments of the squared modulus. Thus $E_r(\Gamma_F)\gg |V|^{2r-1}$.
+Apply \eqref{eq:proj} with
+$\pi(x,y,z)=(x,\alpha((y_i)_{i\ne j}))$, $A'=\Gamma_F$,
+$m_0=\theta|U|$ and $|G'|=|Z_1||V|$, using $(|V||U|)^r=M$.
+
+\paragraphhead{Orders at least four}
+Use \cref{lem:local} for one triple of independent uniform
+increments $(w,h,k')$. For fixed $i$, the $r-1$ entries
+$D_{ji}(h,k')$ with $j\ne i$ are pairwise negatives. In odd
+characteristic at least three such entries force all of them
+to vanish.
+
+In characteristic two the entries in each column are equal.
+In particular $T_i(w;h,k')$ is independent of the triple of indices
+containing $i$. By \eqref{eq:sum} the sum of any three such values
+is zero. Comparing triples with two indices in common shows that
+all values are equal, and hence zero since $3=1$ in $k$.
+Thus $L_i(w)D_{ji}(h,k')=0$ for all $j\ne i$ on a common set
+of positive density in $(t,w,h,k')$. If any entry is nonzero then
+for fixed $t,h,k'$ the chance over $w$ of all these equalities
+is at most $1/q$ by \eqref{eq:inject}.
+
+In both characteristics, all $D_{ji}(h,k')$ vanish simultaneously
+for a positive proportion of $(t,h,k')$, with \eqref{eq:vertices}.
+For any row $j$, take the identity map on $Z_1=U^{r-1}$ in
+\eqref{eq:test}. This gives $E_r(C_j)\gg q^{(r-1)b}M\ge q^{r-1}M$.
+
+\paragraphhead{Order three with unequal kernels}
+Choose a linear form $\mu\in W^*$ for which at least one map
+\[
+              A_i:V\longrightarrow U^*,\qquad A_i(w)=\mu L_i(w)
+\]
+is nonzero. This is possible by \eqref{eq:inject} and $b\ge1$.
+Suppose first that the kernels do not all agree. Choose a cyclic
+ordering $(i,j,l)$ so that at least one of $A_i,A_j$ is nonzero
+on $\ker A_l$. Take uniform independent $w\in\ker A_l$, $h,k'\in V$.
+On the positive proportion supplied by \cref{lem:local}, apply
+$\mu$ to \eqref{eq:sum} and use \eqref{eq:sign} to obtain
+\[
+             A_i(w)D_{li}(h,k')-A_j(w)D_{lj}(h,k')=0 .
+\]
+The probability that both forms vanish is at most $1/q$.
+Fix a $w$ with at least one form nonzero that retains a positive
+proportion of $(t_l,h,k')$ with \eqref{eq:vertices}. This is
+\eqref{eq:test} for row $l$ with $Z_1=k$, giving $E_3(C_l)\gg qM$.
+
+\paragraphhead{Order three with a common kernel}
+Let $K$ be the common kernel, $d=\dim(V/K)>0$, and put
+$Z_0=(V/K)^*$. Each map $A_i^*:U\to Z_0$ given by
+$(A_i^*u)(w+K)=A_i(w)u$ is surjective, by duality. Use
+\[
+ \pi(x,y,z)=(x,A_1^*y_1,A_2^*y_2)\in V\oplus Z_0^2,\qquad
+ F(x)=\big(A_1^* f_{31}(x), A_2^* f_{32}(x)\big).
+\]
+The projection is onto. Each point of the graph $\Gamma_F$ over
+$I_3$ has at least $\theta|U|$ preimages in $C_3$.
+
+Fix any $\lambda\in k$. Choose independent $w,h,k'\in V$ and
+$u,v\in K$ uniformly. Apply \cref{lem:local} with the three triples
+\[
+         (w,h,\lambda k'+v),\qquad (w,h,k'),\qquad
+         (w,k',\lambda h+u)
+\]
+as functions of these variables. On the resulting set and for
+$i=1,2$, symmetry \eqref{eq:sym} after applying $\mu$ gives
+\begin{align*}
+ A_i(w)Q_i(h,\lambda k'+v)
+   &= A_i(\lambda k'+v)Q_i(h,w)
+    = \lambda A_i(k')Q_i(h,w)\\
+   &= \lambda A_i(h)Q_i(k',w)
+    = A_i(w)Q_i(k',\lambda h+u).
+\end{align*}
+Here $Q_1=-D_{31}$ and $Q_2=D_{32}$ by \eqref{eq:sign} and the
+orientation $(1,2,3)$. Consequently at $x=t_3$ the two sides of
+\begin{equation}\label{eq:family}
+        \Delta_h\Delta_{\lambda k'+v}F(x)
+                   =\Delta_{k'}\Delta_{\lambda h+u}F(x)
+\end{equation}
+agree upon evaluation at $w+K$ in both coordinates. If the vector
+identity fails, the probability over an independent $w$ of such
+agreement is at most $1/q$. This bound is taken before restricting
+to the successful configurations. Also $\Pp[h\in K]\le1/q$.
+We conclude that for each $\lambda$ there are
+$\gg |V|^3 |K|^2$ choices of $(x,h,k',u,v)$ satisfying
+\eqref{eq:family} with $h\notin K$. The constant is uniform in
+$\lambda$, since each application uses only three triples.
+
+Expanding \eqref{eq:family} gives equal sums on the graph for
+the ordered triples of inputs
+\begin{align*}
+    X&=(x+h+\lambda k'+v,\quad x+k',\quad x+\lambda h+u),\\
+    Y&=(x+k'+\lambda h+u,\quad x+h,\quad x+\lambda k'+v).
+\end{align*}
+All six inputs belong to $I_3$ by \eqref{eq:vertices} for the
+first and third listed triples. Their first-coordinate sums also
+agree. From the ordered pair we
+recover $h=X_1-Y_3$, $k'=Y_1-X_3$ and $x=X_2-k'$. The equation
+$X_3-x+K=\lambda(h+K)$ determines $\lambda$ because $h\notin K$.
+Then $u,v$ are determined. Thus there is no duplication when
+summing the counts over $\lambda$, giving
+\[
+                E_3(\Gamma_F)\gg q |V|^3 |K|^2=q^{1+5a-2d}.
+\]
+In \eqref{eq:proj} take $|G'|=q^{a+2d}$, $A'=\Gamma_F$ and
+$m_0=\theta q^b$. As $M=q^{3(a+b)}$, we get $E_3(C_3)\gg qM$.
+This proves
+the lower bounds in \cref{th:main}. \hfill$\square$

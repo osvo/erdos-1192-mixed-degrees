@@ -1,0 +1,129 @@
+\section{Local identities from dense agreement}
+We need a positive density of configurations whose vertices all
+belong to $E$. The following consequence of hypergraph removal
+allows repeated maps and maps with large kernels.
+
+\begin{lemma}\label[lemma]{lem:pattern}
+Let $A,H_0$ be finite abelian groups, $\phi_1,\ldots,\phi_m:H_0\to A$
+homomorphisms, and $E_0\subseteq A$ of density at least $\alpha>0$.
+Then
+\[
+ \Pp_{t\in A,\,z\in H_0}[t+\phi_i(z)\in E_0\text{ for every }i]
+                      \ge c(\alpha,m)>0 .
+\]
+\end{lemma}
+\begin{proof}
+By repeating maps take $m\ge3$. For fixed $x\in A$ form an
+$m$-partite $(m-1)$-uniform hypergraph with vertex sets copies of
+$H_0$. A tuple missing coordinate $i$ is an edge if
+\[
+           x+\sum_{j=1}^m(\phi_i-\phi_j)(z_j)\in E_0 .
+\]
+This is independent of $z_i$. On tuples with $\sum_j z_j=0$
+all tests coincide. The mean over $x$ of the number of such
+tuples passing every test is at least $\alpha |H_0|^{m-1}$.
+For at least an $\alpha/2$ fraction of $x$ there are at least
+$(\alpha/2)|H_0|^{m-1}$ of them. They give edge-disjoint partite
+simplices, since the missing coordinate is determined by the rest.
+The partite simplex removal lemma \cite[Corollary 1.14]{Tao}
+therefore gives $\gg_{\alpha,m}|H_0|^m$ simplices for each such $x$.
+Indeed, deleting fewer than $(\alpha/2)|H_0|^{m-1}$ edges cannot
+destroy them all. Averaging over $x$ and all $z_j$ now gives the
+claim, since $t=x-\sum_j\phi_j(z_j)$ and $z=\sum_j z_j$ are
+independent and uniform.
+\end{proof}
+
+Write $\Delta_h F(x)=F(x+h)-F(x)$ and $e_i h$ for the vector in
+$V^r$ with $h$ in position $i$ and zeros elsewhere. At a given
+$t$ put
+\[
+                    D_{ji}(h,k')=\Delta_h\Delta_{k'} f_{ji}(t_j)
+                      \qquad(j\ne i).
+\]
+We use $k'$ for a vector to distinguish it from the field $k$.
+For each ordered triple of distinct indices $(i,j,l)$ set
+\[
+ Q_i=D_{ji},\qquad Q_j=D_{lj},\qquad Q_l=D_{il},\qquad
+ T_i(w;h,k')=L_i(w)Q_i(h,k')
+\]
+and define $T_j,T_l$ in the same way. The notation $Q,T$ is local
+to this triple and its cyclic rotations.
+
+\begin{lemma}\label[lemma]{lem:local}
+Let $z$ be uniform in any finite abelian group $H_0$. Specify a
+fixed finite list of triples of increments $(w,h,k')$ whose entries
+are homomorphisms of $z$ into $V$. For a positive proportion of
+$(t,z)\in V^r\times H_0$, simultaneously for all distinct
+$i,j,l$, all listed triples and all their permutations, we have
+\begin{align}
+ D_{ji}(h,k')&=-D_{li}(h,k'),\label{eq:sign}\\
+ T_i(w;h,k')&\text{ is invariant under permutations of }w,h,k',
+                      \label{eq:sym}\\
+ T_i(w;h,k')+T_j(w;h,k')+T_l(w;h,k')&=0 .\label{eq:sum}
+\end{align}
+Moreover, on the same set,
+\begin{equation}\label{eq:vertices}
+         t_j,\quad t_j+h,\quad t_j+k',\quad t_j+h+k'\ \in I_j
+\end{equation}
+for every $j$ and every indicated pair of increments.
+The lower bound and the field-size threshold may also depend on
+the length of the list, but are uniform in the homomorphisms.
+\end{lemma}
+\begin{proof}
+On any cube with all eight vertices in $E$ and at least two
+directions in $\ker S$, the third difference of $H$ is zero.
+Indeed, on each of the two faces in those directions the values
+agree with an affine map. All cubes below have this property
+whenever their vertices are in $E$.
+
+First take a further independent uniform $v\in V$, base point
+$t+e_j(h+k')$ and directions
+\[
+              e_i h-e_j h,\qquad e_i k'-e_j k',\qquad e_l v .
+\]
+In \eqref{eq:H} the only terms surviving the three differences
+come from $L_l$ applied to $f_{il}, f_{jl}$. We obtain
+\[
+                    -L_l(v)\big(D_{il}(h,k')+D_{jl}(h,k')\big)=0 .
+\]
+The shift in the base converts the two negative increments at $j$
+to positive ones. If the vector in parentheses is nonzero,
+\eqref{eq:inject} bounds the probability of this equality over $v$
+by $1/q$ for each fixed $(t,z)$.
+
+Next write $(x,y,u)$ for any permutation of a listed triple of
+vectors. Use base $t+e_j x$ and directions
+\[
+               e_i x-e_j x,\qquad e_i y-e_l y,\qquad e_j u .
+\]
+Expanding \eqref{eq:H}, the three surviving terms give
+\begin{equation}\label{eq:cube}
+ L_i(y)D_{ji}(x,u)-L_j(u)D_{ij}(x,y)-L_l(y)D_{jl}(x,u)=0 .
+\end{equation}
+For example the $f_{ji}$ term contributes
+$-L_i(y)\Delta_{-x}\Delta_u f_{ji}(t_j+x)=L_i(y)D_{ji}(x,u)$.
+
+To justify all these tests together, use \cref{lem:pattern}
+with $A=V^r$ and auxiliary group $H_0\times V$ for $(z,v)$.
+Require the vertices of every cube just described, for every
+choice of indices and permuted increments, to lie in $E$.
+Also include $t,t+e_jh,t+e_jk',t+e_j(h+k')$ in the tests for all
+such choices, giving \eqref{eq:vertices} since $E\subseteq\prod_j I_j$.
+Each vertex is $t$ plus a homomorphism of $(z,v)$. The list has
+bounded length. We get a positive proportion of $(t,z,v)$.
+Discarding the exceptions in the first test costs at most
+$O(1/q)$ by the union bound, taken in the full probability space.
+Projection to $(t,z)$ now yields \eqref{eq:sign} and
+\eqref{eq:cube} on a common set of positive density.
+
+By \eqref{eq:sign}, equation \eqref{eq:cube} reads
+\[
+                    T_i(y;x,u)+T_j(u;x,y)+T_l(y;x,u)=0 .
+\]
+Exchange $x$ and $u$. The first and third terms are unchanged
+because second differences commute. The middle term is therefore
+invariant under this exchange. Its last two entries are symmetric
+as well, proving full symmetry. Cyclic rotations give the same
+conclusion for every index, and the displayed identity gives
+\eqref{eq:sum}.
+\end{proof}
