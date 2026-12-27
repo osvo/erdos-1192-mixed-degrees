@@ -378,12 +378,37 @@ test. No concrete mathematical objection remained. The [programs](carries/)
 include exact counts over 38,504 triples and 65,536 pairs of sections,
 four finite duality checks and 20,666 local tests.
 
+## Local recovery for arbitrary summands, 27 December 2026
+
+The [tenth supplement](normality/normality.pdf) requires only the
+second moment bound for its integer consequences. It determines the
+limiting scores of local decision trees on every large collection of
+representations. No affine structure or family of labels is assumed.
+For three summands the carry threshold is $2/3$. Guessing any one
+summand digit has threshold $1/q$ in base $q$. Shared advice can depend
+on the entire representation. For fixed advantage the product of
+one plus the advice entropy and an exponential in the query depth
+must be at least of order the number of positions.
+
+Approximating the digit tests one by one gave an extra logarithmic
+factor in the exponent. Instead one can bound the Fourier mass of a
+whole cylinder at exponent $3/2$, then localize its large coefficients.
+A second entropy estimate, using random orders of disjoint windows,
+gives the exact depth-dependent threshold for carries even in odd bases.
+Two independent AI readers checked the mathematical candidate. We
+clarified the modulus in the Fourier recursion and the quantifiers for
+queries, shared advice and exceptional sets. No mathematical objection
+remained. The [checks](normality/run.py) reproduce 110 exact optima for
+finite prefixes and 30 examples of sets with unique multiset sums.
+
 ## Next mathematical step
 
-It is natural to ask whether the linear second moment by itself
-restricts recovery of summand digits and carries from a small number
-of digits of the target. Such a restriction would apply without affine
-cosets, but an arbitrary basis need not admit a local recovery rule.
+The decision-tree result leaves open recovery from all target digits.
+A construction with coverage and small energy would have to distribute
+information across the digits. Conversely, an impossibility argument
+using local prediction would need a reason for coverage to force local
+recovery of some feature with a fixed advantage. That implication is
+not part of the result.
 
 A proof against arbitrary order-three bases would need an additional reason
 why low energy and coverage force concentration in a family susceptible to

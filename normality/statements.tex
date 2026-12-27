@@ -1,0 +1,133 @@
+\section{What can be read from the target?}
+
+Fix integers $r,q\ge2$. Take $N=q^k$, $G=\Z/N\Z$ and nonempty
+sets $A_i\subseteq G$ for $1\le i\le r$. Use representatives in
+$[0,N)$. Write $E_r(A_i)$ for the number of pairs of ordered
+$r$-tuples in $A_i^r$ having equal sums in $G$. Repetitions are allowed.
+Put
+\[
+ E=\left(\prod_i E_r(A_i)\right)^{1/r},\qquad
+ n=x_1+\cdots+x_r\pmod N,\qquad x\in\prod_i A_i.
+\]
+For $j=0,\ldots,k-1$ let
+\[
+ z_{ij}=\{x_i/q^{j+1}\},\qquad
+ y_j=\{n/q^{j+1}\},\qquad
+ D_j(v)=\lfloor q\{v/q^{j+1}\}\rfloor,\qquad
+ C_j(x)=\left\lfloor\sum_i z_{ij}\right\rfloor .
+\]
+Braces denote fractional parts. Thus position zero is the units digit
+and $C_j$ is the carry \emph{out of} position $j$, including any carry
+that entered it.
+
+Let $J\subseteq\{0,\ldots,k-1\}$, $m=|J|\ge1$, and let $d\ge0$ be
+an integer. At each $j\in J$ a separate
+decision tree reads at most $d$ digits $D_l(n)$, with $0\le l<k$,
+one at a time. The next position can use the answers so far. The trees
+are fixed before $x$ is chosen, may depend on the sets and may reuse
+positions without restriction. Each tree starts from scratch and sees
+only its own answers, apart from any explicitly supplied common advice.
+Computation between queries is free. The score $S(x)$ is the fraction
+of positions answered correctly.
+We consider two tasks.
+\begin{enumerate}[label=(\roman*)]
+\item Guess the ordered list of digits $D_j(x_i)$ for $s$ specified
+distinct indices, $1\le s<r$. The list of indices can depend on $j$.
+\item Guess $C_j(x)$.
+\end{enumerate}
+
+Let $f_r$ be the density of the sum of $r$ independent uniform
+variables on $[0,1]$. Define
+\[
+ p_r=\int_{(r-1)/2}^{(r+1)/2} f_r(t)\,dt.
+\]
+For odd $r$ put $\best=p_r$. For even $r=2a$ put
+\begin{equation}\label{eq:best}
+ b=q^d,\quad u=\lfloor b/2\rfloor/b,\qquad
+ \best=\int_0^u f_r(a+y)\,dy+\int_u^1 f_r(a-1+y)\,dy .
+\end{equation}
+In particular $\best=p_r$ if $r$ is even and $b$ is even.
+For two summands in base two the threshold is $1/2$ with no queries
+and $3/4$ with one or more. For three summands it is $2/3$ for every
+base and every depth.
+
+\begin{theorem}\label{thm:tails}
+There are constants $C>1$ and $c>0$ depending only on $r,q$ with
+the following property. For either task set $p=q^{-s}$ or $p=\best$,
+respectively. For $0<\varepsilon\le1$ and every such family of trees,
+\begin{equation}\label{eq:tail}
+ \#\{x\in\textstyle\prod_i A_i:\ S(x)>p+\varepsilon\}
+ \ \le\ C\sqrt{NE}\exp(-c\varepsilon^{C}m C^{-d}).
+\end{equation}
+There are explicit trees of depth at most $d$ for which the same upper bound
+holds on the number with $S(x)<p-\varepsilon$.
+\end{theorem}
+
+For digits one can guess any constant word. For carries and odd $r$
+always guess $(r-1)/2$. For even $r=2a$, guess $a$ when $y_j<u$ and
+$a-1$ otherwise. This comparison uses only the leading $d$ base-$q$
+digits of $y_j$, padded by zeros if necessary. A tie in a central
+cell can be settled either way. The thresholds describe accuracy
+on sets of tuples comparable in size to $\sqrt{NE}$ as
+$m C^{-d}\to\infty$. The constants in the exceptional bound are not
+claimed to be optimal.
+
+\paragraphhead{Application to integer bases}
+For $A\subseteq\Z_{\ge0}$ let $R_r(t)$ count ordered representations
+of $t$ by $r$ members of $A$. Erd\H os \cite[question 10, p.~99]{Erdos}
+asked for each $r\ge2$ whether $R_r(t)$ can be eventually positive
+with $\sum_{t\le X}R_r(t)^2=O_r(X)$. Ruzsa \cite{Ruzsa} proved this
+for $r=2$. MacKenzie \cite{Mac} gives $O_r(X\log\log X)$ for every
+order. Our estimates concern decoding under the linear bound and
+do not require that the representation function be positive.
+
+Take $A_i=A\cap[0,N)$. At most $r$ ordinary sums in $[0,rN)$ have
+the same residue, so $E\le r\sum_{t\le rN}R_r(t)^2$. Under the
+linear bound, all but
+\[
+ O\big(N\exp(-c\varepsilon^C m C^{-d})\big)
+\]
+targets $0\le n<N$ have \emph{every} representation scoring at most
+$p+\varepsilon$. Indeed each exceptional target needs a distinct
+exceptional tuple. The lower bound for the displayed rules transfers
+in the same way. The quantifier over representations holds for each
+preassigned family of trees. A choice among $L$ families multiplies
+the exception bound by at most $L$.
+
+\begin{corollary}\label[corollary]{cor:basis}
+Suppose the linear second moment bound holds. On a set of at least
+$\alpha q^k$ targets in $[0,q^k)$, with fixed $\alpha>0$, select one
+ordered representation per target in any manner. Give the decoder
+one common advice message $Z$ per target, an arbitrary function of
+the selected tuple. For each value of $Z$ fix a family of trees.
+If the decoder's mean
+score on all $k$ positions exceeds the corresponding threshold by a
+fixed positive amount, then
+\[
+ 1+\HH(Z)\ \gg\ k C^{-d}.
+\]
+Here entropy uses natural logarithms and uniform targets in the selected
+set. The implied constant can depend on $\alpha$, the advantage, the
+second moment bound, $r$ and $q$. Thus bounded depth needs linear
+entropy, and bounded entropy needs
+depth $\Omega(\log k)$. This applies to exact local recovery of one
+summand in this query model. A basis in the question supplies enough targets for
+this conclusion.
+\end{corollary}
+
+We will prove the entropy statement as well as the exceptional counts.
+They do not imply that a basis would have a local decoder.
+
+\paragraphhead{Strategy and context}
+After conditioning on any large family of representations, a convolution
+power still has small entropy deficit. A form of Chang's inequality
+\cite{Chang,IMR,Lee} then controls characters at different digit scales
+even after arbitrary frequency shifts from the target. The main issue
+is that exact digit tests have growing Fourier norm. We use a product
+formula of the kind familiar from prescribed-digit problems
+\cite{Bourgain}, retain large coefficients, and bound the few target
+digits at which the approximation may fail. A separate entropy argument
+determines the optimal use of a fixed query budget. The classical
+random carries law \cite{DF} enters as a continuous comparison law.
+Here the summands can come from sparse sets and one can select the
+representations adversarially.

@@ -1,0 +1,66 @@
+\section{Finite checks}
+
+Both programs use exact integers. The proofs above are independent
+of the computations.
+
+\paragraphhead{A finite search for the continuous optimum}
+The script \texttt{benchmark.py} permits queries anywhere in a prefix
+of length $l$. For each word representing $[a/b,(a+1)/b)$, $b=q^l$,
+it integrates $f_r(c+y)$ for each possible carry $c$. The weights
+are integers after multiplying by $r!b^r$. Indeed, by excluding the
+parts of a simplex outside the unit cube, the distribution function
+at $x$ is
+$(r!)^{-1}\sum_{i=0}^r(-1)^i\binom ri(x-i)_+^r$.
+At a node, stopping earns the largest of the total weights over
+the possible answers. Querying a digit earns the sum of the best
+continuations at its children. The program optimizes over every
+available next position.
+
+For $2\le r\le6$ we tested $(q,l)=(2,7),(3,6),(4,5),(5,5),(6,4)$,
+with depths from zero to four in the first two cases and from zero
+to three in the others. All 110 optima agreed with \cref{lem:bayes}.
+For $r=2,q=3$ the first three values were $1/2,13/18,121/162$.
+
+\paragraphhead{A sparse family with exact recovery from the full sum}
+In \texttt{trees.py} take $B=2^t$, $k=rt$ and the largest prime $p$
+with $r(p-1)<B$. Here $p>r$. Use the $p$ integers
+\[
+ \sum_{l=1}^r B^{l-1}(x^l\bmod p),\qquad 0\le x<p,
+\]
+either directly or multiplied by the odd integer
+$\mathtt{0x9e3779b97f4a7c15}$ modulo $2^k$. Before multiplication,
+an $r$-fold sum has no base-$B$ carries. The first $r$ power sums
+modulo $p$ determine the multiset by Newton's identities. Multiplication
+by a unit preserves this property for modular sums. Thus $E_r\le r!p^r$.
+Take the nondecreasing representative of each multiset. Reading
+all $k$ bits identifies it exactly.
+
+We optimized a separate tree for each position using the same recursion
+with counts in place of integrals. The table gives percentages for
+the multiplied examples with the largest $t$ tested at each order.
+The digit is that of the smallest summand. The last column uses the
+explicit carry rule for odd $r$ or for even $r$ with one query.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr r rrr rrr r@{}}
+\toprule
+ & & & &\multicolumn{3}{c}{Digit, depth}&\multicolumn{3}{c}{Carry, depth}&\\
+\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+$r$&$p$&$k$&Tuples&0&1&2&0&1&2&Rule\\
+\midrule
+2&509&20&129795&53.30&53.57&54.00&53.53&75.02&75.02&75.01\\
+3&83&24&98770&57.31&57.32&57.38&64.21&65.23&66.22&64.13\\
+4&31&28&46376&62.78&62.78&62.93&51.82&56.99&57.72&53.65\\
+\bottomrule
+\end{tabular}
+\end{center}
+The finite scores can exceed the limiting thresholds. These sets
+have unique multiset representations on their sumsets, with many
+targets left out. They are not examples of the bases asked for by
+Erd\H os.
+
+\paragraphhead{Provenance}
+OpenAI Codex (GPT-6) developed the arguments, wrote the manuscript
+and code, and ran the checks. Two other AI readers examined the
+mathematical arguments. No human referee report or proof-assistant
+verification is claimed.

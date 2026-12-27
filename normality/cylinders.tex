@@ -1,0 +1,106 @@
+\section{Approximating adaptive digit tests}\label{sec:cylinder}
+
+A cylinder is the indicator $F$ of specified values at $s$ distinct
+digit positions in $G$. The locations may be arbitrary.
+Write $\|t\|$ for distance to the nearest integer.
+
+\begin{lemma}\label[lemma]{lem:cylinder}
+There is an absolute $K$ such that
+$\sum_h|\widehat F(h)|^{3/2}\le K^{s+1}$.
+For $0<\eta<1$, let $P$ be the Fourier sum keeping terms of
+modulus at least $\eta$. Then
+\[
+ \norm{P}_{\rm A}\le\eta^{-1},\qquad
+ \E_{\unif}|F-P|\le K^{(s+1)/2}\eta^{1/4}.
+\]
+For $T\ge1$, let $I$ contain each specified position and the
+$T$ positions immediately below it, stopping at zero. If $n_I$ is
+obtained by setting all other digits to zero, then
+\begin{equation}\label{eq:local}
+ \max_n |P(n)-P(n_I)|\ll(s+1)\eta^{-2}q^{-T}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $D_b^*(t)=b^{-1}\sum_{v=0}^{b-1}\e(-vt)$. A maximal interval
+$[l,u)$ of unspecified positions contributes a geometric sum, giving
+\[
+ |\widehat F(h)|=q^{-s}
+ \prod_{[l,u)} |D_{q^{u-l}}^*(h q^l/N)|.
+\]
+For every real $\theta$ and positive integer $b$ one has
+\[
+ \sum_{v=0}^{b-1}|D_b^*((v+\theta)/b)|^{3/2}\le K.
+\]
+Indeed $|D_b^*(t)|\le\min(1,(2b\|t\|)^{-1})$ and the series with
+exponent $3/2$ converges.
+
+Process positions from the bottom up. At position $l$ the current
+modulus is $M=N/q^l$. For a free interval of length $g$, write the
+current frequency as $h'+(M/q^g)v$ with $0\le h'<M/q^g$. Summing
+over $v$ costs at most $K$ and leaves all higher factors unchanged
+with modulus $M/q^g$ and frequency $h'$. At a prescribed position the analogous
+step costs $q\,q^{-3/2}\le1$. This proves the first bound.
+Parseval gives $\sum|\widehat F|^2\le1$, so the retained absolute
+sum is at most $\eta^{-1}$ and the omitted square sum is at most
+$\eta^{1/2}K^{s+1}$.
+
+For a retained frequency, in a free interval of length $g=u-l$ we
+have $\|h q^l/N\|\le(2\eta q^g)^{-1}$. If $u<k$, only digits below
+the top $T$ digits of this interval can be altered. The change in the
+phase modulo one is at most $q^{-T}/(2\eta)$, by multiplying this
+distance by at most $q^{g-T}$ when $g>T$. If $u=k$, the factor is
+zero unless $h q^l/N$ is integral, so there is no change. Sum over
+the intervals and use $\norm{P}_{\rm A}\le\eta^{-1}$.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:tree}
+Fix $0<\tau\le 1/2$ and write $R=q^{d+1}/\tau$. For the target law
+$\rho$ there is a set of positions $V$ of size
+$R^{O(1)}\KL(\rho)$ or less, common to all trees. Partition the
+targets according to their digit vector $w$ on $V$. For every
+depth-$d$ tree with leaf values in $[-1,1]$ and output $g(n)$,
+there are functions $g_w$ on all of $G$ with
+\[
+ \max_w\norm{g_w}_{\rm A}\le R^{O(1)},\qquad
+ \E_\rho |g(n)-g_{w(n)}(n)|\le\tau.
+\]
+Here and below such exponents and implicit constants may depend on $r,q$.
+\end{lemma}
+
+\begin{proof}
+Write $\Delta_l=\log q-\HH(D_l(n)\mid D_0(n),\ldots,D_{l-1}(n))$.
+They are nonnegative with sum $\KL(\rho)$. Call a position bad if
+$\Delta_l>\zeta$. On any $a$ positions containing none of the bad
+ones the entropy deficit is at most $a\zeta$, since removing
+conditions increases entropy. Thus the law there is within
+$\sqrt{a\zeta/2}$ of uniform in total variation by Pinsker's inequality.
+Put in $V$ every bad position and the $T$ positions above it, within
+the string. This costs at most $(T+1)\KL(\rho)/\zeta$.
+
+For each leaf, remove the literals on $V$ from its path, leaving a
+cylinder $F$ on at most $d$ positions. Repeated queries can be
+simplified and impossible paths deleted. Take $P$ from
+\cref{lem:cylinder}. The set $I$ there has size at most $d(T+1)$
+and contains no bad position. Since $F(n)=F(n_I)$, we get
+\begin{align*}
+ \E_\rho|F-P| \ \le\ &
+ K^{(d+1)/2}\eta^{1/4}
+ +O\big((d+1)\eta^{-2}q^{-T}\big)\\
+ &+O\big((1+\eta^{-1})\sqrt{d(T+1)\zeta}\big).
+\end{align*}
+Indeed replace $P(n)$ by $P(n_I)$ under $\rho$, compare the resulting
+function of $I$ under the two laws, then undo the replacement under
+uniform measure. This uses \eqref{eq:local} twice. The factor in
+the last term bounds the size of the function.
+
+Choose successively $\eta=R^{-C_1}$, $T=\lceil C_2\log R\rceil$
+and $\zeta=R^{-C_3}$, with each constant large enough given its
+predecessors. The displayed sum is at most $\tau q^{-d}$.
+For a fixed $w$, sum the polynomials for the leaves whose removed
+literals agree with $w$, weighted by their values. There are at most
+$q^d$ leaves, giving the asserted norm bound. For the error, drop the
+indicator of agreement with $w(n)$ after taking absolute values and
+sum the errors of all the cylinders. This uses the original law
+$\rho$ before conditioning. The reduced cylinders may overlap.
+\end{proof}

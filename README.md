@@ -9,6 +9,19 @@ The question asks for an additive basis of every order with a linear bound on
 the second moment of its representation function. The case of unrestricted
 bases of order three remains open.
 
+## Local recovery for arbitrary integer sets
+
+[Local recovery of summands and carries](normality/normality.pdf)
+gives sharp limiting accuracies for guessing a digit of a summand
+or the actual outgoing carry from a bounded number of adaptive reads
+of target digits per position. The bound assumes only a linear second
+moment. For three summands the carry threshold is $2/3$ in every base.
+With bounded shared information, exact local recovery of a summand
+on a positive proportion of $k$-digit targets requires
+$\Omega(\log k)$ reads per output digit in the worst case.
+The [proof and experiments](normality/) also treat growing depth and
+advice chosen from the whole representation.
+
 ## Carry prediction in affine digit sets
 
 [Predicting carries in sums of affine digit sets](carries/carries.pdf)

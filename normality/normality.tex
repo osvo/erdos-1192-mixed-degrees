@@ -1,0 +1,76 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,
+  pdftitle={Local recovery of summands and carries},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Local recovery of summands and carries}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{(\mathbb R/\mathbb Z)}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\newcommand{\e}{\mathrm e}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\digits}{\{0,\ldots,q-1\}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cyc}{\mathrm{cyc}}
+\newcommand{\best}{p_{r,q,d}}
+\newcommand{\unif}{\mathrm{unif}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192\quad / \quad SUPPLEMENT}\\[10pt]
+{\LARGE\bfseries\color{ink}Local recovery of summands and carries}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 27 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+Let $A\subseteq[0,q^k)$ be a set of integers whose ordered $r$-fold
+sums have second moment $O(q^k)$. For each of $m$ distinct positions
+a separate tree reads at most $d$ digits of the sum modulo $q^k$ to guess
+a digit of a summand. Outside $O(q^k\exp(-c m C^{-d}))$ ordered tuples,
+its accuracy is at most $1/q+\varepsilon$. We give the exact limiting
+threshold for predicting the actual carry as well. In order three
+the threshold is $2/3$, even if $d$ is a sufficiently small multiple
+of $\log m$. The result allows arbitrary sets, overlapping queries
+and a choice of representation for each target. It gives a necessary
+condition for a basis in Erd\H os problem 1192. It does not settle
+existence.
+\end{abstract}
+\input{statements}
+\input{spectrum}
+\input{cylinders}
+\input{transfer}
+\input{optimum}
+\input{experiments}
+\input{references}
+\end{document}

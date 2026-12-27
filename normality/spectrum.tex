@@ -1,0 +1,88 @@
+\section{A spectrum estimate stable under shifts from the sum}
+
+For a nonempty family $\cB\subseteq\prod_i A_i$, let $\nu$ be uniform
+on $\cB$, and let $\rho$ be the law of $n$ under $\nu$. Write
+\[
+ Q(\cB)=NE/|\cB|^2,\qquad L(\cB)=1+\log Q(\cB).
+\]
+We use probability masses for distributions. The entropy deficit of a
+law $\lambda$ on a finite group $H$ is
+$\KL(\lambda)=\log |H|-\HH(\lambda)$, its relative entropy from the
+uniform law. Jensen's inequality bounds it by
+$\log(|H|\sum_v\lambda(v)^2)$. Write $\e(t)=\exp(2\pi i t)$.
+
+\begin{lemma}\label[lemma]{lem:laws}
+One has $Q(\cB)\ge1$ and
+\[
+ \KL(\rho)\le\log Q(\cB),\qquad
+ \KL(\nu^{*r})\le r\log Q(\cB).
+\]
+For a partition of $\cB$ by a variable $Z$, writing $\cB_z$ for its
+nonempty classes and $\pi_z=|\cB_z|/|\cB|$, one has
+\begin{equation}\label{eq:partition}
+ \sum_z\pi_z L(\cB_z)=L(\cB)+2\HH(Z).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The full number of pairs of mixed tuples with equal totals is at most
+$E$. Indeed orthogonality expresses it as
+$N^{-1}\sum_{\chi\in\widehat G}\prod_i|\sum_{x\in A_i}\chi(x)|^2$,
+and H\"older gives the assertion. Thus $N\sum_n\rho(n)^2\le Q(\cB)$.
+The pairs of lists of $r$ tuples of $\cB$ with identical coordinate
+sums number at most $\prod_i E_r(A_i)$, by dropping the restrictions
+to $\cB$. Hence $N^r\sum_v(\nu^{*r}(v))^2\le Q(\cB)^r$.
+The last identity follows from $Q(\cB_z)=Q(\cB)/\pi_z^2$.
+\end{proof}
+
+A set of characters is dissociated if no product with exponents in
+$\{-1,0,1\}$, not all zero, is the trivial character.
+For such a set $\Lambda$ and any law $\lambda$ on $H$,
+\begin{equation}\label{eq:chang}
+ \sum_{\chi\in\Lambda}|\E_\lambda\chi|^2\le 4\KL(\lambda).
+\end{equation}
+Indeed take $b_\chi=\overline{\E_\lambda\chi}/2$ and form
+$P=\prod_{\chi\in\Lambda}(1+\Re(b_\chi\chi))$. The uniform mean of
+$P$ is one, by dissociation. Nonnegativity of relative entropy from
+the law $P/|H|$ gives $\KL(\lambda)\ge\E_\lambda\log P$.
+Use $\log(1+t)\ge t-t^2$ for $|t|\le1/2$ in each factor.
+
+For $a\in\Z^r$ write $|a|=\max_i|a_i|$ and $z_j=(z_{1j},\ldots,z_{rj})$.
+A vector is diagonal if its coordinates are all equal.
+
+\begin{lemma}\label[lemma]{lem:shift}
+For any nondiagonal $a$,
+\[
+ \sum_{j\in J}\ \max_{h\in G}
+ \left|\E_\nu\,\e(a\cdot z_j+hn/N)\right|^{2r}
+ \ll_{r,q} L(\cB)+\log(2+|a|).
+\]
+For any nonzero $a$ the same estimate holds with $h=0$ and no maximum.
+\end{lemma}
+\begin{proof}
+Choose the maximizing $h$ separately for each $j$. Restrict the
+characters to tuples with $x_i=t$, $x_l=-t$ and all other entries zero,
+where $b=a_i-a_l\ne0$. The restrictions are $\e(bt/q^{j+1})$.
+In the version with $h=0$ use just one coordinate with $b=a_i\ne0$.
+Fix any prime $p$ dividing $q$. Once $(j+1)v_p(q)>v_p(b)$, the
+$p$-part of the character order is
+$p^{(j+1)v_p(q)-v_p(b)}$, strictly increasing. In a relation with
+coefficients $0,\pm1$ the largest such order cannot cancel. Thus
+after discarding $O_q(\log(2+|a|))$ initial indices the restrictions,
+and hence the characters, are dissociated. Apply \eqref{eq:chang}
+to $\nu^{*r}$, for which each character mean is the $r$th power of
+its mean under $\nu$. Now use \cref{lem:laws}.
+\end{proof}
+
+We use Fourier coefficients of functions relative to uniform measure,
+so $g(n)=\sum_{h\in G}\widehat g(h)\e(hn/N)$. Put
+$\norm{g}_{\rm A}=\sum_h|\widehat g(h)|$, and use the same notation
+on tori with Haar probability. By expansion and the power mean
+inequality, if $P$ on $\T^r$ is a trigonometric polynomial with no
+diagonal frequencies and $|a|\le H$ on its support, then
+\begin{equation}\label{eq:transfer}
+ \frac1m\sum_{j\in J}\left|\E_\nu P(z_j)g_j(n)\right|
+ \ll_{r,q} \norm{P}_{\rm A}\max_j\norm{g_j}_{\rm A}
+ \left(\frac{L(\cB)+\log(2+H)}m\right)^{1/(2r)}.
+\end{equation}
+If $g_j=1$, it suffices that $P$ have zero mean. The absence of any
+charge for the locations of the frequencies of $g_j$ is important.

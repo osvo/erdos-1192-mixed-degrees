@@ -1,0 +1,83 @@
+\section{Removing the information carried by the sum}\label{sec:transfer}
+
+We compare observed scores with a continuous experiment. For each
+possible answer $v$, let $F_v(z)$ be the indicator on $[0,1)^r$ that
+$v$ is correct. For digits use $\lfloor qz_i\rfloor$ in the specified
+coordinates, and for the carry use $\lfloor\sum z_i\rfloor$. Define
+\[
+ h_v(y)=
+ \begin{cases}
+ q^{-s}&\text{for a digit word},\\
+ f_r(v+y)&\text{for a carry}.
+ \end{cases}
+\]
+For Haar-uniform $z$ on the torus $\T^r$, these are the conditional
+probabilities given $y=\{\sum z_i\}$. For digits, a remaining free
+coordinate makes the fractional sum uniform. For carries, integrate
+the density over each interval $[v,v+1)$. In particular the function
+\[
+ U_v(z)=F_v(z)-h_v\big(\{\textstyle\sum z_i\}\big)
+\]
+has zero Fourier coefficients on every diagonal frequency, including
+zero. We allow the specified indices to vary with $j$ by treating the
+finitely many ordered choices separately and setting the weights at
+other positions to zero.
+
+\begin{lemma}\label[lemma]{lem:center}
+Write $g_{j,v}(n)$ for the indicator that the tree at $j$ answers $v$.
+For $0<\tau\le1/2$, $R=q^{d+1}/\tau$, one has
+\begin{equation}\label{eq:center}
+ \left|\E_\nu S-\frac1m\sum_{j\in J}\E_\nu
+        \sum_v g_{j,v}(n)h_v(y_j)\right|
+ \ll_{r,q} \tau+R^{O(1)}\left(\frac{L(\cB)}m\right)^{1/(2r)} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We give details of the approximation across discontinuities. Outside
+strips of width $\gamma$ about $z_i\in q^{-1}\Z$ and
+$\sum z_i\in\Z$, a displacement with all coordinates of absolute
+value below $\gamma/(2r)$ preserves the indicators and changes $U_v$
+by $O_r(\gamma)$. Indeed $f_2$ is triangular, and convolution with
+the uniform density preserves its Lipschitz bound for all $r\ge2$.
+
+Take $\gamma=\tau/(10q)$ and convolve $U_v$ with the product of
+the one-dimensional Fej\'er kernels of order $H=\lceil\gamma^{-3}\rceil$.
+The resulting polynomial $P_v$ has no diagonal frequencies, is bounded
+in modulus by one, and has Fourier norm at most $(2H+1)^r$.
+The Fej\'er kernel $H^{-1}|\sum_{l=0}^{H-1}\e(lt)|^2$ has integral
+one and mass $O(1/(H\alpha))$ on $\|t\|>\alpha$ for $0<\alpha<1/2$,
+by the geometric sum bound. Thus the error away from the strips is
+$O_{r,q}(\tau)$.
+
+Each strip has average probability over $j\in J$ at most
+\[
+ O_{r,q}(\tau)+\tau^{-O(1)}(L(\cB)/m)^{1/(2r)}.
+\]
+To see this for a strip in a single variable $z_i$ or $\{\sum z_i\}$,
+convolve its doubled interval with the same kernel. The result has
+mean $O(\gamma)$ and is at least $1-O(1/(H\gamma))$ on the original
+interval. Hence the indicator is bounded above by this polynomial
+plus $O(1/(H\gamma))$. Apply \eqref{eq:transfer} with $g_j=1$ to
+the polynomial minus its mean, using the second part of
+\cref{lem:shift}. This also covers exact hits on endpoints. Multiplying
+the approximation error by the true $g_{j,v}$ costs no more.
+
+Apply \cref{lem:tree} to these indicators, using the same $V$.
+Replacing them against $P_v$ costs at most $\tau$ per answer on
+average, since $|P_v|\le1$. Partition $\cB$ by the resulting frozen
+digits $w$. On each class use \eqref{eq:transfer} on $P_v$ with
+the approximating functions for that class. Average the estimates
+by concavity of the power $1/(2r)$, using
+\[
+ \sum_w\pi_w L(\cB_w)=L(\cB)+2\HH(w)
+ \le L(\cB)+2|V|\log q\le R^{O(1)}L(\cB).
+\]
+Since $\log(2+H)\ll_q 1+\log(1/\tau)$ and the number of answers is
+bounded in terms of $r,q$, this proves \eqref{eq:center}.
+\end{proof}
+
+For digits the comparison score in \eqref{eq:center} is exactly
+$q^{-s}$. For carries one could use the pointwise maximum of the
+$h_v$, but a tree with a fixed number of queries need not attain it.
+We address this loss next.

@@ -1,0 +1,116 @@
+\section{The carry threshold and the exceptional count}
+
+\begin{lemma}\label[lemma]{lem:bayes}
+Let $Y$ be uniform on $[0,1)$. After at most $d$ adaptive queries
+to its base-$q$ expansion, choose an integer $v\in[0,r-1]$, earning
+$f_r(v+Y)$. The best expected reward is $\best$ and is attained by
+the carry rule stated after \cref{thm:tails}.
+\end{lemma}
+
+\begin{proof}
+The density $f_r$ is symmetric about $r/2$ and nonincreasing with
+distance from that point. This holds for $f_2$ and follows inductively
+from $f_{l+1}(x)=\int_{x-1}^x f_l(t)\,dt$, whose derivative is
+$f_l(x)-f_l(x-1)$. For odd $r$ the central choice always maximizes
+the reward. For $r=2a$ it suffices to consider $v=a$ and $a-1$,
+since every other action is dominated by one of these throughout
+$[0,1)$. Their reward difference
+$g(y)=f_r(a+y)-f_r(a-1+y)$ is nonincreasing and antisymmetric about
+$1/2$.
+
+We show that even after fixing any finite set of digits, an optimal
+strategy reads the most significant remaining digits. First compare
+two nonadaptive sets differing in one read, with place weights
+$H>L$. Condition on the common reads and the already fixed digits.
+Write $Y=W+HU+LV$ for two independent uniform digits $U,V$ independent
+of $W$. For every digit threshold $t$,
+\[
+ \E\big[(1_{U\le t}-1_{V\le t})g(Y)\big]\ge0 .
+\]
+Indeed pair $(u,v)$ with $(v,u)$ for $u\le t<v$ and use monotonicity.
+For either read the optimal choice of $a$ is on an initial segment
+of its possible values, possibly empty, since its conditional expected
+advantage is nonincreasing. Relative to always choosing $a-1$, the
+higher read therefore gives at least as much expected gain.
+
+For adaptive strategies induct on the number of reads. Once the first
+digit location is chosen, the induction hypothesis allows the same
+list of highest remaining locations for every answer. The strategy
+then reads a fixed set, for which the preceding comparison applies.
+Redundant queries and early stopping cannot improve the optimum.
+Consequently the leading $d$ digits suffice. On the resulting $b$
+equal cells choose according to the sign of the integral of $g$,
+zero on a central cell if $b$ is odd. This gives \eqref{eq:best}.
+\end{proof}
+
+\begin{lemma}\label[lemma]{lem:window}
+For the carry task the comparison score in \eqref{eq:center} is at most
+\[
+ \best+O_{r,q}(\tau)+R^{O(1)}(L(\cB)/m)^{1/(2r)}.
+\]
+For the stated carry rule its distance from $\best$ satisfies the
+same error bound.
+\end{lemma}
+
+\begin{proof}
+Let $t=\max(1,d,\lceil\log_q(1/\tau)\rceil)$. Ignore the at most $t-1$
+positions $j<t-1$. At a remaining $j$ let $I_j=[j+1-t,j]$ be the
+digit window, and let $O_j$ consist of positions outside it appearing
+at any node of the tree. There are at most $q^d$ such positions.
+Write $n_I$ here for the list of digits on $I$. We claim
+\begin{equation}\label{eq:windows}
+ \sum_{j\in J,\ j\ge t-1}
+ \big(t\log q-\HH(n_{I_j}\mid n_{O_j})\big)
+ \le t(q^d+1)\KL(\rho).
+\end{equation}
+Group the windows by $j$ modulo $t$, so within each group they
+are pairwise disjoint. Partition all digit positions into these
+windows and remaining singletons. Order the parts uniformly at random.
+The entropy chain rule writes $\KL(\rho)$ as a sum of nonnegative
+deficits conditional on all earlier parts. For each window the
+probability that all parts meeting $O_j$ come before it is at least
+$1/(q^d+1)$. On this event its conditional deficit is at least
+the one displayed. Take expectations and sum over groups.
+
+Replace the digits of $I_j$ by independent uniform ones independent
+of $n_{O_j}$, leaving the latter with its original law. On these two
+lists the change in expectations of functions in $[0,1]$ is bounded
+by the square root of half the corresponding deficit by Pinsker's
+inequality. For the reward, first replace $y_j$ by its leading $t$
+digits followed by an independent uniform tail. This costs at most
+$q^{-t}$ by the Lipschitz bound on $f_r$ and leaves the tree inputs
+unchanged. After the replacement of the window, condition on the
+outside list. The tree now uses at most $d$ digits of a uniform
+variable, so \cref{lem:bayes} applies, with equality for the specified
+rule since $t\ge d$. Thus the total average error, including ignored
+positions, is bounded by
+\[
+ q^{-t}+\frac{t}{m}
+ +\sqrt{\frac{t(q^d+1)\KL(\rho)}{2m}} .
+\]
+When $L(\cB)\le m$ this gives the claimed estimate. Otherwise the
+trivial bound one suffices.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:tails,cor:basis}]
+For $\cB$ with shared advice $Z$, use the last two sections on each
+class with its prescribed trees. By \eqref{eq:partition} and concavity,
+for constants $K_1,K_2$ depending only on $r,q$ we have
+\begin{equation}\label{eq:mean}
+ \E_\nu S-p\le K_1\tau+
+ K_1(q^{d+1}/\tau)^{K_2}
+ \left(\frac{L(\cB)+2\HH(Z)}{m}\right)^{1/(2r)}.
+\end{equation}
+For the stated rules we can take the absolute value on the left.
+If $\E_\nu S-p>\varepsilon$, or for these rules if
+$p-\E_\nu S>\varepsilon$, take
+$\tau=\varepsilon/(2+2K_1)$ and rearrange to get
+\[
+ L(\cB)+2\HH(Z)\ge c\varepsilon^{C}m C^{-d}
+\]
+after adjusting the constants. With trivial advice use the nonempty
+exceptional family for $\cB$ and solve for its size. This gives
+\eqref{eq:tail} and the lower-tail assertion. For the integer application,
+take $\cB$ to be the chosen representations. Then $|\cB|\gg N$,
+$E=O(N)$ and $L(\cB)=O(1)$, as required.
+\end{proof}
