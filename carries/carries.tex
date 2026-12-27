@@ -1,0 +1,66 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=26mm,bottom=27mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,
+  pdftitle={Predicting carries in sums of affine digit sets},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Predicting carries in affine digit sets}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\paragraphhead}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192\quad / \quad SUPPLEMENT}\\[10pt]
+{\LARGE\bfseries\color{ink}Predicting carries in sums of affine digit sets}\\[10pt]
+{\large Juan Camilo Osorio Oviedo}\\[4pt]
+{\small 27 December 2026\quad$\cdot$\quad Research note for review}
+\end{center}
+\begin{abstract}
+In a sum of $r$ digit sets, suppose one must fix the outgoing carries
+before learning $k$ independent incoming bits. We prove an exponential
+bound for this task when the fibers lie in products of affine cosets
+of nearly the right size. A choice of cosets can correlate all the
+blocks within a summand. The sets may omit points and supply multiple
+integer lifts of a residue. The bound uses additive energy with
+multiplicities of encoded values and allows an exponential loss in that energy.
+The proof counts small components of carry displacements by duality.
+For large displacements it uses a symmetric walk and a finite entropy
+estimate. The result gives a restriction on one approach to
+Erd\H os's question. It leaves unrestricted integer bases open.
+\end{abstract}
+\input{setting}
+\input{walk}
+\input{dual}
+\input{assembly}
+\input{integer}
+\input{binary}
+\input{checks}
+\input{references}
+\end{document}

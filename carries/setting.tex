@@ -1,0 +1,117 @@
+\section{The question and the finite problem}
+
+Erd\H os \cite[question 10, p.~99]{Erdos} asked whether for each $r\ge2$
+there is a set $A$ of nonnegative integers for which
+\[
+ f_r(n)=\#\{(a_1,\ldots,a_r)\in A^r:\ a_1+\cdots+a_r=n\}
+\]
+is eventually positive and $\sum_{n\le X} f_r(n)^2=O_r(X)$.
+Ruzsa \cite{Ruzsa} answered this for $r=2$.
+MacKenzie \cite{Mac} gives an $O_r(X\log\log X)$ construction and
+a matching loss in its nested finite model. There a digit is solved
+after its incoming carry is known. The direction of an affine line
+at one level may depend on the solution at earlier levels.
+
+One might try to change the order of the levels. A digit that determines
+later choices can then receive a carry from a level still to be solved.
+A possible repair is to predict its outgoing carry and to adjust its
+summands once the incoming bit is known. The prediction may use the entire
+target at the current group of levels. Even with this information the
+repair has an exponential cost in the following model.
+
+\subsection{Labels, residues and integer values}
+
+Fix $r\ge2$, $B\ge1$ and $k\ge1$. Let $G=\prod_{j=1}^k G_j$ have order
+$M$, with each $G_j$ a finite abelian group. Choose
+\[
+ q_j\ge2,\qquad \lambda_j:G_j\longrightarrow\Z/q_j\Z,\qquad
+ e_j\in G_j,\qquad \lambda_j(e_j)=1 ,
+\]
+where $\lambda_j$ is a homomorphism. Write $e(b)=(b_j e_j)_j$ for an
+integer vector $b$. We use representatives $0,\ldots,q_j-1$ when
+a residue is read as an integer.
+
+Each color $i\in\{1,\ldots,r\}$ has a finite nonempty set $\calA_i$ of
+objects, partitioned by labels $a\in L_i$ into nonempty fibers
+$\calA_{i,a}$. Each object $x$ has three attributes.
+\begin{enumerate}[label=(\roman*)]
+\item Its residue $u_i(x)$ belongs to a prescribed translate of
+$U_{i,a}=\prod_j U_{i,a,j}$ in $G$, with $U_{i,a,j}\le G_j$.
+\item Its digit vector $w_i(x)\in\Z^k$ satisfies
+$|w_i(x)_j|\le B q_j$ and
+$w_i(x)_j\equiv\lambda_j(u_i(x)_j)\pmod{q_j}$.
+\item Its encoded value $v_i(x)$ belongs to an abelian group.
+This group can be $\Z$. Only sums within one color are used for
+the energy.
+\end{enumerate}
+The attributes can repeat. A digit can depend on all the residues.
+In particular a residue may have several lifts.
+
+Write $m_{i,a}=|\calA_{i,a}|$, $n_i=|\calA_i|$ and define
+\[
+ P=\prod_i n_i,\quad L=\prod_i |L_i|,\quad
+ W=\prod_i\sum_{a\in L_i}|U_{i,a}|.
+\]
+We use two statistics of the encoding.
+First, $E_i$ is the number of pairs of ordered $r$-tuples of objects of
+color $i$ with equal sums of encoded values. Put
+\[
+ \mathcal D=\left(\prod_i E_i/n_i^r\right)^{1/r}.
+\]
+Second, for fixed $i$, any ordered list of $r$ labels of that color,
+and any fixed sum of their residues, at most $K$ different sums of
+encoded values can occur. We take $K\ge1$ common to the colors.
+For ordinary positional encodings with a bounded number of digits in
+each block one can take $K=C^k$, by counting possible carries.
+We give the details in \cref{sec:application}.
+
+\subsection{What a prediction must do}
+
+For each mixed label tuple $\ell=(a_1,\ldots,a_r)$ choose any function
+$F_\ell:G\to\Z^k$. Draw $t$ uniformly in $G$ and independently draw
+$b$ uniformly in $\{0,1\}^k$. Write $s_\ell$ for the probability
+that there are objects $x_i\in\calA_{i,a_i}$ satisfying
+\begin{equation}\label{eq:success}
+ \sum_i u_i(x_i)=t+e(b),\qquad
+ \sum_i w_i(x_i)=F_\ell(t)+b .
+\end{equation}
+The objects can be chosen after seeing $b$. Only $F_\ell(t)$ is fixed
+beforehand. Predicting an outgoing carry fixes an integer lift of
+the target digit, exactly the second condition in \eqref{eq:success}.
+With the usual subtraction of an incoming bit one changes variables
+from $b$ to $\mathbf 1-b$ and shifts the target and prediction.
+We count successful label tuples with the normalization
+\[
+ S=\frac{M}{P}\sum_\ell s_\ell .
+\]
+For each fixed $b$ an object tuple determines $t$. Consequently
+$S\le1$. This normalization charges for all the available objects,
+including repeated lifts.
+
+\begin{theorem}\label{thm:main}
+For each $r\ge2$, $B\ge1$ and $C\ge1$ there exist
+$\eta,c>0$ and $C_0<\infty$, depending only on $r,B,C$, such that
+\begin{equation}\label{eq:assume}
+ K\mathcal D\le C^k,\qquad
+ ML\le e^{\eta k}P,\qquad W\le e^{\eta k}P
+ \quad\Longrightarrow\quad S\le C_0 e^{-ck}.
+\end{equation}
+The conclusion is uniform in the predictions, block groups, sizes of
+the subgroups and numbers of labels.
+\end{theorem}
+
+The ratio $ML/P$ compares the number of residues to the product of
+the average fiber sizes. The ratio $W/P$ measures the cost of replacing
+the fibers by the prescribed cosets. For one object per element of
+each coset, and mixed products of size $M$, both ratios equal one.
+They can grow subexponentially in \cref{thm:main}.
+The estimate also applies to a list of predictions for each $(\ell,t)$,
+with the bound multiplied by the maximum list length, by a union bound.
+
+\paragraphhead{Proof outline}
+At a block where the chosen subgroups sum directly to $G_j$, there
+is a unique decomposition of $e_j$. Large components in the observed
+digit force incompatible integer lifts along a walk. Small components
+instead force coincidences in the dual group. The pure energies bound
+the number of label tuples with many such coincidences. Blocks without
+a unique decomposition are handled by counting images and kernels.

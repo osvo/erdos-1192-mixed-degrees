@@ -1,0 +1,93 @@
+\section{Small displacements and pure energy}\label{sec:dual}
+
+Identify the character group $\widehat G$ with the homomorphisms
+from $G$ to $\T$, written additively. For a subgroup $U$, write
+$\xi\perp U$ when $\xi$ vanishes on $U$. Put
+\[
+ H_i(\xi)=\sum_{a\in L_i} m_{i,a}^2\,1_{\xi\perp U_{i,a}} .
+\]
+
+\begin{lemma}\label{lem:energy}
+For every color, $\sum_{\xi\in\widehat G} H_i(\xi)^r\le KM E_i$.
+\end{lemma}
+
+\begin{proof}
+Fix an ordered list of $r$ labels of that color on both sides of the
+energy equation. Write $U$ for the sum of the corresponding subgroups.
+There are $\prod_a m_{i,a}$ tuples, where the product is over the list
+with repetitions. Their residue sums lie in one coset of $U$. Their
+encoded sums therefore have at most $K|U|$ values. By Cauchy--Schwarz
+this list contributes at least
+$\prod_a m_{i,a}^2/(K|U|)$ pairs.
+There are $M/|U|$ characters trivial on $U$, exactly the characters
+trivial on every subgroup in the list. Sum over all lists, whose
+pairs of object tuples are disjoint, and expand $H_i^r$.
+\end{proof}
+
+We will use the following elementary uniform bound. For $0<\alpha<1/2$
+put
+\[
+ \tau(\alpha)=\sup_{n\ge2}
+ \frac{\#\{a\in(\Z/n\Z)^\times:\ 0<\|a/n\|<\alpha\}}{\varphi(n)} .
+\]
+Then $\tau(\alpha)\to0$ as $\alpha\to0$. In fact the numerator
+vanishes for $n\le1/\alpha$. Inclusion and exclusion over the prime
+divisors of $n$ otherwise gives an upper bound of
+$2\alpha\varphi(n)+2^{1+\omega(n)}$, where $\omega$ counts distinct
+prime divisors. The ratio $2^{\omega(n)}\sqrt n/\varphi(n)$ is bounded,
+since its factor at $p^a$ is at most $2\sqrt p/(p-1)$, which is at most
+one for $p\ge7$. Thus $\tau(\alpha)\ll\sqrt\alpha$.
+For prime moduli a bound $2\alpha p/(p-1)$ suffices.
+
+\begin{lemma}\label{lem:small}
+Fix a color $i$ and a set $J$ of blocks. Let $\mathcal B_{i,J}$ consist
+of mixed label tuples for which every $j\in J$ is regular and
+$0<\|\theta_{ij}\|<\alpha$. Then
+\[
+ \sum_{\ell\in\mathcal B_{i,J}}\prod_{h=1}^r m_{h,a_h}^2
+ \ \le\ KM P\,\mathcal D\,
+       \tau(\alpha)^{(1-1/r)|J|}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\lambda\in\widehat G$ have components $\lambda_j/q_j$ on $J$
+and zero elsewhere. For any tuple under consideration let $\xi_j$ on
+$J$ be $\lambda_j/q_j$ composed with projection onto $U_{i,a_i,j}$
+along the other subgroups. Set $\xi_j=0$ off $J$. This produces a
+character $\xi$ with
+\[
+ \xi\perp U_{h,a_h}\quad(h\ne i),\qquad
+ \lambda-\xi\perp U_{i,a_i},\qquad
+ 0<\|\xi_j(e_j)\|<\alpha\quad(j\in J).
+\]
+Let $\Omega$ be the set of characters satisfying just the last
+conditions. Counting all possible witnesses bounds the left hand side by
+\begin{equation}\label{eq:witness}
+ \sum_{\xi\in\Omega} H_i(\lambda-\xi)\prod_{h\ne i}H_h(\xi).
+\end{equation}
+
+For $h\ne i$, $H_h$ is unchanged when each component $\xi_j$ is
+multiplied by an independent unit modulo the exponent of $G_j$.
+This uses the product structure of each subgroup, without any
+independence assumption on the labels at different blocks.
+For fixed $\xi_j(e_j)$ of order $n>1$ this multiplication gives a uniform
+generator of the subgroup of order $n$ in $\T$. Indeed reduction from
+units modulo a multiple of $n$ onto units modulo $n$ is surjective by
+the Chinese remainder theorem. Order one cannot satisfy the condition.
+Averaging over these multiplications yields
+\[
+ \sum_{\xi\in\Omega}H_h(\xi)^r
+ \le \tau(\alpha)^{|J|}\sum_{\xi\in\widehat G} H_h(\xi)^r .
+\]
+Apply H\"older to \eqref{eq:witness}, using the full sum for the
+translated factor. Now \cref{lem:energy} gives the result since
+$\prod_h E_h^{1/r}=P\mathcal D$.
+\end{proof}
+
+\paragraphhead{Why small nonzero components matter}
+At a regular block the components sum to $1/q_j$ in $\T$.
+If all have norm below $\alpha$, at least one is nonzero.
+The bound in \cref{lem:small} applies to that component even if
+the others vanish. It does not require any one coordinate projection
+to be injective on the subgroups.

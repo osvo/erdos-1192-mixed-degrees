@@ -1,0 +1,66 @@
+\section{Bounded moduli and two coupled bits}\label{sec:short}
+
+For comparison, bounded digit ranges alone give another estimate.
+Allow arbitrary residue sets, with no hypotheses on energy, subgroups
+or $W$. Put $D_j=2\lfloor rBq_j\rfloor+1$. Then
+\begin{equation}\label{eq:interval}
+ S\le\sqrt{ML/P}\prod_j\cos\frac{\pi}{2(D_j+1)} .
+\end{equation}
+In particular this gives exponential decay for bounded $q_j$ if
+$ML/P$ grows subexponentially. The product can be close to one for
+large $q_j$, which is where \cref{thm:main} adds information.
+
+Indeed work in $\prod_j(G_j\times\Z)$ with counting measure.
+The graph of $F_\ell$ has size $M$ and the set of distinct pairs of
+sums $(\sum u_i,\sum w_i)$ has size at most $\prod_i m_{i,a_i}$.
+The inner product of the first indicator with the average of the
+second over shifts by $(e(b),b)$ is exactly $M s_\ell$.
+The averaging operator factors over the blocks. In each orbit of
+translation by $(e_j,1)$ the input is supported on an interval of
+length $D_j$. On that input interval, the matrix of the squared
+norm of the average of the identity and the shift has diagonal
+$1/2$ and adjacent entries $1/4$. Its sine eigenvectors give largest
+eigenvalue $(1+\cos(\pi/(D_j+1)))/2$. Multiplying the operator norms,
+then applying Cauchy--Schwarz first to the inner product and then to
+the sum over labels, gives \eqref{eq:interval}.
+
+\paragraphhead{Why a product of the best one-block probabilities fails}
+Take two colors and two blocks $\mathbb F_2^2$, with the first
+coordinate observed and $e_j=(1,0)$. In the first block the two line
+directions are $(1,1),(0,1)$ and in the second they are $(0,1),(1,1)$.
+There is a single label in each color and one lift per point. In
+one block the optimum is $3/4$. For two targets differing by $e_j$,
+both would need a height increment of $+1$ in opposite directions
+to succeed for both bits. Standard lifts attain the bound.
+With separate sections on the two blocks the best probability is
+therefore $9/16$, since the distribution of the two required
+predictions factors for each target.
+
+With arbitrary sections the optimum is $10/16$.
+Fix the second coordinates of the targets and write $t\in\{0,1\}^2$
+for their first coordinates. The first coordinates after adding the
+bits are $s=t\mathbin{\mathrm{xor}} b$, uniform independently of $t$.
+By unique decomposition the aggregate lift is a function $L(s)$.
+Success requires $L(s)-F(t)=s\mathbin{\mathrm{xor}} t$.
+After removing the single-variable terms and dividing by two,
+reduction modulo two gives the familiar pair of simultaneous
+CHSH equations \cite[p.~4]{CHSH} on every target where $F(t)$ has
+the required parity. More directly, for complementary
+$t,t'$ at most one $s$ works for both, since
+$(s\mathbin{\mathrm{xor}} t)-(s\mathbin{\mathrm{xor}} t')$
+determines $s$. Thus each pair of complementary targets yields at
+most five successes in eight trials.
+
+To attain the bound, let $(x_1,x_2)$ and $(y_1,y_2)$ be the two
+colors' coefficients in the displayed directions, respectively.
+Use lifts $(x_1,0)$ and $(0,(-1)^{y_1} y_2)$.
+For each target predict a most frequent value of $L(s)-b$.
+Indeed if the first block target is $(a,d)$, then $x_1=a\mathbin{\mathrm{xor}}b_1$
+and $y_1=d\mathbin{\mathrm{xor}} x_1$. For $a=0$ the first
+predicted entry is always zero. The two choices of $b_1$ give
+opposite signs in the second lift. Among the four possibilities
+the largest multiplicity is three. For $a=1$ the two $b_1$ give
+distinct first entries, and one sign makes the second entry constant
+in $b_2$, giving multiplicity two. This gives $40$ successes in $64$
+trials. The known CHSH value serves as context. The lift formulas
+verify attainment with the information available to each color.

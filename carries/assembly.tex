@@ -1,0 +1,86 @@
+\section{Putting the estimates together}
+
+\begin{proposition}\label{prop:finite}
+Set $A_0=ML/P$ and $A_1=W/P$. For every integer $R\ge1$ and
+$0<\alpha<1/2$ one has
+\begin{align}
+ S\ \le\ &\frac rR+(A_0+A_1)2^{-k/8}
+       +A_1 R^r C_3 e^{-c_3 k/(2r)} \notag\\
+ &+\left(r\,2^k A_0 K\mathcal D\,
+                  \tau(\alpha)^{(1-1/r)k/(4r)}\right)^{1/2},
+ \label{eq:finite}
+\end{align}
+where $c_3,C_3$ are from \cref{lem:direct}.
+\end{proposition}
+
+\begin{proof}
+First discard all objects whose residue occurs more than $R$ times
+within their label. For a fixed color the number of discarded
+label-residue pairs is at most $n_i/R$. For each $b$ and with the other
+objects fixed, such a pair determines at most one target $t$ by the
+first equality of \eqref{eq:success}, however many lifts it has.
+The total loss in $S$ is at most $r/R$. In what follows we count
+successes among the remaining objects, while retaining all the
+original sizes and energies in upper bounds.
+
+For a fixed $\ell$ let $I$ be the index of the image of addition from
+$\prod_i U_{i,a_i}$ to $G$ and $J_0$ the size of its kernel. These
+are products of the block indices and kernel sizes. We have
+\[
+ M s_\ell\le M/I=\frac{\prod_i |U_{i,a_i}|}{J_0}
+\]
+from the possible residue sums alone. If at least $k/4$ blocks are
+irregular, then $I J_0\ge2^{k/4}$, so one of $I,J_0$ is at least
+$2^{k/8}$. Sum the first bound when the index is large, and the second
+when the kernel is large. This costs at most $(A_0+A_1)2^{-k/8}$ in $S$.
+
+Suppose now at least $k/2$ blocks are regular and have some component
+of norm at least $\alpha$. Some one color has at least $k/(2r)$ such
+components. We give details about the other blocks and the choice of
+lifts, since they need not be independent of the regular residues.
+
+Fix the targets and bits on all irregular blocks. Enumerate all tuples
+of residue points there in the respective affine cosets that satisfy
+the first equality of \eqref{eq:success} on these blocks. Averaged
+over those targets and bits, the number of choices is
+\[
+ \prod_{j\ {\rm irregular}}
+       \frac{\prod_i |U_{i,a_i,j}|}{|G_j|}
+ =\frac{\prod_i |U_{i,a_i}|}{M}.
+\]
+This follows by counting each possible tuple once for a fixed bit
+vector. Regular blocks contribute a factor one.
+
+For each such choice, enumerate $R^r$ choices of one list position
+per color. At every full residue order its remaining objects in any
+fixed way. For a chosen position the digit vector restricted to the
+regular blocks becomes a function of the regular residue of that color,
+with the irregular residues fixed. At absent positions use any standard
+lift. These extra options can only enlarge the event. Drop the integer
+conditions on the irregular blocks. The resulting prediction on the
+regular blocks is a function of their targets, with the other targets
+fixed. Thus \cref{lem:direct} bounds the probability for this choice
+by $C_3 e^{-c_3 k/(2r)}$. Summing over choices, averaging and summing
+over $\ell$ gives the third term of \eqref{eq:finite}.
+
+All remaining tuples have at least $k/4$ regular blocks with every
+component of norm below $\alpha$. For each of these blocks choose a
+nonzero component. Some color $i$ is chosen on a set $J$ of at least
+$k/(4r)$ blocks. Let $\mathcal B$ be the union of the corresponding
+$\mathcal B_{i,J}$. Since $M s_\ell\le\prod_i m_{i,a_i}$, their
+total contribution is at most
+\[
+ \frac{\sqrt L}{P}
+ \left(\sum_{\ell\in\mathcal B}\prod_i m_{i,a_i}^2\right)^{1/2}.
+\]
+Use \cref{lem:small} for each of at most $r 2^k$ choices. This gives
+the final term of \eqref{eq:finite}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Choose $\alpha$ small enough that
+$2C\tau(\alpha)^{(1-1/r)/(4r)}<1/2$. Next take
+$R=\lceil \exp(c_3 k/(4r^2))\rceil$. We may choose
+$0<\eta<\min\{(\log 2)/8,c_3/(4r)\}$. Every term in
+\eqref{eq:finite} then decays exponentially up to a constant factor.
+\end{proof}

@@ -1,0 +1,155 @@
+\section{Large displacements and bounded lifts}\label{sec:walk}
+
+We first isolate a concentration estimate. For $x\in\R$ let
+$\|x\|$ be its distance to the nearest integer.
+Let $\delta$ be the difference of two independent uniform bit vectors
+of length $n$. Its entries have masses $(1/4,1/2,1/4)$ on $(-1,0,1)$.
+
+\begin{lemma}\label{lem:entropy}
+Let $J\subseteq\{1,\ldots,n\}$ have size $m$, and fix
+$0<\alpha<1/2$. Suppose that for $j\in J$
+\[
+ g_j(\delta)\in[-2B,2B],\qquad
+ g_j(\delta)\equiv \theta_j\delta_j\pmod1,\qquad
+ \|\theta_j\|\ge\alpha .
+\]
+The functions may use the whole vector $\delta$.
+Take an even integer $l>4B/\alpha$ and independent copies
+$\delta^{(1)},\ldots,\delta^{(l)}$. Then
+\[
+ \PP\left(\left|\sum_{a=1}^l g_j(\delta^{(a)})\right|\le 2B
+             \text{ for every }j\in J\right)
+ \le C_1 e^{-c_1m},
+\]
+with positive constants depending only on $l,B$.
+\end{lemma}
+
+\begin{proof}
+Each $g_j$ has at most $D=3(\lceil4B\rceil+1)$ possible values.
+Expose $s$ different coordinates of the $l$ rows of $g$ in a uniformly
+random order from $J$, independently of the samples. Set
+$\gamma=1/(1024l)$ and $s_0=\lfloor\gamma m/(2\log D)\rfloor$.
+
+Fix the ordered set of $s<s_0$ exposed coordinates. In a particular
+row the probability of seeing a history of probability less than
+$e^{-\gamma m}$ is at most $D^s e^{-\gamma m}$. For any other history
+that row's conditional law $Q$ on $\delta$ has relative entropy at most
+$\gamma m$ with respect to the original product law $\mu$. Indeed its
+density on the conditioning event is the reciprocal of the event probability.
+Thus
+\[
+ \sum_{j\in J} D_{\rm KL}(Q_j\Vert\mu_j)\le\gamma m.
+\]
+Here $Q_j,\mu_j$ are the marginals. The inequality follows by subtracting
+the marginal divergences over all coordinates, which leaves the
+nonnegative divergence from the product of the marginals.
+For either event $\{\delta_j=0\}$ or $\{\delta_j=1\}$, a change of
+probability by at least $1/8$ costs at least $1/32$ in divergence.
+Indeed grouping into the event and its complement decreases divergence
+by convexity, and binary divergence has second derivative
+$1/(x(1-x))\ge4$ in its first argument, with minimum zero at the
+original probability. All logarithms are natural.
+
+Outside at most $32\gamma m$ exceptional coordinates per row both
+events therefore have conditional probability at least $1/8$.
+Given the exposed positions, their order and all the row histories,
+the rows are still independent, since each
+row was conditioned on its own values. When all histories have the
+stated probability bound, the next random coordinate is good in every
+row with probability at least $1/2$. This uses
+$s+32l\gamma m\le m/2$.
+
+At a good coordinate each row has two values at least $\alpha$ apart
+with conditional probabilities at least $1/(8D)$ each. Choose one
+from each of the two events, using their distinct residues modulo one.
+The sum obtained by using the lower value in every row and the sum
+obtained by using the higher value in every row differ by at least
+$l\alpha>4B$. One of the two sums is outside $[-2B,2B]$.
+The chance of detecting a failure at this step is therefore at least
+$\beta=(8D)^{-l}/2$ on every such history.
+
+More explicitly, if $P_s$ denotes the probability of passing the first
+$s$ tests, the preceding conditional argument gives
+\[
+ P_{s+1}\le(1-\beta)P_s+l D^s e^{-\gamma m}.
+\]
+The additive term is unconditional. This avoids any assumption of
+row independence after conditioning just on passing the tests.
+Consequently $P_{s_0}\le(1-\beta)^{s_0}+l s_0 e^{-\gamma m/2}$,
+which gives the claim, enlarging $C_1$ for small $m$.
+\end{proof}
+
+\begin{lemma}\label{lem:walk}
+Let $X$ be a translate of a finite abelian group $U$.
+Let $z(\delta)\in U$ be odd in $\delta$, with $z(0)=0$, and let
+$f:X\to[-B,B]^J$ satisfy
+\[
+ f_j(x+z(\delta))-f_j(x)\equiv\theta_j\delta_j\pmod1
+ \quad (j\in J),\qquad \|\theta_j\|\ge\alpha .
+\]
+Then, for $x$ uniform in $X$ independently of $\delta$,
+\[
+ \E_\delta\max_{v\in\R^J}
+   \PP_x\big(f(x+z(\delta))-f(x)=v\big)
+ \le C_2 e^{-c_2m},
+\]
+with positive constants depending only on $B,\alpha$.
+\end{lemma}
+
+\begin{proof}
+Choose a maximizing vector $g(\delta)$ for each $\delta$, using opposite
+choices for $\delta$ and $-\delta$. This is possible by translation of
+$x$. At zero put $g(0)=0$.
+Form the matrix $T$ indexed by $X$ that sends $x$ to $x+z(\delta)$
+with the law of $\delta$, retaining the step only when the increment
+of $f$ equals $g(\delta)$. This matrix is symmetric by reversal.
+In the normalized inner product its mean row sum
+$\rho=\langle 1,T1\rangle$ is the expression on the left.
+By the spectral theorem and convexity for even $l$,
+\[
+ \rho^l\le\langle 1,T^l1\rangle .
+\]
+The right side is the probability of retaining $l$ consecutive steps
+from a uniform start with independent proposals. Along such a walk
+the increments telescope. Every coordinate of their sum is in
+$[-2B,2B]$. Apply \cref{lem:entropy} and take the $l$th root.
+\end{proof}
+
+\subsection{A fixed tuple of subgroups}
+
+For the moment suppose that every block of the chosen mixed tuple is
+regular, meaning the addition map
+$\bigoplus_i U_{i,a_i,j}\to G_j$ is an isomorphism.
+Write $e_j=\sum_i z_{ij}$ for its unique decomposition and put
+\[
+ \theta_{ij}=\lambda_j(z_{ij})/q_j\in\T.
+\]
+Suppose also there is one lift on each point of each affine coset.
+Missing points can be filled with arbitrary standard lifts when an
+upper bound is wanted.
+
+\begin{lemma}\label{lem:direct}
+If a color $i$ has $\|\theta_{ij}\|\ge\alpha$ on $m$ regular blocks
+and all blocks are regular, then $s_\ell\le C_3 e^{-c_3m}$
+for constants depending only on $\alpha,B$.
+\end{lemma}
+
+\begin{proof}
+Use two independent bit vectors $b,b'$ at the same uniform $t$.
+Cauchy--Schwarz bounds $s_\ell^2$ by the probability that both trials
+succeed. Given $b,b'$, the unique residue tuple $(x_1,\ldots,x_r)$
+for $t+e(b)$ is uniform on the product of the affine cosets.
+Here we identify each object with its residue. These coordinates are
+independent and their joint law does not depend on $b,b'$.
+The tuple for $b'$ is obtained by adding
+$z_h(\delta)=(\delta_j z_{hj})_j$ in color $h$, with
+$\delta=b'-b$. Two successes imply
+\[
+ \sum_{h=1}^r\big(w_h(x_h+z_h(\delta))-w_h(x_h)\big)=\delta .
+\]
+The prediction has disappeared. Fix $\delta$ and the residue points of
+the other colors. The increment in color $i$ has a prescribed value.
+On the selected coordinates take $f_j=w_i(\cdot)_j/q_j$.
+The probability in question is bounded by \cref{lem:walk}, averaged
+over $\delta$. Taking a square root proves the lemma.
+\end{proof}

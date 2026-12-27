@@ -1,0 +1,136 @@
+\section{A restriction on integer sums}\label{sec:application}
+
+With standard digits there is a stronger conclusion. We can count all
+possible initial sums of digits, with no prediction supplied. Fix an
+integer $d\ge1$. Now take $G_j=\mathbb F_{p_j}^{d_j}$, with primes
+$p_j$ and $1\le d_j\le d$. The primes may repeat.
+Let $[u]$ denote the full vector of standard integer representatives
+in the blocks. Use the same labels and product cosets as before.
+Write
+\[
+ Z_\ell=\left\{\sum_i [u_i(x_i)]:\ x_i\in\calA_{i,a_i}\right\}.
+\]
+For each tuple $\ell$ choose one signed coordinate vector in each
+block. The vector $b^*$ places $b_j$ times this signed unit in block
+$j$. The choice of these positions and signs may depend on $\ell$.
+All the additions inside $Z_\ell$ and in $z+b^*$ below are in the
+integer lattice.
+
+\begin{theorem}\label{thm:standard}
+For fixed $r,d,C$ there are $\eta,c,C_0>0$ such that under
+\eqref{eq:assume}, with this $\eta$, one has
+\begin{equation}\label{eq:overlap}
+ \sum_\ell \sum_{z\in Z_\ell}
+        \PP_b(z+b^*\in Z_\ell)\le C_0 P e^{-ck}.
+\end{equation}
+Here $b$ is a uniform bit vector. The encoded values need only
+satisfy the stated hypotheses on $K$ and energy.
+\end{theorem}
+
+\begin{proof}
+For one label tuple enlarge each fiber to its entire affine coset.
+For block $j$ let $Y$ be the integer sumset of the $r$ standard
+representative sets in that block, let $e$ be the chosen signed
+coordinate vector, and set $N=\prod_i |U_{i,a_i,j}|$.
+The enlarged sumset factors over the blocks. The factor in its
+overlap count is
+\[
+ D_j=\tfrac12\big(|Y|+|Y\cap(Y-e)|\big)\le N .
+\]
+We first give uniform savings in two situations.
+
+\paragraphhead{Nontrivial kernel}
+If the block addition map has a nontrivial kernel, its image has
+size at most $N/p_j$. Each residue sum has at most $r^{d_j}$
+integer lifts in the sum box. For $p_j>2r^d$ this gives $D_j\le N/2$.
+When $p_j\le 2r^d$, every line parallel to $e$ that meets $Y$ loses
+at least one point in the intersection with $Y-e$. Such a line
+contains at most $r(p_j-1)+1$ points of $Y$.
+Thus in both cases $D_j\le(1-\varepsilon_0)N$ for a constant
+$\varepsilon_0>0$ depending only on $r,d$.
+
+\paragraphhead{Regular block with a large component}
+Use the signed projection on the chosen coordinate for $\lambda_j$,
+so $\lambda_j(e)=1$. If $\|\theta_{ij}\|\ge\alpha$ for some color,
+then $D_j\le(1-\alpha/2)N$. To see this, choose independent uniform
+points of the affine cosets. Their sum in $Y$ is uniform, since
+the residue tuple is uniquely determined by its sum.
+To move the sum by $e$, the residue point of color $i$ must move by
+$z_{ij}$. Its chosen coordinate is uniform modulo $p_j$, since its
+subgroup contains an element nonzero in that coordinate. Its standard
+integer increment takes two values differing by $p_j$, each with
+probability at least $\alpha$. Given all other points only one value
+can work. This proves the claimed saving.
+
+\paragraphhead{Summation}
+Let $J_j$ be the size of the kernel at block $j$. The bounds just
+proved give $D_j\le N J_j^{-\gamma}$ for some $0<\gamma<1$
+depending only on $r,d$. Indeed $D_j/N\le r^d/J_j$ by counting
+lifts, so the exponent $1/2$ works for $J_j\ge r^{2d}$.
+The uniform saving $1-\varepsilon_0$ handles the remaining
+integers $J_j>1$ after decreasing $\gamma$.
+
+Write $V_\ell=\prod_i|U_{i,a_i}|$ and retain the index $I$ and
+kernel size $J_0$ of the full addition map. If at least $k/4$ blocks
+are irregular, then either $J_0\ge2^{k/8}$ or $I\ge2^{k/8}$.
+In the first case the product of the $D_j$ is at most
+$2^{-\gamma k/8}V_\ell$. In the second it is at most
+\[
+ V_\ell J_0^{-\gamma}=V_\ell^{1-\gamma}(M/I)^\gamma
+ \le 2^{-\gamma k/8}V_\ell^{1-\gamma}M^\gamma .
+\]
+Summing the two bounds and using H\"older costs at most
+$2^{-\gamma k/8}(W+W^{1-\gamma}(ML)^\gamma)$.
+
+If at least $k/2$ regular blocks have a large component, the product
+bound costs at most $(1-\alpha/2)^{k/2} W$ after summation.
+In the remaining case we bound the original overlap count for a tuple
+by $|Z_\ell|\le\prod_i m_{i,a_i}$. Group label tuples by the chosen
+signed coordinates, fixing $e_j$ and $\lambda_j$ within each group.
+The last step of the proof of
+\cref{prop:finite} applies, allowing at most $(2d)^k$ choices of the
+signed coordinates in addition to the $r2^k$ choices there. Thus the
+last term of \eqref{eq:finite} acquires a factor $(2d)^{k/2}$.
+Choose $\alpha$ small enough to absorb this factor and then $\eta$
+small enough for the preceding savings. This proves \eqref{eq:overlap}.
+\end{proof}
+
+\begin{corollary}\label{cor:integer}
+Suppose $A\subseteq\Z_{\ge0}$ satisfies
+$\sum_{n\le X} f_r(n)^2=O(X)$ for every $X\ge1$. Along a sequence
+$X\to\infty$, assign objects of each color injectively to elements of
+$A\cap[0,X]$, with $n_i\asymp X^{1/r}$. Suppose their integer values
+have the form
+\begin{equation}\label{eq:code}
+ v_i(x)=\beta_{i,a}+T([u_i(x)])\qquad(x\in\calA_{i,a}),
+\end{equation}
+where $T$ is any homomorphism from the full integer digit lattice to
+$\Z$ and $\beta_{i,a}$ are arbitrary integer offsets.
+Suppose the block dimensions are bounded, $k\to\infty$, and
+$ML/P,W/P\le e^{o(k)}$.
+For some $c'>0$, at most $O(Xe^{-c'k})$ integers have a representation
+by one object of each color whose full digit sum $z$ satisfies
+\[
+ \PP_b(z+b^*\in Z_\ell)\ge e^{-c'k}.
+\]
+This includes representations allowing every bit choice.
+\end{corollary}
+
+\begin{proof}
+The pure energies are at most $\sum_{n\le rX} f_r(n)^2=O(X)$,
+so $\mathcal D=O(1)$. For a fixed list of pure labels and a fixed
+residue sum there are at most $r^{dk}$ possible full integer digit
+sums. By \eqref{eq:code} we may take $K=r^{dk}$. Apply
+\cref{thm:standard} with a fixed $C$ large enough, and take $c'=c/2$.
+The number of eligible $(\ell,z)$ is $O(Pe^{-ck/2})$, and each
+gives just one integer. Finally $P\asymp X$.
+\end{proof}
+
+For ordinary positional digits the condition in the corollary asks
+whether changing the specified digits by incoming bits can be handled
+with the same labels and all other digit sums unchanged. Digits of
+different blocks need not be contiguous. An arbitrary representation
+may change labels, allow carries into other positions, or belong to
+fibers that are sparse in their smallest product cosets. Nor must a
+basis have many independent incoming bits. None of those possibilities
+is ruled out here.

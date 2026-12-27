@@ -355,7 +355,35 @@ No concrete mathematical objection remained. The [finite checks](singer/run.py)
 include 64 rows for the split torus, 14 for quartic fields and nine
 for the parameter spaces. The general integer problem remains open.
 
+## Carry prediction in affine digit sets, 27 December 2026
+
+The [ninth supplement](carries/carries.pdf) studies a proposed repair
+for solving the levels of a positional construction out of order.
+A level solved early may later receive a bit from a lower level. Allow
+the summands to change after the bits arrive but fix the outgoing
+carries in advance. In the product-coset model of Theorem 1, the
+normalized success probability decays exponentially. Theorem 8 gives
+an overlap bound for all full sums of standard digits. Corollary 9
+applies to integer representations that keep the labels and all other
+digit sums fixed. None of these properties is required of a general basis.
+
+The first attempt at a product bound failed. Coupling two binary
+blocks raises the optimum from 36 to 40 successes in 64 trials.
+The proof handles such coupling through a symmetric walk with an
+entropy bound. Small nonzero displacements are counted by averaging
+over units on the dual groups and applying the pure energy bounds.
+Two AI readers examined the candidate independently. One also checked
+the two-block example and the other supplied an independent local
+test. No concrete mathematical objection remained. The [programs](carries/)
+include exact counts over 38,504 triples and 65,536 pairs of sections,
+four finite duality checks and 20,666 local tests.
+
 ## Next mathematical step
+
+It is natural to ask whether the linear second moment by itself
+restricts recovery of summand digits and carries from a small number
+of digits of the target. Such a restriction would apply without affine
+cosets, but an arbitrary basis need not admit a local recovery rule.
 
 A proof against arbitrary order-three bases would need an additional reason
 why low energy and coverage force concentration in a family susceptible to

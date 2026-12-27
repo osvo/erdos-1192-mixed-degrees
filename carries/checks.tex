@@ -1,0 +1,40 @@
+\section{Scale of the bound and finite checks}
+
+Take $G_j=\mathbb F_p^r$ with $e_j$ the first coordinate vector.
+Use a single label per color, with $U_{i,j}$ the $i$th coordinate
+axis, all its points and standard representatives. Use the residue
+itself as the encoded value. Here $P=M=W$, $L=K=1$ and
+$\mathcal D=p^{(r-1)k}$. For one block the best prediction works for
+both bits at $p-1$ values of the first coordinate and for only one
+bit at the remaining value. Each target permits the product of these
+numbers of choices across the blocks, attained by the standard lift.
+Thus $S=(1-1/(2p))^k$. The same ratio holds in \eqref{eq:overlap}
+for the positive first-coordinate shifts. Exponential decay is therefore
+of the right order for fixed $p$. If instead $p/k\to\infty$, then
+$S\to1$, and no fixed $C$ bounds $K\mathcal D$ by $C^k$.
+
+The finite checks accompanying this paper use only integer arithmetic
+and rational probabilities. For $p=2,3,5,7$ the program
+\texttt{blocks.py} takes one affine line in every direction of
+$\mathbb F_p^3$. For direction number $h$, starting at zero in the
+lexicographic order with first nonzero entry one, the offset is
+$(h+1,h^2+2,2h+1)$. It enumerates all unordered triples with
+repetition, giving $38{,}504$ triples. In one singular triple, for
+$p=2$, the integer sum map is injective despite the nontrivial kernel
+modulo two. This illustrates the need to control the overlap as well
+as the number of distinct integer sums.
+
+For the two binary blocks, \texttt{lifts.py} tries both representatives
+$d,d-2$ of each observed bit $d$ at each point. Of the $65{,}536$
+pairs of sections, $256$ separate the blocks. The largest hit counts
+out of $64$ are $36$ for separate sections and $40$ overall.
+The file \texttt{duality.py} checks weighted annihilator sums on
+four pairs of composite moduli. An independently written check,
+\texttt{check\_local.py}, tests $666$ pairs of affine subspaces
+exhaustively in five small spaces and $20{,}000$ seeded triples.
+
+\paragraphhead{Provenance}
+OpenAI Codex (GPT-6) developed the arguments, wrote this note and
+the programs, and ran the computations. Two other AI readers examined
+the main proofs, one of whom supplied the local check. No human referee report or
+proof-assistant verification is claimed.

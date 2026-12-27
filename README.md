@@ -9,6 +9,16 @@ The question asks for an additive basis of every order with a linear bound on
 the second moment of its representation function. The case of unrestricted
 bases of order three remains open.
 
+## Carry prediction in affine digit sets
+
+[Predicting carries in sums of affine digit sets](carries/carries.pdf)
+bounds the chance of fixing outgoing carries at $k$ blocks before
+learning $k$ independent incoming bits. Under the stated energy,
+multiplicity and fiber size bounds, the normalized chance is at most
+$C_0 e^{-ck}$ even with lifts that couple the blocks. The [proof and
+code](carries/) also treat standard digits with fixed labels and show
+why multiplying one-block success probabilities fails.
+
 ## Ternary products of unrelated projective lines
 
 [Sharp simultaneous gaps for signed products of three projective lines](singer/singer.pdf)
