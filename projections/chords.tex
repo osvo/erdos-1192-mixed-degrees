@@ -1,0 +1,125 @@
+\section{Parallel chords}
+Two curves are called coplanar if some affine plane over $K$ contains
+both. We use ordered chords with distinct endpoints.
+
+\begin{lemma}\label{lem:chords}
+Let $C,C'$ be irreducible nonlinear affine curves in $\A^3_K$, of
+degrees $a,a'<p$, which are not coplanar. They may coincide.
+Outside a set of at most $aa'$ projective directions, at most $2aa'$
+ordered pairs $(x,y)\in C\times C'$ with $x\ne y$ have any prescribed
+direction $[x-y]$.
+\end{lemma}
+
+\begin{proof}
+First the direction map to $\PP^2$ is dominant. Otherwise at a general
+smooth pair its differential has rank at most one. In affine coordinates
+the two tangent vectors and $x-y$ are then linearly dependent.
+Fix a general $x$ with tangent line $\ell$. On $C'$ consider the pencil
+of planes through $\ell$, sending $y$ to the plane spanned by $\ell$
+and $y$. The dependence says precisely that its differential at general
+$y$ is zero. In fact the tangent to $C'$ there lies in that plane.
+If this pencil defined a nonconstant map on the normalization of the
+projective closure of $C'$, its degree would be at most $a'<p$.
+Removing base points can only decrease the degree of a plane section.
+Such a map would be separable with generically nonzero differential,
+a contradiction. Thus the pencil is constant on $C'$ and $C'$ lies in a
+plane containing $\ell$. Since $C'$ is nonlinear the plane is unique.
+It contains general $x\in C$, contradicting noncoplanarity.
+
+A direction with infinitely many pairs gives a positive-dimensional
+fiber away from the diagonal. Both coordinate projections of an
+irreducible curve in this fiber are dense in their respective curves.
+Indeed, if $x$ were fixed, the moving $y$ would be dense in a line
+contained in $C'$, which is impossible. The same argument works with
+$x$ and $y$ interchanged. For a general $x\in C$ let
+$\Gamma_x$ be the closure in $\PP^2$ of the directions from $x$ to
+$C'$. This is an irreducible curve of degree at most $a'$ by linear
+projection. Any fixed direction with infinitely many pairs belongs to
+$\Gamma_x$ on a dense open set of $x$. For any finite list of these
+directions take two general $x$ in the common open set. Their curves
+$\Gamma_x$ can be chosen distinct, since a common image curve for all
+$x$ in a dense open set would contradict dominance of the direction
+map. This step needs no separability of that map. Bézout bounds the list
+by $(a')^2$. Interchanging the curves bounds it also by $a^2$, and
+$\min(a^2,(a')^2)\le aa'$.
+
+Finally the Segre embedding of the product of the two projective
+closures has degree $2aa'$ by the binomial formula for hyperplane
+sections. Fixing the direction imposes two equations linear in Segre
+coordinates, obtained by homogenizing the two linear conditions on
+$x-y$. By dominance the first hyperplane cuts the product properly.
+The resulting curve has degree at most $2aa'$. Any component contained
+in the second hyperplane, including a possible diagonal, contributes
+no isolated points. On each other component the second hyperplane
+cuts out at most its degree in distinct points. This bounds the total
+number of isolated points by $2aa'$. The locus of affine pairs of
+distinct geometric points is open. Every point of a finite fiber there
+is therefore isolated in the projective intersection.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Take $c_m=1/16$. If the claimed bound fails for some fixed $m$, there
+is a sequence with $p\to\infty$ and
+\begin{equation}\label{eq:contr}
+ \frac{\good(A)}{p^{-1/3}+L(A)/p}\longrightarrow\infty.
+\end{equation}
+Apply Lemma~\ref{lem:projection} with $h=1/8$. The resulting multisets $B$
+in three dimensions have $H(B)\le p/8$, $\eta=\good(B)$, and
+\[
+ \eta p^{1/3}\longrightarrow\infty,\qquad
+ D=O_m(1/\eta),\qquad D^3=o(p),\qquad D L(B)=o(p),
+\]
+where $D$ is from Lemma~\ref{lem:curve}. Retain the points covered by its
+curves, assigning each point to a single component. Discard the line
+components. At most $mD^3+DL(B)=o(p)$ occurrences are lost. Indeed,
+rational points on a line or plane over $K$ are contained in a line or
+plane of the same dimension over $\F_p$, since affine independence is
+preserved under extension of scalars.
+
+Start with all ordered pairs of retained occurrences. Discard pairs
+at the same geometric point and pairs on coplanar components. For a
+given first endpoint on a nonlinear component, all its coplanar partners
+lie in a single plane if such a plane exists. Thus these deletions cost
+at most $O_m(p)+mp^2/8$ pairs. Next discard every direction that is
+exceptional in Lemma~\ref{lem:chords} for any ordered pair of noncoplanar
+components. There are at most $D^2$ such directions. Every affine line
+meets the retained nonlinear curves in at most $D$ points, counting
+each geometric point once. The weights are at most $m$, so a fixed
+direction accounts for at most $m^2pD$ pairs. This last deletion costs
+$O_m(pD^3)=o(p^2)$ pairs.
+
+For $v\in\PP^2(\F_p)$ let $w_v$ count surviving ordered pairs of
+direction $v$. Summing Lemma~\ref{lem:chords} over component pairs gives
+\[
+  \sum_v w_v\ge (m^2-m/4)p^2,\qquad
+  \max_v w_v\le 2m^2D^2
+\]
+for large $p$. For a uniform form $u$ on $\F_p^3$ put
+$X=\sum_v w_v{\bf1}_{u(v)=0}$. Distinct projective directions have
+linearly independent representatives. The indicators are pairwise
+independent, giving
+\[
+ \E X=p^{-1}\sum_v w_v,\qquad
+ \operatorname{Var}(X)\le p^{-1}\sum_v w_v^2\le 2m^4 pD^2 .
+\]
+A good form has just $pm(m-1)$ ordered pairs of distinct occurrences
+with the same value on all of $B$. Hence for every good form,
+$\E X-X\ge 3mp/4$. Chebyshev's inequality gives
+$\eta\ll_m D^2/p$, so $\eta^3p\ll_m1$, contrary to \eqref{eq:contr}
+and the projection bound.
+\end{proof}
+
+\section{Checks and limitations}
+\input{examples}
+
+\begin{thebibliography}{9}
+\bibitem{Chen} S. Chen,
+\href{https://hexagonmath.org/pdf/2612.04926v1}{Dimension-uniform inverse
+theorems and pencil decompositions for equidistributed linear projections
+over prime fields}, Hexagon 2612.04926v1, 19 December 2026.
+\bibitem{Erdos} T. F. Bloom (ed.),
+\href{https://www.erdosproblems.com/1192}{Erd\H os problem 1192},
+also listed by
+\href{https://erdosproblemaday.com/problem/1192}{Erd\H os Problem a Day}.
+\end{thebibliography}
+\endinput

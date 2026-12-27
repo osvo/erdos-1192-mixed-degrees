@@ -1,0 +1,62 @@
+All counts in the table use one representative per nonzero projective
+class. A count $g$ therefore corresponds to $\good=(p-1)g/p^3$.
+The accompanying \texttt{run.py} checks the variance formula by both
+enumerating forms and grouping pairs by direction. It includes repeated
+points and adds the zero form in the variance calculation.
+
+\head{Curves and exceptional directions}
+For the twisted cubic $T=\{(t,t^2,t^3):t\in\F_p\}$, $p>3$, the first
+three power sums recover the elementary symmetric functions of a triple
+by Newton's identities. Counting multiplicities of multisets of sizes
+$1+1+1$, $2+1$ and $3$ gives
+\[
+ E_3(T)=6p(p-1)(p-2)+9p(p-1)+p=6p^3-9p^2+4p.
+\]
+An unordered pair of distinct parameters is recovered from the chord
+direction $[1:t+u:t^2+tu+u^2]$. For comparison take
+$C=\{(t,t^2,0)\}$ and $C'=\{(u,0,u^2)\}$ with parameters in $\F_p$.
+They have $p-1$ ordered cross pairs of direction $[0:1:-1]$.
+In any other realized direction $[1:a:b]$, we have
+$t+u=a+b$ and $t^2=a(t-u)$, leaving at most two pairs.
+This shows why the exceptional directions in Lemma~\ref{lem:chords} must
+be accounted for.
+
+\head{Finite search}
+We tested every graph $(t,t^a,t^b)$ with $2\le a<b\le p-1$ for the
+eight primes below. To compare examples we retained those with
+$2H\le p$ and $E_3\le 10p^3$. These are search filters, independent
+of the asymptotic hypotheses. The table records the largest $g$ among
+the retained graphs and its lexicographically first witness.
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrr}
+\toprule
+$p$ & Tested & Retained & $g_{\max}$ & $(a,b)$ & $H$ & $E_3$\\
+\midrule
+11 & 36 & 12 & 12 & $(2,3)$ & 3 & 6\,941\\
+13 & 55 & 27 & 2 & $(2,5)$ & 5 & 13\,057\\
+17 & 105 & 55 & 18 & $(2,3)$ & 3 & 26\,945\\
+19 & 136 & 65 & 5 & $(2,7)$ & 7 & 41\,077\\
+23 & 210 & 111 & 24 & $(2,3)$ & 3 & 68\,333\\
+29 & 351 & 185 & 30 & $(2,3)$ & 3 & 138\,881\\
+31 & 406 & 207 & 19 & $(21,26)$ & 11 & 227\,191\\
+37 & 595 & 297 & 9 & $(4,13)$ & 13 & 369\,217\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+No optimality is claimed outside this finite list. In particular the
+search does not determine the best possible decay exponent. For
+$p\equiv2\bmod 3$ the forms giving $(t+c)^3-c^3$ on $T$, together
+with the first coordinate, already yield $p+1$ good classes. Thus under
+the energy hypothesis alone in Corollary~\ref{cor:energy}, a bound
+$\good\ll p^{-\alpha}$ with $\alpha>1$ would fail already for $r=3$.
+This comparison concerns the corollary, since $L(T)/p=2/p$ in the
+more general theorem.
+
+\head{Attribution}
+This note was developed with OpenAI Codex, including the mathematical
+argument, literature search, computations and internal adversarial
+checks by AI agents. It is offered for external review.
+\endinput

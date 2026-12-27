@@ -401,7 +401,31 @@ queries, shared advice and exceptional sets. No mathematical objection
 remained. The [checks](normality/run.py) reproduce 110 exact optima for
 finite prefixes and 30 examples of sets with unique multiset sums.
 
+## Uniform projections of sparse multisets, 27 December 2026
+
+An exact tiling with factors of prime size is already restricted by
+[Rédei's theorem](https://msp.org/pjm/1989/140-1/pjm-v140-n1-p04-p.pdf).
+The qualitative approach based on many uniform projections and the
+plane interpolation bound are covered by [Chen, Theorem A and
+Proposition 2.1](https://hexagonmath.org/pdf/2612.04926v1). In
+particular Chen's Theorem D addresses the Ball–Gács conjecture.
+
+The [new note](projections/projections.pdf) treats densities that
+can decrease with $p$. Project to three coordinates, use a plane equation
+after generic projection to control the total degree of the curves carrying
+most of the mass, and count directions between noncoplanar curves. Excluding
+a bounded number of exceptional directions per degree product is necessary
+even for parabolas. The variance estimate gives the exponent $1/3$.
+Two independent AI reviews examined the proof. The 57 records of the
+three tables were also recomputed independently. These checks provide
+neither external peer review nor a claim of priority.
+
 ## Next mathematical step
+
+The Fourier-zero estimate concerns exact uniformity. It does not control
+how often all mixed counts vanish at the same target. The next question is
+whether one can construct a power-saving exceptional set by using
+nonconstant mixed counts with bounded mean square.
 
 The decision-tree result leaves open recovery from all target digits.
 A construction with coverage and small energy would have to distribute

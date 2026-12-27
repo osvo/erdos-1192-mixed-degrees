@@ -9,6 +9,17 @@ The question asks for an additive basis of every order with a linear bound on
 the second moment of its representation function. The case of unrestricted
 bases of order three remains open.
 
+## Uniform projections over prime fields
+
+[Uniform projections of sparse multisets](projections/projections.pdf)
+bounds the fraction of Fourier zeros by $O_{m,r,K}(p^{-1/3})$ for $mp$
+points of energy at most $Kp^r$, with $r\ge3$ and fixed $m,r,K$.
+The estimate is independent of the dimension. An exactly constant
+convolution of such multisets needs at least order $p^{1/3}$ factors.
+The [proof and code](projections/) use a geometric estimate for parallel
+chords and include a search over 1,894 monomial graphs. Nonconstant
+representation counts are allowed in the Erdős problem.
+
 ## Local recovery for arbitrary integer sets
 
 [Local recovery of summands and carries](normality/normality.pdf)

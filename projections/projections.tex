@@ -1,0 +1,257 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=24mm,bottom=24mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,
+  pdftitle={Uniform projections of sparse multisets},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Uniform projections of sparse multisets}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\good}{\gamma}
+\newcommand{\card}[1]{\left|#1\right|}
+\newcommand{\head}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\begin{center}
+{\sffamily\bfseries\color{sea}\small ERD\H OS PROBLEM 1192 \quad / \quad FINITE MODELS}\\[6pt]
+{\LARGE\bfseries\color{ink}Uniform projections of sparse multisets}\\[6pt]
+{\large Juan Camilo Osorio Oviedo}\\[2pt]
+{\small 27 December 2026}
+\end{center}
+\begin{abstract}
+Let $A$ consist of $mp$ points with multiplicities in a vector space over
+a prime field, with $m$ fixed. We give a dimension-independent bound
+for the fraction of linear forms taking each value $m$ times. Unless
+an affine plane contains a fixed positive fraction of the mass, this
+fraction is $O_m(p^{-1/3}+L/p)$, where $L$ is the maximum mass on a
+line. A linear bound for the $r$-fold additive energy at the scale
+$p^r$, for any $r\ge3$, therefore gives a power saving for the density
+of Fourier zeros. The proof counts parallel chords between space curves
+after a random projection to dimension three.
+\end{abstract}
+
+\section{Statement and application}
+Let $p$ be prime, $V=\F_p^n$, $n\ge3$, and $m\ge1$ an integer.
+An occurrence of a point in a multiset is distinguished from every other
+occurrence. For a multiset $A$ of mass $mp$ put
+\[
+ L(A)=\max_{\ell}|A\cap\ell|,\qquad H(A)=\max_{P}|A\cap P|,
+\]
+where $\ell$ and $P$ run over affine lines and affine planes, respectively.
+We call a linear form $u\in V^*$ good if every value in $\F_p$ occurs
+$m$ times on $A$. Write $\good(A)$ for the probability of this event
+under the uniform distribution on \emph{all} forms, including zero.
+
+\begin{theorem}\label{thm:main}
+There are constants $c_m,C_m>0$, independent of $n$ and $p$, such that
+\[
+ H(A)\le c_m p\qquad\Longrightarrow\qquad
+ \good(A)\le C_m\left(p^{-1/3}+\frac{L(A)}p\right).
+\]
+\end{theorem}
+
+For any fixed positive density of good forms, Chen~\cite[Theorem A]{Chen}
+proves the stronger structural conclusion that the entire support is
+contained in a bounded number of lines. Our question concerns densities
+that tend to zero. We use his weighted plane inequality and then treat
+noncoplanar curves by counting directions of pairs. The argument needs
+no estimate for splitting fields of high degree.
+
+Write $E_r(A)$ for the number of ordered pairs of ordered $r$-tuples of
+occurrences of $A$ with the same sum. Repetition is allowed. For a
+nontrivial additive character $\psi$ of $\F_p$, set
+$\widehat A(u)=\sum_{a\in A}\psi(u(a))$.
+
+\begin{corollary}\label{cor:energy}
+Fix $r\ge3$, $K>0$ and $m\ge1$. If $E_r(A)\le Kp^r$, then
+\[
+ \Pr_{u\in V^*}\bigl(\widehat A(u)=0\bigr)
+   =\good(A)\ll_{m,r,K} p^{-1/3}.
+\]
+In particular, if $A_1,\ldots,A_s$ satisfy the same bounds, each with
+mass $m_i p$ for $1\le m_i\le m$, then the density of zeros of the
+Fourier transform of their convolution is $O_{m,r,K}(s p^{-1/3})$.
+A constant convolution requires $s\gg_{m,r,K}p^{1/3}$.
+\end{corollary}
+
+\begin{proof}
+The minimal polynomial of a primitive $p$th root of unity over the
+rationals is $1+X+\cdots+X^{p-1}$. Thus vanishing is equivalent to
+equal fiber counts. If an affine $j$-flat contains $M$ occurrences, its
+$r$-fold sum lies in a translate of a space of size $p^j$.
+Cauchy--Schwarz gives $M^{2r}\le p^j E_r(A)$. Hence
+\[
+ H(A)\ll_{r,K}p^{1/2+1/r}=o(p),\qquad
+ L(A)\ll_{r,K}p^{1/2+1/(2r)}\ll_{r,K}p^{2/3}.
+\]
+Apply \cref{thm:main}. For the last assertion use the product formula
+for Fourier transforms, the union bound, and the fact that a constant
+has zero transform on every nonzero form.
+\end{proof}
+
+\head{Scope}
+For Erd\H os problem 1192~\cite{Erdos}, the finite model of interest
+has $n=r$ and energy $O(p^r)$. If a union of a bounded number of
+pieces has this energy then so does each piece. A piece whose size is
+not divisible by $p$ has no Fourier zeros at all. Thus, for pieces of
+size $O(p)$ and all sufficiently large primes, no mixed sum of a fixed
+number of nonempty pieces has the same multiplicity everywhere.
+Mere coverage permits nonconstant multiplicities. Even
+coverage with few exceptions and a small variance is a different
+requirement, and the additive-basis question remains open.
+
+\section{Reduction to three coordinates}
+We may restrict attention to sufficiently large $p$ in terms of $m$.
+The notation $O_m$ and $\ll_m$ permits dependence on $m$ only.
+All geometric degrees below are degrees of projective closures over
+$K=\overline{\F}_p$.
+
+\begin{lemma}\label{lem:projection}
+Fix $h>0$. If $H(A)\le hp/2$ and $\good(A)\ge p^{-1/3}$, there is
+a linear map $\pi:V\to\F_p^3$ whose image multiset $B=\pi(A)$ satisfies
+\[
+ \good(B)\ge\good(A)/2,\quad H(B)\le hp,\quad
+ L(B)\le 2L(A)+O(p^{2/3})
+\]
+for sufficiently large $p$ depending on $h,m$.
+\end{lemma}
+
+\begin{proof}
+Choose a uniformly random linear map. For every fixed nonzero form on
+$\F_p^3$, the composition is uniform on $V^*$, so
+$\E\good(B)=(1-p^{-3})\good(A)$.
+An affinely independent ordered triple becomes collinear, allowing
+coincidences, with probability $O(p^{-2})$. For an affinely independent
+ordered quadruple the probability of becoming coplanar is $O(p^{-1})$.
+Indeed the images of the independent difference vectors are independent
+uniform random samples in $\F_p^3$.
+The expected numbers of these two kinds of lost independence are
+$O_m(p)$ and $O_m(p^3)$, respectively.
+
+If a projected line contains $T>2L(A)$ occurrences, at least
+$T(T-L(A))^2$ ordered triples on it were affinely independent before
+projection. Choose their preimages successively, avoiding the point and
+then the line already spanned. Thus a line with
+$T>2L(A)+p^{2/3}$ has probability $O_m(p^{-1})$ of existing, by
+Markov's inequality on the total number of lost triples.
+A projected plane with $T>hp$ likewise accounts for at least
+$T(T-H(A))^3$ lost quadruples. Its probability is $O_{m,h}(p^{-1})$.
+Discarding both events subtracts $O_{m,h}(p^{-1})$ from the expectation
+at most, which proves the claim.
+\end{proof}
+
+\section{Curves containing most of the mass}
+We recall the plane inequality of Chen~\cite[Proposition 2.1]{Chen}.
+If $Z\subset K^2$ consists of $N$ distinct points with nonzero weights
+$w_z\in K$ and $\sum_z w_z P(z)=0$ for all polynomials of total degree
+at most $b$, then $N<t(b+3-t)$ implies that some nonzero polynomial of
+degree less than $t$ vanishes on $Z$.
+We record an interpolation proof in the range used here. For $d$ the
+least degree of an equation $F$ for $Z$, a dimension count gives
+$d=O(\sqrt N)$. Suppose $d\le (b+2)/2$. Every equation $G$ of degree
+$e\le b+2-d$ for $Z$ is divisible by $F$. Indeed, remove their common
+factor $J$ of degree $j$. If $j<d$, there is a point of $Z$ off $J=0$,
+by minimality. The coprime residual plane equations of degrees $d-j,e-j$
+contain all such points in their intersection. Their homogenizations
+have no common component. A finite plane complete intersection of degrees
+$a,c$ admits arbitrary interpolation on its reduced points in degree
+$a+c-2$. This follows from the resolution of its ideal sheaf
+\[
+ 0\to\mathcal O(-a-c)\to\mathcal O(-a)\oplus\mathcal O(-c)
+ \to\mathcal I\to0
+\]
+on $\PP^2$, twisted by $a+c-2$, and surjectivity from the finite scheme
+to its reduction on sections. Multiplying a separator by $J$ therefore
+isolates one point of $Z$ in degree $\le d+e-j-2\le b$, a contradiction.
+A constant nonzero residual equation would already make the intersection
+empty. Now let $H_Z(s)$ denote the evaluation rank in degree at most $s$,
+and set $H_Z(-1)=0$. The full-support relation makes the evaluation
+spaces in complementary degrees orthogonal for a nondegenerate weighted
+pairing. In particular
+\[
+ N\ge H_Z(d-2)+H_Z(b+2-d)=d(b+3-d).
+\]
+The equality uses the divisibility just proved and the dimensions of
+the spaces of bivariate polynomials. This proves the needed inequality
+when $b/\sqrt N$ is large.
+
+\begin{lemma}\label{lem:curve}
+For $p$ sufficiently large in terms of $m$, let $B$ be a multiset of
+mass $mp$ in $\F_p^3$, and let
+$\eta=\good(B)\ge p^{-1/3}/2$. There is a union of irreducible affine
+curves over $K$ of total degree at most $D=\lceil 16m/\eta\rceil$
+containing all but at most $mD^3$ occurrences of $B$.
+\end{lemma}
+
+\begin{proof}
+A good form bounds the weight at each point by $m<p$.
+For $0\le j\le b=\lfloor\eta p/2\rfloor$, the homogeneous polynomial
+$\sum_{x\in B}u(x)^j$ in the three coordinates of $u$ vanishes on
+every good form, since $j<p-1$ and each value occurs $m$ times.
+For $j=0$ the sum is $mp=0$ in the field. As a nonzero polynomial
+of degree $j$ has at most $jp^2$ zeros over $\F_p$, these are polynomial
+identities. All multinomial coefficients in degree $j<p$ are nonzero
+modulo $p$. Consequently
+\begin{equation}\label{eq:moment}
+ \sum_{x\in B}P(x)=0\qquad(P\in K[X,Y,Z],\ \deg P\le b).
+\end{equation}
+For every linear projection over $K$ to the plane that separates the
+distinct support points, the projected weights are nonzero. The preceding
+plane bound applies with $N\le mp$, since $b/\sqrt N$ tends uniformly
+to infinity and $D(b+3-D)>mp$ for sufficiently large $p$.
+
+Choose coordinates $t,y,z$ over $K$ with $t$ separating the support.
+Both projections $(t,y)$ and $(t,z)$ satisfy equations of degree at most
+$D$. Replace each factor $t-c$, including repeated factors, by a linear
+factor in the other coordinate through the unique point above $c$, or
+remove it if no such point exists. A common factor of equations in
+$K[t,y]$ and $K[t,z]$ must belong to $K[t]$, so the resulting equations
+are coprime. Their affine intersection is pure of dimension one and has
+total degree at most $D^2$ by Bézout. Discard components $C$ containing
+at most $D\deg C$ distinct
+support points. At most $mD^3$ occurrences are lost.
+
+For a general linear projection to the plane the remaining curves have
+distinct images of the same degrees as the curves. Here are details.
+The center at infinity avoids the projective closures of all the
+curves, each of which has finitely many points at infinity. For two
+of the curves,
+possibly the same, ordered distinct affine pairs have dimension at most
+two. Their directions map to the projective plane at infinity. A general
+direction has at most finitely many such pairs by the fiber dimension
+theorem. Thus different curves have different projected images and the
+restriction to each is generically injective. A general line pulls
+back to a plane section. Hence the degree of the source curve equals
+the field extension degree times the degree of the image. The source
+degree is $\le D^2<p$ for large $p$, so the map is separable and hence
+birational. The two curve degrees agree.
+This general projection also separates all support points. Its plane
+equation of degree at most $D$ must contain each remaining image by
+Bézout, since more than $D\deg C$ distinct image points lie on it.
+The sum of their degrees is therefore at most $D$.
+\end{proof}
+
+\input{chords}
+\end{document}
