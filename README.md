@@ -9,6 +9,16 @@ The question asks for an additive basis of every order with a linear bound on
 the second moment of its representation function. The case of unrestricted
 bases of order three remains open.
 
+## Query and circuit bounds for recovering one summand
+
+[Digit queries and constant-depth circuits for recovering a summand](digitcost/digitcost.pdf)
+proves a lower bound of $k^c$ digit reads per output position on average
+and a size lower bound of $\exp(k^c)$ for fixed-depth AND/OR circuits
+with negations. These hold under a linear square-mean bound for a decoder
+recovering one summand with at most $k^{1-\varepsilon}$ errors on a
+positive fraction of $k$-bit targets, with $\varepsilon>0$ fixed.
+The [proof and exact checks](digitcost/) also treat finite Sidon sets.
+
 ## Uniform projections over prime fields
 
 [Uniform projections of sparse multisets](projections/projections.pdf)

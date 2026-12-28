@@ -1,5 +1,33 @@
 # Research record
 
+## 28 December 2026. The cost of recovering a summand
+
+The [new note](digitcost/digitcost.pdf) addresses recovery at high
+accuracy for arbitrary sets of bounded normalized energy.
+It proves a power lower bound on the mean number of digit queries
+and an exponential-in-a-power lower bound on the size of fixed-depth
+AND/OR circuits with negations. The circuit argument uses
+[Tal, Theorem 1](https://doi.org/10.4230/LIPIcs.CCC.2017.15).
+The earlier [cylinder estimate](normality/cylinders.tex) is reproved.
+
+The attempt to delay some summand coordinates while recovering others
+led to the use of refining partitions. Pointwise monotonicity of the
+Fourier coefficients fails even on two points. Monotonicity of the
+underlying difference measures instead bounds the total variation
+measured by the sum of the r-th powers of the changes. The proof uses
+disjoint sets of new frequencies and the same random order of answer
+positions for all levels.
+
+The original query argument and the full note received separate AI
+reviews. The shared preprocessing allowance is included in the overall
+truncation at five times the sampled length times one plus the mean
+query budget. The objection about the remaining budget was rechecked.
+The [finite checks](digitcost/) use integer arithmetic.
+
+This result places no unconditional restriction on the availability
+of a representation. For a construction one still needs to achieve
+coverage and low energy together, allowing a global decoder.
+
 ## Status on 26 December 2026
 
 The manuscript gives a partial result on [Erdős problem 1192](https://erdosproblemaday.com/problem/1192).

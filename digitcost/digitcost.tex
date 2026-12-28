@@ -1,0 +1,545 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=23mm,headheight=15pt,headsep=7mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[scaled=.91]{sourcesanspro}
+\usepackage{microtype,booktabs,xcolor,enumitem,fancyhdr}
+\definecolor{ink}{HTML}{17334B}
+\definecolor{sea}{HTML}{09645D}
+\usepackage[unicode,colorlinks=true,linkcolor=sea,urlcolor=sea,citecolor=sea,
+  pdftitle={Digit queries and constant-depth circuits for recovering summands},
+  pdfauthor={Juan Camilo Osorio Oviedo}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}J. C. Osorio Oviedo}
+\fancyhead[R]{\small\sffamily\color{ink}Recovering a summand}
+\fancyfoot[C]{\small\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{1pt}
+\setlength{\emergencystretch}{1.7em}
+\setlist{nosep,leftmargin=*}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\AC}{\mathsf{AC}^0}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Chat}{\widehat G}
+\newcommand{\res}{\mathbin{\upharpoonright}}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{#1.}\ }
+\begin{document}
+\begin{center}
+  {\small\sffamily\bfseries\color{sea}ADDITIVE COMBINATORICS \quad / \quad ERD\H OS PROBLEM 1192}\par
+  \vspace{8pt}
+  {\Large\bfseries\color{ink}Digit queries and constant-depth circuits\\[3pt]
+  for recovering a summand\par}
+  \vspace{7pt}
+  \textsc{Juan Camilo Osorio Oviedo}\qquad 28 December 2026
+\end{center}
+\begin{abstract}
+Let $A$ be a set of nonnegative integers with a linear bound on
+the sum of the squares of its ordered $r$-term representation counts.
+We study the task of recovering one summand, with the representation
+chosen in the decoder's favour. On a positive fraction of $k$-bit targets,
+even $k^{1-\eps}$ errors require at least $k^c$ digit reads per output
+bit on average. A fixed-depth circuit of unbounded fan-in AND and OR
+gates with negations requires size at least $\exp(k^c)$.
+Here $c>0$ can depend on the fixed parameters. The finite estimates also
+apply to recovering either summand on a positive fraction of the sums of
+a dense Sidon set. The proof bounds the changes of Fourier transforms
+of differences as a partition of the inputs is refined.
+The general existence question for additive bases remains open.
+\end{abstract}
+
+
+\section{Results}\label{sec:results}
+Fix integers $r,q\ge2$. For $N=q^k$ with integral $k\ge1$, take nonempty sets $A_i$ in
+$G=\ZZ/N\ZZ$ and use representatives in $[0,N)$. Write
+\[
+ E_r(B)=\#\{(x,y)\in B^r\times B^r:\textstyle\sum x_i=\sum y_i
+                    \text{ in }G\},
+ \qquad E=\bigg(\prod_{i=1}^r E_r(A_i)\bigg)^{1/r}.
+\]
+Given a tuple $x\in\prod_i A_i$ the decoder sees only its sum
+$s=\sum x_i$ in $G$. Its goal is to output the $k$ digits of $x_1$.
+We allow any fixed injective encoding of $A_1$ in $k$ base-$q$ digits
+instead. All algorithms are deterministic and can depend on the sets,
+the encoding and $k$. They receive no hints depending on the representation.
+Errors are counted in Hamming distance to a \emph{single} codeword.
+Take an integer $0\le e\le k$ for the allowed number of errors. Logs are natural.
+
+\begin{theorem}[Digit reads]\label{th:query}
+For each output digit take a separate adaptive decision tree querying
+individual base-$q$ digits of $s$. All trees start from scratch.
+Let $T$ count tuples with at most $e$ errors and at most $kd$ reads
+in total across the output trees, where $d\ge0$. Then
+\begin{equation}\label{eq:query}
+ T^2\log\left(2+\frac{k}{1+e}\right)
+ \ll_{r,q} NE \log(2+d).
+\end{equation}
+There is no restriction on computation between reads. If a preliminary
+adaptive stage makes at most $b$ additional reads and shares its transcript
+with every tree, those reads are excluded from $kd$. The estimate then holds with $k/(1+e)$ in the logarithm
+replaced by $k/((1+e)m_0)$, where $m_0=\max(1,\lceil b/(1+d)\rceil)$.
+\end{theorem}
+
+\begin{theorem}[Circuits]\label{th:circuit}
+Take $q=2$. A Boolean circuit of fixed depth at most $h\ge1$ and size $S$
+on the $k$ bits of $s$ has $k$ output bits. It can share gates, using
+unbounded fan-in AND and OR gates and negations. Count size in gates,
+and depth in layers of AND and OR gates. If $T$ counts tuples with at most
+$e$ output errors, then
+\begin{equation}\label{eq:ac}
+ T^2\log\left(2+\frac{k}{1+e}\right)
+ \ll_{r,h} NE\log\log(4+S+k).
+\end{equation}
+\end{theorem}
+
+\para{Integer sums}
+The same estimates hold, up to constants, with integer energies and the same input $s$ reduced modulo $N$.
+Indeed each residue has at most $r$ possible lifts as a sum,
+so Cauchy's inequality gives $E_r(B)\le r E_r^{\ZZ}(B)$, where
+$E_r^{\ZZ}$ uses integer equality. When $A_i=A$ for every $i$,
+each target for which a representation works contributes a tuple to $T$.
+One may put any chosen summand first. This allows the choice of a
+representation to depend on the output.
+
+\newpage
+\begin{corollary}\label[corollary]{cor:int}
+Let $R_r(n)$ count ordered representations of $n$ as a sum of $r$
+members of $A\subseteq\ZZ_{\ge0}$ with repetition allowed, and suppose
+$\sum_{n\le X} R_r(n)^2\le B X$ for all large $X$. Fix
+$\delta>0$, $0<\eps\le1$. Suppose at least $\delta N$ integers in
+$[0,N)$ admit a representation for which one summand agrees with
+the output except in at most $k^{1-\eps}$ positions. For all sufficiently
+large $k$ the following bounds hold, with positive exponents depending
+only on $r,q,B,\delta,\eps$ and, for circuits, $h$.
+\begin{enumerate}[label=(\roman*)]
+\item Without preprocessing, the mean number of reads per digit,
+averaged over these targets, is at least $k^c$.
+\item For $q=2$ the circuit size is at least $\exp(k^c)$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Use $A\cap[0,N)$ and the bound through $rN$ to get $E\le r^2 B N$.
+In (i) at least half the targets use at most twice the mean budget.
+Now \cref{eq:query} forces $\log(2+d)\gg\log k$ for that doubled budget.
+In (ii), \cref{eq:ac} forces $\log\log(4+S+k)\gg\log k$.
+Reducing the exponents absorbs constants.
+\end{proof}
+
+\para{A finite consequence}
+Let $A\subset[0,2^k)$ be an integer Sidon set of size $n\ge b_* 2^{k/2}$
+with fixed $b_*>0$. Every unordered pair, including doubles, has a
+different sum. Thus $|A+A|=n(n+1)/2$ and
+$E_2^{\ZZ}(A)=2n^2-n=O(2^k)$. Use $N=2^{k+1}$ to avoid wraparound
+and pad the answer with a leading zero. On a fixed positive fraction
+of $A+A$, recovering either summand to $k^{1-\eps}$ errors
+has the same power and exponential lower bounds.
+This consequence requires no additive basis hypothesis.
+
+
+\para{Context}
+Erd\H os \cite[question 10, p.~99]{Erdos} asked if for each $r\ge2$
+there is a set satisfying the square-mean hypothesis of \cref{cor:int}
+with $R_r(n)>0$ for every sufficiently large $n$. Ruzsa \cite{Ruzsa}
+proved this for $r=2$. MacKenzie's preprint \cite{Mac} gives an
+$O_r(X\log\log X)$ bound for general order. For related obstructions
+see L\'opez Sanz \cite{LS} on predicting a sum after \emph{repeating}
+a summand from a class, and the weighted estimates in \cite{packing}.
+Here we predict a class of one input from the original sum.
+An earlier note \cite{local} bounds the accuracy advantage of
+bounded-depth digit trees, giving a logarithmic depth requirement
+for a fixed advantage. Its estimates also concern carries. We use the
+cylinder calculation from that note and a different argument for high
+accuracy. The circuit result uses Tal's theorem \cite{Tal}.
+The bounds impose conditions on recovery procedures. The definition
+of a basis does not require such a procedure.
+
+\section{Fourier estimates for a sequence of partitions}
+For a measure $\nu$ on a finite abelian group $G$ of order $N$, write
+$\widehat\nu(\chi)=\sum_x \overline{\chi(x)}\,\nu(x)$, $\chi\in\Chat$.
+For functions $g$ use the factor $1/N$ in front of the sum. Thus
+$\sum_\chi|\widehat g(\chi)|^2=N^{-1}\sum_x|g(x)|^2$.
+Convolution of measures uses ordinary summation. Take independent
+$X_i$ with probability laws $\mu_i$, and let $Y=\sum_i X_i$. Set
+\[
+ u_i=|\widehat\mu_i|^2,\quad
+ F_i=\sum_\chi u_i(\chi)^r,\quad F=\bigg(\prod_i F_i\bigg)^{1/r},
+ \quad v=\prod_{i=2}^r u_i .
+\]
+Each $F_i\ge1$ by the trivial character. For uniform laws on the sets
+in \cref{sec:results}, orthogonality gives
+\begin{equation}\label{eq:norm}
+ F_i=N E_r(A_i)/|A_i|^{2r},\qquad
+ F= NE\big/\bigg(\prod_i |A_i|\bigg)^2 .
+\end{equation}
+
+Let $a_j(X_1)$, $1\le j\le J$, be labels inducing successively finer
+partitions. Use the unnormalised restrictions $\mu_{j,a}$ of $\mu_1$
+to the cells $a_j=a$. Define
+\[
+ w_j=\max_a\|\mu_{j,a}\|_1,\qquad
+ \lambda_j(\chi)=\sum_a|\widehat{\mu}_{j,a}(\chi)|^2\le w_j .
+\]
+Set $w_{J+1}=0$, $\lambda_{J+1}=0$.
+
+\begin{lemma}[Variation under refinement]\label[lemma]{lem:var}
+One has $\sum_\chi\lambda_j(\chi)^r\le F_1$ for every $j$ and
+\begin{equation}\label{eq:var}
+  \sum_{j=1}^J\sum_{\chi\in\Chat}
+  |\lambda_j(\chi)-\lambda_{j+1}(\chi)|^r \le F_1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For an independent copy $X'_1$ put
+\[
+ M_j(z)=\Prob(X_1-X'_1=z,\ a_j(X_1)=a_j(X'_1)).
+\]
+Then $\widehat M_j=\lambda_j$. As \emph{measures},
+$M_j\ge M_{j+1}\ge0$, taking $M_{J+1}=0$. The Fourier transforms
+need not decrease at a given frequency. For example, splitting the
+uniform law on $\ZZ/2\ZZ$ into singletons raises the nontrivial
+coefficient from zero to $1/2$.
+By convolution at zero,
+\[
+ \sum_\chi\lambda_j^r=N M_j^{*r}(0)\le F_1,
+ \qquad
+ \sum_\chi\lambda_j^s\lambda_{j+1}^{r-s}
+ \ge \sum_\chi\lambda_{j+1}^r\quad(1\le s<r).
+\]
+The first inequality drops the label restrictions, and the second
+replaces $s$ copies of $M_j$ by $M_{j+1}$.
+For $a,b\ge0$, $|a-b|^r\le(a-b)(a^{r-1}-b^{r-1})$, by expanding
+the larger of $a,b$ as the smaller plus $|a-b|$. Sum this inequality
+with $a=\lambda_j(\chi)$, $b=\lambda_{j+1}(\chi)$. The two mixed
+terms give
+$\sum_\chi|\lambda_j-\lambda_{j+1}|^r\le
+\sum_\chi\lambda_j^r-\sum_\chi\lambda_{j+1}^r$.
+Telescoping proves \cref{eq:var}.
+\end{proof}
+
+
+For a prediction of $a_j(X_1)$ from $Y$, let $g_{j,a}(y)$ indicate
+that the prediction at $y$ is $a$. The possible labels include all
+output values, with empty cells allowed. Write $p_j$ for its success
+probability. Let $\varnothing=K_0\subseteq K_1\subseteq\cdots\subseteq
+K_J\subseteq\Chat$ and set
+\[
+ \tau_j^2=\sum_a\sum_{\chi\notin K_j}|\widehat g_{j,a}(\chi)|^2,
+ \qquad B_j=w_j|K_{j-1}|^{1/r}+w_{j+1}|K_j|^{1/r}.
+\]
+
+\begin{proposition}[Predictions at several scales]\label[proposition]{prop:band}
+For any set $I\subseteq\{1,\ldots,J\}$ of levels,
+\begin{equation}\label{eq:band}
+ \sum_{j\in I}p_j^2\le 2F\bigg(1+\sum_{j\in I}(B_j+\tau_j^2)\bigg).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Pair $g_{j,a}$ with $\mu_{j,a}*\mu_2*\cdots*\mu_r$ and sum over $a$.
+Parseval gives $\sum_{a,\chi}|\widehat g_{j,a}(\chi)|^2=1$.
+Separating the frequencies inside and outside $K_j$ and applying
+Cauchy to each part yields
+\begin{equation}\label{eq:prob}
+ p_j \le
+ \bigg(\sum_{\chi\in K_j}\lambda_j v\bigg)^{1/2}+\tau_j\sqrt F,
+\end{equation}
+since $\sum_\chi\lambda_j v\le F$ by H\"older and \cref{lem:var}.
+For any set $K$ of frequencies, H\"older gives
+$\sum_{K}v\le |K|^{1/r}\prod_{i=2}^r F_i^{1/r}\le |K|^{1/r} F$.
+On $K_{j-1}$ use $\lambda_j\le w_j$, and on
+$H_j=K_j\setminus K_{j-1}$ use
+$\lambda_j\le|\lambda_j-\lambda_{j+1}|+w_{j+1}$. Consequently
+\[
+ \sum_{K_j}\lambda_j v\le B_j F+
+                   \sum_{H_j} |\lambda_j-\lambda_{j+1}|\,v .
+\]
+Disjointness of the $H_j$ gives
+\[
+ \sum_{j\in I}\sum_{H_j} |\lambda_j-\lambda_{j+1}|\,v
+ \le\bigg(\sum_{j,\chi}|\lambda_j-\lambda_{j+1}|^r\bigg)^{1/r}
+          \prod_{i=2}^r\bigg(\sum_\chi u_i^r\bigg)^{1/r}\le F .
+\]
+Now square \cref{eq:prob} using $(a+b)^2\le2(a^2+b^2)$ and sum.
+\end{proof}
+
+\section{Sampling the answer word}\label{sec:sample}
+Return to $G=\ZZ/q^k\ZZ$ and independent uniform $X_i\in A_i$.
+For a uniformly random permutation $\pi$ of the $k$ positions, take
+the first $m$ positions in this order as a label of $X_1$ in its fixed
+encoding. Let $w(m,\pi)$ be its largest cell probability.
+
+\begin{lemma}\label[lemma]{lem:mass}
+If $|A_1|\ge N^{1/(2r)}$, there is a $c=c(r,q)>0$ such that
+for $1\le m\le k$,
+\[
+  \Prob_\pi(w(m,\pi)>\exp(-cm))\le 2\exp(-cm).
+\]
+\end{lemma}
+\begin{proof}
+For $0<z<1$ the size of a $q$-ary Hamming ball of radius $\beta k$
+is at most $z^{-\beta k}(1+(q-1)z)^k$, by the binomial theorem.
+Choose $z$ small, then $\beta>0$ small, so this is at most $q^{k/(4r)}$.
+The probability that the encodings of independent $X_1,X_1'$ are
+within this distance is at most $q^{-k/(4r)}$ by injectivity.
+Otherwise the chance of agreement at all sampled positions is at most
+$(1-\beta)^m$ by sampling without replacement. For fixed $\pi$ the
+probability of label agreement dominates $w(m,\pi)^2$. Thus
+$\EE_\pi w(m,\pi)^2\le q^{-k/(4r)}+(1-\beta)^m$.
+Take $3c\le\min((\log q)/(4r),-\log(1-\beta))$ and apply Markov.
+\end{proof}
+
+
+\begin{proposition}\label[proposition]{prop:sample}
+Fix $m_0\ge1$ integral and $D\ge1$. Let $\mathcal T\subseteq\prod_i A_i$
+have probability $P$ under the product law. Suppose that for each integer
+\[
+   m_0\le m\le U=\frac{k}{4(1+e)}
+\]
+and each $\pi$ there is a prediction from $Y$ of the sampled label.
+Assume its success probability averaged over $\pi$ is at least $P/2$.
+For each $m,\pi$ suppose there is a set $K$ of at most $\exp(Dm)$
+frequencies with
+\begin{equation}\label{eq:tail}
+   \sum_a \sum_{\chi\notin K}|\widehat g_a(\chi)|^2\le4^{-m}
+\end{equation}
+for the output indicators of that prediction. Then
+\begin{equation}\label{eq:sample}
+ P^2\log\left(2+\frac{k}{(1+e)m_0}\right)
+       \ll_{r,q} F\log(2+D).
+\end{equation}
+\end{proposition}
+\begin{proof}
+If $|A_1|<N^{1/(2r)}$, the diagonal tuples in the energy give
+$F\ge F_1^{1/r}\ge N^{1/(2r)}$ and the result follows from $P\le1$.
+Otherwise take $c$ from \cref{lem:mass}. Set
+$L=\lceil C D\rceil$ for a sufficiently large $C=C(r,q)\ge2$.
+Use $m_j=m_0 L^{j-1}\le U$, $1\le j\le J$, and one common random
+permutation at all these levels. The labels now refine. For each
+$\pi$ form $K_j$ by taking the union of the frequency sets up to level $j$.
+Then $|K_j|\le \exp(2Dm_j)$ and $\tau_j^2\le 4^{-m_j}$.
+
+For this $\pi$ retain $j$ when $w_j\le\exp(-cm_j)$ and, if $j<J$,
+$w_{j+1}\le\exp(-cm_{j+1})$. On retained levels $j\ge2$ we have
+\[
+ w_j |K_{j-1}|^{1/r} \le
+ \exp(-cm_j+2D m_{j-1}/r)\le\exp(-cm_j/2).
+\]
+The same estimate with $j+1$ in place of $j$ controls the other
+part of $B_j$. At the two ends use $K_0=\varnothing$ and $w_{J+1}=0$.
+Thus the retained levels contribute $O_{r,q}(F)$ to $\sum_j p_j^2$
+by \cref{prop:band}. By \cref{lem:mass} the expected number discarded
+is at most $4\sum_j\exp(-cm_j)=O_{r,q}(1)$. Using $p_j\le1$ there,
+then Jensen's inequality on the full list, gives
+\[
+ JP^2/4\le\sum_j(\EE_\pi p_j)^2\le\EE_\pi\sum_j p_j^2\ll_{r,q}F.
+\]
+Finally $U<m_0 L^J$, also when $J=0$. The logarithm on the left of
+\cref{eq:sample} is $O((1+J)\log(2+D))$ with constants depending on
+$r,q$. Use $P\le1$ and $F\ge1$ for the extra 1.
+\end{proof}
+
+\section{From digit reads to frequencies}
+We include the cylinder estimate of \cite{local} to specify the
+Fourier conventions and keep the tree argument self-contained.
+A cylinder prescribes values of individual base-$q$ digits.
+\begin{lemma}\label[lemma]{lem:cyl}
+If a cylinder fixes $s$ distinct positions in $G=\ZZ/q^k\ZZ$,
+its indicator $f$ satisfies $\sum_\chi|\widehat f(\chi)|^{3/2}\le B^{s+1}$
+for an absolute constant $B$.
+\end{lemma}
+\begin{proof}
+Write $D_b(t)=b^{-1}\sum_{a=0}^{b-1}\exp(-2\pi\mathrm i at)$.
+The geometric series gives
+$|D_b(t)|\le\min(1,1/(2b\|t\|))$, with $\|t\|$ the distance to
+the nearest integer and the bound 1 used at integers. In particular
+\[
+ \sup_{\theta\in\mathbb R}\sum_{v=0}^{b-1}
+ |D_b((v+\theta)/b)|^{3/2}\le B.
+\]
+Indeed, grouping distances to $b\ZZ$ in intervals of unit length
+costs at most a constant times $1+\sum_{n\ge1}n^{-3/2}$.
+
+The normalized Fourier transform at frequency $h$ factors over
+positions, with a prescribed position contributing modulus $1/q$.
+A maximal free interval of length $g$ starting at position $l$,
+numbered from zero at the units digit, contributes modulus
+$|D_{q^g}(h q^l/N)|$. Sum over the frequency from the low positions
+upwards. At a free interval the remaining modulus is $M=N/q^l$.
+Write $h=h'+(M/b)v$, $b=q^g$, with $0\le h'<M/b$ and $0\le v<b$.
+All higher factors are independent of $v$, and the displayed estimate
+bounds the cost of its sum by $B$. At a prescribed position the same
+step with $b=q$ costs $q\cdot q^{-3/2}\le1$.
+There are at most $s+1$ free intervals.
+\end{proof}
+
+
+\begin{lemma}\label[lemma]{lem:tree}
+For a depth-$t$ digit tree with at most $q^m$ possible answers,
+$1\le m\le t$, there is a common set of $\exp(O_q(t))$ frequencies
+satisfying \cref{eq:tail}.
+\end{lemma}
+\begin{proof}
+Each nonempty leaf is a cylinder fixing at most $t$ digits, including
+for adaptive queries. Repeated reads of a digit impose at most one
+condition along that path. There are at most $q^t$ leaves.
+By \cref{lem:cyl} and the triangle inequality in $\ell^{3/2}$
+each answer indicator $g_a$ has Fourier $\ell^{3/2}$ norm at most
+$q^t B^{2(t+1)/3}$. Thus
+$\sum_{a,\chi}|\widehat g_a(\chi)|^{3/2}\le\exp(C_q t)$.
+Keep frequencies where at least one coefficient has modulus at least
+$\eta=\exp(-C'_q t)$. There are at most $\eta^{-2}$ such frequencies
+by Parseval, since the indicators partition $G$. Outside them the
+squared tail is at most $\eta^{1/2}\exp(C_q t)\le4^{-m}$ on choosing
+$C'_q$ large enough.
+\end{proof}
+
+\begin{proof}[Proof of \cref{th:query}]
+Use the event counted by $T$ as $\mathcal T$ in \cref{prop:sample}.
+Include the preliminary stage, with $b=0$ if it is absent. For
+$m\ge m_0=\max(1,\lceil b/(1+d)\rceil)$ read its transcript once,
+then run the $m$ selected trees in sampled order. Cap the entire prediction,
+including the preliminary stage, at $\lceil5(1+d)m\rceil$ reads,
+using an arbitrary default if interrupted. Since $b\le(1+d)m$, this
+leaves at least $4(1+d)m$ reads for the selected trees alone.
+The whole prediction has depth at most $6(1+d)m$, so
+\cref{lem:tree} gives the frequency hypothesis with $D=C_q(1+d)$.
+
+For any fixed tuple in $\mathcal T$ the chance the sample includes
+an error is at most $me/k\le1/4$ for $m\le U$. The expected total
+reads of its $m$ selected trees without truncation is at most $md$.
+This uses the fixed transcript and separate runs of the trees.
+By Markov the chance of exceeding the cap is at most
+$md/(4(1+d)m)\le1/4$.
+Thus the prediction is correct with probability at least $1/2$
+on that tuple over $\pi$. Averaging proves the success hypothesis.
+Substitute $P=T/\prod_i|A_i|$ and \cref{eq:norm} in \cref{eq:sample}.
+\end{proof}
+
+
+\section{Circuits with shared gates}
+\begin{proof}[Proof of \cref{th:circuit}]
+Apply \cref{prop:sample} with $m_0=1$, using the sampled bits of the
+circuit output as prediction. The chance of sampling an error on any
+tuple counted by $T$ is at most $me/k\le1/4$. It remains to verify
+\cref{eq:tail} with
+\begin{equation}\label{eq:D}
+   D=C_h \log(2+k)\big(\log(2+S+k)\big)^h .
+\end{equation}
+
+For a fixed sample and each prescribed $m$-bit answer $a$, the indicator
+$g_a$ is computed by a circuit of depth at most $h+1$ and size
+$O(S+k+1)$. One can maintain both polarities of each gate using
+De Morgan's laws, then take an AND of the selected literals or gates.
+Use Walsh characters $W_I(y)=(-1)^{\sum_{i\in I}y_i}$ for bit strings
+$y$. In this paragraph the coefficients are with respect to uniform
+measure on the Boolean cube. By Tal \cite[Theorem 1]{Tal}, the sum of
+squared Walsh coefficients at degrees at least $u$ of a Boolean circuit
+of depth $h+1$ and size $M$ is at most
+\[
+ 2\cdot 2^{-u/(C_h'(\log(2+M))^h)} .
+\]
+Changing from sign to indicator convention can only decrease the
+nonconstant squared coefficients. Define
+\[
+ t=\min\{k,\lceil C_h''m(\log(2+S+k))^h\rceil\}
+\]
+for a sufficiently large constant. The Walsh truncation $P_a$ to degrees
+at most $t$ satisfies $\|g_a-P_a\|_2\le 2^{-4m}$, with zero error for $t=k$.
+This $L^2$ norm is unchanged when the strings are identified with the
+integers modulo $2^k$.
+
+We now use the \emph{cyclic} Fourier transform. Each retained Walsh
+character is a signed sum of at most $2^t$ binary cylinder indicators
+on at most $t$ positions. By \cref{lem:cyl} its cyclic Fourier
+$\ell^{3/2}$ norm is at most $\exp(O(t))$. There are at most
+$(2k)^t$ retained characters and their coefficients have modulus
+at most 1. Hence
+\[
+ \sum_{\chi\in\Chat}|\widehat P_a(\chi)|^{3/2}
+ \le\exp\big(O(t\log(2+k))\big).
+\]
+Take the union $K$ over all $2^m$ answers of the frequencies with
+$|\widehat P_a(\chi)|\ge \eta=\exp(-C t\log(2+k))$ for a sufficiently
+large absolute $C$. Since $\|P_a\|_2\le1$ and $t\ge m$, its size is
+at most $2^m\eta^{-2}\le\exp(Dm)$ with $D$ as in \cref{eq:D}.
+For each answer the cyclic squared tail of $P_a$ outside $K$ is
+at most $\eta^{1/2}\exp(O(t\log(2+k)))\le 2^{-8m}$.
+The triangle inequality in $\ell^2$ and Parseval now give
+\[
+   \sum_a\sum_{\chi\notin K}|\widehat g_a(\chi)|^2
+    \le 2^m(2\cdot 2^{-4m})^2\le 4^{-m}.
+\]
+This proves \cref{eq:tail}. Finally
+$\log(2+D)\ll_h\log\log(4+S+k)$.
+Use \cref{eq:norm,eq:sample} with $P=T/\prod_i|A_i|$.
+\end{proof}
+
+\para{Scope}
+The bounds leave open both the existence of a basis of the requested
+kind for every order and the cost of recovering only a small advantage
+over random guessing by general circuits. Large unrestricted lookup
+tables are allowed by the lower bounds. For example, with $k$ binary
+inputs a table can be implemented by taking an AND for each target
+and an OR for each output bit over the chosen target rows.
+
+
+\para{Finite checks}
+The accompanying \texttt{check.py} uses integer arithmetic.
+For every nonempty subset of $\mathbb F_2^3$ and every ordering of its
+three coordinates, it checks \cref{eq:var} and the disjoint-frequency
+estimate for $r=2,3,4$. In 1,386 of the 1,530 chains for each $r$,
+at least one frequency increases during refinement. Direct optimization
+over guesses given a subset of coordinates of the sum supplies 42,840
+checks of \cref{eq:prob} with zero tail. For cyclic groups of orders
+$2$ through $64$ that are powers of two, the program compares
+55,986 cylinder coefficients and 5,460 coefficients of Walsh characters
+against their expansions, using the relation $z^{N/2}=-1$.
+
+\para{Provenance}
+This research note and the accompanying checks were developed with
+OpenAI Codex. The arguments above are independent of the computations.
+The checks and AI reviews do not constitute external peer review.
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3pt}
+\raggedright
+\bibitem{Erdos} P.~Erd\H os,
+\href{https://users.renyi.hu/~p_erdos/1980-03.pdf\#page=11}{A survey of problems in combinatorial number theory}.
+\emph{Annals of Discrete Mathematics} \textbf{6} (1980), 89--115.
+See also \href{https://erdosproblemaday.com/problem/1192}{problem 1192}.
+\bibitem{Ruzsa} I.~Z. Ruzsa,
+\href{https://doi.org/10.1007/BF01302934}{A just basis}.
+\emph{Monatshefte f\"ur Mathematik} \textbf{109} (1990), 145--151.
+\bibitem{Mac} A. MacKenzie,
+\href{https://github.com/xyzzyy/erdos-1192/blob/v2.0.0/paper/main.tex}{Additive bases of order $r$ whose representation function has second moment $O(x\log\log x)$}.
+Preprint, version 2.0.0, 2026.
+\bibitem{LS} L. L\'opez Sanz,
+\href{https://github.com/llopez-s/erdos-1192-weighted-moment-curves/blob/main/partitions.tex}{Partitions, repeated summands and the mean square of an additive basis}.
+Online note, 2026.
+\bibitem{packing} J.~C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-1192-multiscale-packings/blob/main/paper.pdf}{A multiscale obstruction for additive bases with small second moment}.
+Online note, revised December 2026.
+\bibitem{local} J.~C. Osorio Oviedo,
+\href{https://github.com/osvo/erdos-1192-mixed-degrees/blob/68b9f64b74fbb2485dc6e508fc92c8e986dbc658/normality/normality.pdf}{Local recovery of summands and carries}.
+Online note, December 2026.
+\bibitem{Tal} A. Tal,
+\href{https://doi.org/10.4230/LIPIcs.CCC.2017.15}{Tight bounds on the Fourier spectrum of $\AC$}.
+\emph{32nd Computational Complexity Conference}, LIPIcs \textbf{79}
+(2017), 15:1--15:31. Theorem 1 on page 15:2.
+\end{thebibliography}
+\end{document}
